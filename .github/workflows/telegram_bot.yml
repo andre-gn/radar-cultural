@@ -1,0 +1,50 @@
+name: Telegram Bot & Notificacoes do Radar Cultural
+
+on:
+  # 1. Dispara aviso automático no grupo sempre que index.html for atualizado na branch main ou uma Release for criada
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+  release:
+    types: [published]
+
+  # 2. Execução manual sob demanda pela aba Actions do GitHub
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo de execução'
+        required: true
+        default: 'notify'
+        type: choice
+        options:
+          - notify
+          - commands
+
+  # 3. Verifica e responde comandos pendentes (/hoje, /fds, /7dias, /10dias, /resumo, /site) na nuvem
+  schedule:
+    - cron: '*/5 * * * *'
+
+jobs:
+  telegram-bot:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Enviar aviso de nova versão / atualização de datas no grupo
+        if: github.event_name == 'push' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'notify')
+        run: python scripts/telegram_github_bot.py --notify-update
+
+      - name: Processar comandos do bot (/hoje, /fds, /7dias, /10dias, /resumo, /site)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'commands')
+        run: python scripts/telegram_github_bot.py --process-commands
