@@ -4,9 +4,10 @@ Automação do Bot do Telegram do Radar Cultural SP (@radar_sp_al_bot) para GitH
 Lê exclusivamente as variáveis de ambiente TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (GitHub Secrets).
 Nenhum token ou chave fica exposto no código.
 
-Modos de execução:
-  python scripts/telegram_github_bot.py --notify-update
-  python scripts/telegram_github_bot.py --process-commands
+Comandos suportados:
+  /hoje, /fds, /resumo, /gratis, /site, /ajuda
+  E um comando dedicado para cada um dos 8 grupos:
+  /shows, /festas, /cinema, /cultura, /cursos, /feiras, /danca, /esportes
 """
 import argparse
 import html
@@ -29,6 +30,26 @@ CATEGORY_LABELS = {
     "feiras": "🌿 06 · Feiras & Parques",
     "danca": "💃 07 · Dança (Forró & Vogue)",
     "esportes": "🏐 08 · Esportes & Competições",
+}
+
+COMMAND_TO_CATEGORY = {
+    "/shows": "shows",
+    "/show": "shows",
+    "/festas": "festas",
+    "/festa": "festas",
+    "/cinema": "cinema",
+    "/filmes": "cinema",
+    "/cultura": "cultura",
+    "/exposicoes": "cultura",
+    "/cursos": "cursos",
+    "/oficinas": "cursos",
+    "/feiras": "feiras",
+    "/parques": "feiras",
+    "/danca": "danca",
+    "/forro": "danca",
+    "/vogue": "danca",
+    "/esportes": "esportes",
+    "/volei": "esportes",
 }
 
 
@@ -80,16 +101,56 @@ def tg_request(token, method, payload=None):
 
 
 def send_message(token, chat_id, text):
-    return tg_request(
-        token,
-        "sendMessage",
-        {
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": False,
-        },
-    )
+    # Telegram limit is 4096 chars; split safely into chunks of <= 3700 chars
+    max_len = 3700
+    chunks = []
+    current = []
+    current_len = 0
+    for line in text.split("\n"):
+        if current_len + len(line) + 1 > max_len and current:
+            chunks.append("\n".join(current))
+            current = []
+            current_len = 0
+        current.append(line)
+        current_len += len(line) + 1
+    if current:
+        chunks.append("\n".join(current))
+
+    for chunk in chunks:
+        tg_request(
+            token,
+            "sendMessage",
+            {
+                "chat_id": chat_id,
+                "text": chunk,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+        )
+
+
+def format_single_category(cat_key, events):
+    cat_label = CATEGORY_LABELS[cat_key]
+    items = [e for e in events if e["category"] == cat_key]
+    free_count = sum(1 for e in items if e["isFree"])
+    lines = [
+        f"<b>{cat_label}</b>",
+        f"<i>{len(items)} eventos na programação ({free_count} gratuitos) · até 13/12</i>\n",
+    ]
+    for idx, ev in enumerate(items, 1):
+        free_tag = " 🟢 <b>[GRÁTIS]</b>" if ev["isFree"] else ""
+        t = html.escape(ev["title"])
+        dt = html.escape(ev["dateText"])
+        loc = html.escape(ev["location"])
+        nb = html.escape(ev["neighborhood"])
+        pr = html.escape(ev["priceText"])
+        lines.append(f"{idx}. <b>{t}</b>{free_tag}")
+        lines.append(f"   📅 {dt}")
+        lines.append(f"   📍 {loc} ({nb})")
+        lines.append(f"   🎟️ {pr}")
+        lines.append("")
+    lines.append(f"🌐 <b>Ver detalhes e links no site:</b> {SITE_URL}")
+    return "\n".join(lines)
 
 
 def format_events_list(events, title, subtitle):
@@ -105,15 +166,13 @@ def format_events_list(events, title, subtitle):
         if not cat_evs:
             continue
         lines.append(f"<b>{cat_label} ({len(cat_evs)})</b>")
-        for ev in cat_evs[:4]:
+        for ev in cat_evs:
             free_tag = " [GRÁTIS]" if ev["isFree"] else ""
             t = html.escape(ev["title"])
+            dt = html.escape(ev["dateText"])
             loc = html.escape(ev["location"])
-            pr = html.escape(ev["priceText"])
             lines.append(f"• <b>{t}</b>{free_tag}")
-            lines.append(f"  📍 {loc} | 🎟️ {pr}")
-        if len(cat_evs) > 4:
-            lines.append(f"  <i>...e mais {len(cat_evs) - 4} nesta categoria no site!</i>")
+            lines.append(f"  📅 {dt} | 📍 {loc}")
         lines.append("")
     lines.append(f"🌐 <b>Abrir Painel Interativo:</b> {SITE_URL}")
     return "\n".join(lines)
@@ -124,9 +183,12 @@ def build_response(cmd, events):
     today_str = now.strftime("%Y-%m-%d")
     today_br = now.strftime("%d/%m/%Y")
 
+    if cmd in COMMAND_TO_CATEGORY:
+        return format_single_category(COMMAND_TO_CATEGORY[cmd], events)
+
     if cmd in ("/site", "/link"):
         return (
-            f"🌐 <b>Radar Cultural SP — Painel Interativo</b>\n\n"
+            f"🌐 <b>Radar Cultural SP — Painel Interativo (v1.1)</b>\n\n"
             f"👉 <a href=\"{SITE_URL}\">{SITE_URL}</a>\n\n"
             f"• <b>Roda de 8 Agentes:</b> Shows, Festas, Cinema, Exposições, Oficinas, Feiras, Dança e Esportes\n"
             f"• <b>Histórico:</b> Seletor de versões no topo da página"
@@ -135,17 +197,17 @@ def build_response(cmd, events):
     if cmd in ("/resumo", "/grupos", "/categorias", "/contar"):
         free_total = sum(1 for e in events if e["isFree"])
         lines = [
-            "📊 <b>Resumo por Grupo — Radar Cultural SP</b>",
-            "<i>Contagem de eventos na edição ativa:</i>\n",
+            "📊 <b>Resumo por Grupo — Radar Cultural SP (v1.1)</b>",
+            "<i>Toque no comando de cada grupo para ver todos os eventos dele:</i>\n",
         ]
         for cat_key, cat_label in CATEGORY_LABELS.items():
             cat_evs = [e for e in events if e["category"] == cat_key]
             cat_free = sum(1 for e in cat_evs if e["isFree"])
-            lines.append(f"{cat_label}: <b>{len(cat_evs)}</b> <i>({cat_free} grátis)</i>")
+            lines.append(f"{cat_label}: <b>{len(cat_evs)}</b> <i>({cat_free} grátis)</i> 👉 /{cat_key}")
         lines.append(
             f"\n📌 <b>Total Geral:</b> {len(events)} eventos verificados (<b>{free_total} gratuitos</b>)"
         )
-        lines.append(f"🌐 <b>Navegar na roda circular:</b> {SITE_URL}")
+        lines.append(f"🌐 <b>Painel Interativo:</b> {SITE_URL}")
         return "\n".join(lines)
 
     if cmd == "/hoje":
@@ -153,9 +215,8 @@ def build_response(cmd, events):
         return format_events_list(filtered, "📅 Eventos de Hoje em SP", f"Hoje: {today_br}")
 
     if cmd == "/fds":
-        # Python weekday: Mon=0..Sat=5, Sun=6
         wd = now.weekday()
-        if wd == 6:  # Sunday -> next weekend Sat/Sun
+        if wd == 6:
             sat = (now + timedelta(days=6)).date()
             sun = (now + timedelta(days=7)).date()
         else:
@@ -167,33 +228,27 @@ def build_response(cmd, events):
         filtered = [e for e in events if any(d in targets for d in e["dates"])]
         return format_events_list(filtered, "🎉 Programação do Próximo Fim de Semana", label)
 
-    if cmd == "/7dias":
-        targets = {(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)}
-        end_br = (now + timedelta(days=6)).strftime("%d/%m/%Y")
-        filtered = [e for e in events if any(d in targets for d in e["dates"])]
-        return format_events_list(filtered, "🗓️ Eventos nos Próximos 7 Dias", f"De {today_br} a {end_br}")
-
-    if cmd == "/10dias":
-        targets = {(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(10)}
-        end_br = (now + timedelta(days=9)).strftime("%d/%m/%Y")
-        filtered = [e for e in events if any(d in targets for d in e["dates"])]
-        return format_events_list(filtered, "🗓️ Eventos nos Próximos 10 Dias", f"De {today_br} a {end_br}")
-
     if cmd == "/gratis":
         filtered = [e for e in events if e["isFree"]]
-        return format_events_list(filtered, "💸 Eventos 100% Gratuitos no Radar", "Edição ativa")
+        return format_events_list(filtered, "💸 Todos os Eventos 100% Gratuitos no Radar", "Janela até 13/12/2026")
 
     return (
         f"🎭 <b>Bot do Radar Cultural SP (@radar_sp_al_bot)</b>\n\n"
-        f"Escolha um comando abaixo para consultar a curadoria:\n\n"
-        f"📅 /hoje — Eventos acontecendo hoje ({today_br})\n"
-        f"🎉 /fds — Programação do próximo fim de semana\n"
-        f"🗓️ /7dias — Eventos nos próximos 7 dias\n"
-        f"🔟 /10dias — Eventos nos próximos 10 dias\n"
-        f"📊 /resumo — Contagem de eventos por grupo (8 agentes)\n"
-        f"💸 /gratis — Lista de eventos gratuitos\n"
-        f"🌐 /site — Link direto do site do Radar Cultural\n\n"
-        f"🔗 <b>Painel Web:</b> {SITE_URL}"
+        f"<b>1️⃣ Consultas Rápidas:</b>\n"
+        f"📅 /hoje — Eventos de hoje ({today_br})\n"
+        f"🎉 /fds — Eventos do próximo fim de semana\n"
+        f"📊 /resumo — Contagem de eventos por grupo\n"
+        f"💸 /gratis — Todos os eventos gratuitos\n"
+        f"🌐 /site — Link do site do Radar Cultural\n\n"
+        f"<b>2️⃣ Ver tudo de um Grupo Específico:</b>\n"
+        f"🎸 /shows — Shows & Festivais\n"
+        f"🪩 /festas — Festas LGBTQIA+ & Pop\n"
+        f"🎬 /cinema — Cinema (Terror, Nacional & Descontos)\n"
+        f"🖼️ /cultura — Exposições & Museus\n"
+        f"🏺 /cursos — Oficinas & Cursos Manuais\n"
+        f"🌿 /feiras — Feiras de Rua & Parques\n"
+        f"💃 /danca — Dança (Forró & Vogue)\n"
+        f"🏐 /esportes — Esportes & Competições"
     )
 
 
@@ -220,7 +275,7 @@ def main():
             "🚀 <b>Radar Cultural SP Atualizado!</b>\n"
             "Nova atualização publicada automaticamente pelo GitHub.\n\n"
             f"{summary}\n\n"
-            "💡 <i>Comandos no grupo: /hoje, /fds, /7dias, /10dias, /resumo, /gratis ou /site</i>"
+            "💡 <i>Toque em /shows, /festas, /cinema, /cultura, /cursos, /feiras, /danca ou /esportes para ver tudo de um grupo!</i>"
         )
         send_message(token, chat_id, msg)
         print("Notificação de atualização enviada com sucesso ao Telegram.")
@@ -239,7 +294,6 @@ def main():
                 reply = build_response(clean_cmd, events)
                 send_message(token, target_chat, reply)
         if max_update_id is not None:
-            # Confirm offset to Telegram so processed updates are cleared from queue
             tg_request(token, "getUpdates", {"offset": max_update_id + 1, "timeout": 1})
             print(f"Processados {len(updates)} updates até offset {max_update_id + 1}.")
 
