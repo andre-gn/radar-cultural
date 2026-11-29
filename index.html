@@ -88,14 +88,22 @@
           RC
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Radar Cultural · São Paulo</h1>
             <span class="px-2.5 py-0.5 text-xs font-medium m3-pill bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
-              28/11 a 10/12
+              28/11 a 13/12 (Dom)
             </span>
+            <select
+              onchange="if(this.value) window.location.href=this.value"
+              class="px-2.5 py-0.5 text-xs font-mono font-semibold m3-pill bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] cursor-pointer focus:outline-none"
+              title="Histórico de versões do Radar Cultural"
+            >
+              <option value="index.html" selected>v1.1 (8 Agentes · até 13/12)</option>
+              <option value="v1.0.html">v1.0 (7 Agentes · até 10/12)</option>
+            </select>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] truncate">
-            Orquestração de 7 agentes editoriais · Verificado em 28/11/2026
+            Orquestração de 8 agentes editoriais · Atualizado em 29/11/2026 (v1.1)
           </p>
         </div>
       </div>
@@ -145,7 +153,7 @@
       <div class="lg:col-span-6 m3-card p-4 sm:p-6 flex flex-col items-center justify-between">
         <div class="w-full flex items-center justify-between mb-1">
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-            Roda de Curadoria (7 Agentes)
+            Roda de Curadoria (8 Agentes · v1.1)
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">
             Toque em um nó para filtrar
@@ -193,7 +201,7 @@
               </div>
               <div>
                 <div id="agent-hero-tag" class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-                  Orquestração Completa · 7 Agentes
+                  Orquestração Completa · 8 Agentes (v1.1)
                 </div>
                 <h2 id="agent-hero-title" class="text-lg sm:text-xl font-bold tracking-tight">
                   Panorama Cultural de São Paulo
@@ -318,10 +326,10 @@
       {
         id: 'all',
         shortName: 'Todos',
-        name: 'Visão Geral',
+        name: 'Visão Geral (v1.1)',
         icon: '✦',
-        agent: 'Todos os 7 Agentes',
-        mission: 'Curadoria consolidada de São Paulo e região entre 28/11 e 10/12/2026. Clique em qualquer agente no círculo ao lado para ler cada caderno temático ou navegue pela lista editorial abaixo.'
+        agent: 'Todos os 8 Agentes (v1.1)',
+        mission: 'Curadoria consolidada de São Paulo e região entre 28/11 e 13/12/2026 (domingo). Inclui o novo Agente 08 (Esportes) e a atualização de prioridade do Agente 07 (Dança: Festas de Forró com Aula).'
       },
       {
         id: 'shows',
@@ -374,10 +382,18 @@
       {
         id: 'danca',
         shortName: 'Dança',
-        name: '07 · Dança',
+        name: '07 · Dança (Forró & Vogue)',
         icon: '💃',
-        agent: 'Agente 07: Dança (Forró e Vogue)',
-        mission: 'Aulas abertas, aulas experimentais gratuitas, cursos e bailes práticos com foco especial em Forró pé de serra e Vogue / Cultura Ballroom.'
+        agent: 'Agente 07: Dança (Atualizado v1.1)',
+        mission: 'Prioridade 1: Festas e bailes de Forró com aula antes do baile (aprender e praticar na mesma ocasião). Prioridade 2: Aulas sem festa. Prioridade 3: Bailes tradicionais, além de Vogue / Cultura Ballroom.'
+      },
+      {
+        id: 'esportes',
+        shortName: 'Esportes',
+        name: '08 · Esportes & Competições',
+        icon: '🏐',
+        agent: 'Agente 08: Esportes e Competições (Novo v1.1)',
+        mission: 'Competições esportivas para assistir presencialmente como espectador em São Paulo e região: jogos da Superliga Masculina e Feminina de Vôlei, ginástica, natação, águas abertas e remo.'
       }
     ];
 
@@ -395,7 +411,10 @@
       { id: '2026-12-07', label: '07/12 Seg' },
       { id: '2026-12-08', label: '08/12 Ter' },
       { id: '2026-12-09', label: '09/12 Qua' },
-      { id: '2026-12-10', label: '10/12 Qui' }
+      { id: '2026-12-10', label: '10/12 Qui' },
+      { id: '2026-12-11', label: '11/12 Sex' },
+      { id: '2026-12-12', label: '12/12 Sáb' },
+      { id: '2026-12-13', label: '13/12 Dom' }
     ];
 
     const SYNERGIES = [
@@ -562,9 +581,9 @@
         id: 'shows-8',
         category: 'shows',
         title: 'Criolo na Comedoria do Sesc Pompeia',
-        subtitle: 'Rap, Rock, Afrobeat e Samba na icônica Comedoria',
-        dateText: '10/12/2026 (quinta-feira), às 21h00',
-        dates: ['2026-12-10'],
+        subtitle: 'Rap, Rock, Afrobeat e Samba na icônica Comedoria (Duas noites)',
+        dateText: '10/12 (quinta) e 11/12/2026 (sexta-feira), às 21h00',
+        dates: ['2026-12-10', '2026-12-11'],
         location: 'Sesc Pompeia (Comedoria) — Rua Clélia, 93',
         neighborhood: 'Pompeia · São Paulo - SP',
         priceText: 'R$ 21 (Credencial) / R$ 35 (meia) / R$ 70 (inteira)',
@@ -572,10 +591,50 @@
         why: 'Show de um dos maiores nomes da música brasileira contemporânea na Comedoria do Sesc Pompeia com ingresso super acessível.',
         details: [
           ['Ingressos e abertura de vendas', 'R$ 21,00 (Credencial Plena), R$ 35,00 (meia-entrada) e R$ 70,00 (inteira), sem taxa. Vendas online no app Credencial Sesc SP / portal em 01/12 às 17h e nas bilheterias físicas em 02/12 às 17h.'],
-          ['Verificação', 'Sesc São Paulo, verificado em 28/11/2026']
+          ['Verificação', 'Sesc São Paulo, verificado em 29/11/2026']
         ],
         links: [
           { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
+        ]
+      },
+      {
+        id: 'shows-9',
+        category: 'shows',
+        title: 'Pitty — Turnê ⚡︎ PITTY ⚡︎ (Bate-volta Ribeirão Preto)',
+        subtitle: 'Referência Principal do Perfil · Rock Nacional ao Vivo',
+        dateText: '12/12/2026 (sábado), abertura da casa à noite',
+        dates: ['2026-12-12'],
+        location: 'CHF Espaço Cultural — Ribeirão Preto - SP',
+        neighborhood: 'Ribeirão Preto · Interior de SP (Deslocamento necessário)',
+        priceText: 'Ingressos via Bilheteria Digital',
+        isFree: false,
+        why: 'Com a ampliação da janela até 13/12, entra no radar o show da própria Pitty — referência central do Agente 01 — no interior paulista (na capital ela retorna ao Espaço Unimed em 13/03/2027).',
+        details: [
+          ['Sobre o evento', 'Apresentação oficial da turnê 2026 de Pitty em Ribeirão Preto no sábado, 12/12/2026.'],
+          ['Verificação', 'Bilheteria Digital e agenda oficial Pitty, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Bilheteria Digital', url: 'https://www.bilheteriadigital.com' }
+        ]
+      },
+      {
+        id: 'shows-10',
+        category: 'shows',
+        title: 'Djavan na Mercado Livre Arena Pacaembu',
+        subtitle: 'MPB & Pop Brasileiro Consagrado · Duas noites na nova Arena Pacaembu',
+        dateText: '12/12 (sábado) e 13/12/2026 (domingo), às 20h00',
+        dates: ['2026-12-12', '2026-12-13'],
+        location: 'Mercado Livre Arena Pacaembu — Praça Charles Miller, s/n',
+        neighborhood: 'Pacaembu · São Paulo - SP',
+        priceText: 'Ingressos via Ticketmaster (sujeito a disponibilidade de setor)',
+        isFree: false,
+        why: 'Grande espetáculo de música brasileira no fim de semana de encerramento da janela (12 e 13/12) na Arena Pacaembu.',
+        details: [
+          ['Datas confirmadas', 'Sábado (12/12/2026) e Domingo (13/12/2026) a partir das 20h00.'],
+          ['Verificação', 'Ticketmaster Brasil, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Ticketmaster', url: 'https://www.ticketmaster.com.br' }
         ]
       },
       {
@@ -687,21 +746,41 @@
         category: 'festas',
         title: 'Fica, Vai Ter Pop! (04/12) & Club Miau! (05/12) @ Kat Klub',
         subtitle: 'Divas Pop, Pop Brasil (Anitta, Pabllo Vittar) e Funk Hits',
-        dateText: '04/12 (sexta) e 05/12/2026 (sábado), a partir das 22h00',
-        dates: ['2026-12-04', '2026-12-05'],
+        dateText: '04/12, 05/12, 11/12 (sextas) e 12/12/2026 (sábados), a partir das 22h00',
+        dates: ['2026-12-04', '2026-12-05', '2026-12-11', '2026-12-12'],
         location: 'Kat Klub — Rua Augusta, 609',
         neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
         priceText: 'R$ 20 (antecipado) / R$ 30 a R$ 40 (porta)',
         isFree: false,
-        why: 'Duas noites seguidas focadas em pop brasileiro, divas do pop internacional e funk hits para o público gay/LGBTQIA+ no primeiro fim de semana de dezembro.',
+        why: 'Noites focadas em pop brasileiro, divas do pop internacional e funk hits para o público gay/LGBTQIA+ nos fins de semana de dezembro.',
         details: [
-          ['Diferença entre as noites', 'Sexta (04/12 - Fica, Vai Ter Pop!): 100% dedicada a hits de Lady Gaga, Beyoncé, Britney, Charli XCX, Chappell Roan, Anitta e Pabllo Vittar. Sábado (05/12 - Club Miau!): duas pistas com Pop, Pop Brasil, Funk Hits e R&B.'],
+          ['Diferença entre as noites', 'Sextas (Fica, Vai Ter Pop!): 100% dedicada a hits de Lady Gaga, Beyoncé, Britney, Charli XCX, Chappell Roan, Anitta e Pabllo Vittar. Sábados (Club Miau!): duas pistas com Pop, Pop Brasil, Funk Hits e R&B.'],
           ['Preços', 'Ingresso antecipado padrão: R$ 20,00 (fila preferencial). Porta com lista: R$ 30 (entrada) ou R$ 60 (consumação).'],
-          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 28/11/2026']
+          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 29/11/2026']
         ],
         links: [
           { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
           { label: 'Shotgun', url: 'https://shotgun.live' }
+        ]
+      },
+      {
+        id: 'festas-7',
+        category: 'festas',
+        title: 'Sempre Foi Baile (SFB) — Encerramento do Ano @ Ephigenia',
+        subtitle: 'Duas pistas simultâneas: Funk, Pop, Hip Hop, Disco & Dança Urbana',
+        dateText: '12/12/2026 (sábado), noite/madrugada',
+        dates: ['2026-12-12'],
+        location: 'Ephigenia — Viaduto Santa Ifigênia, 66 (Cobertura)',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Ingressos via Sympla (lotes antecipados)',
+        isFree: false,
+        why: 'Com a extensão até 13/12, entra o baile de encerramento de ano do Sempre Foi Baile na cobertura panorâmica do Ephigenia, muito frequentado pelo público queer e fãs de música dançante.',
+        details: [
+          ['Proposta', 'Duas pistas simultâneas misturando Funk, Disco, Hip Hop e intervenções de dança urbana com vista para o Centro de SP.'],
+          ['Verificação', 'Sympla e MeVou, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
@@ -749,8 +828,8 @@
         category: 'cinema',
         title: 'Estreia de Terror: Psicopata Vitoriana (Victorian Psycho)',
         subtitle: 'Terror / Suspense Psicológico estrelado por Maika Monroe',
-        dateText: 'Estreia em 03/12/2026 (quinta-feira) — em cartaz até 10/12',
-        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'],
+        dateText: 'Estreia em 03/12/2026 (quinta-feira) — em cartaz até 13/12',
+        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Cinemark, Cinépolis e UCI Cinemas em São Paulo',
         neighborhood: 'Vários bairros · São Paulo - SP',
         priceText: 'Meia-entrada (50%) e promoções de cada rede',
@@ -770,8 +849,8 @@
         category: 'cinema',
         title: '9º Phenomena Festival 2026 (Cinema Fantástico e de Horror)',
         subtitle: 'Terror, Sci-Fi, Retrospectiva Ken Russell 4K e Cinema Mudo com Trilha ao Vivo',
-        dateText: '08/12 a 10/12/2026 (segue até 16/12)',
-        dates: ['2026-12-08', '2026-12-09', '2026-12-10'],
+        dateText: '08/12 a 13/12/2026 (segue até 16/12)',
+        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Centro Cultural São Paulo (CCSP) — Sala Lima Barreto',
         neighborhood: 'Paraíso (Rua Vergueiro, 1000) · São Paulo - SP',
         priceText: 'Gratuito (retirada 1h antes na bilheteria)',
@@ -852,8 +931,8 @@
         category: 'cultura',
         title: 'Jesús Soto: obra aberta & Histórias latino-americanas',
         subtitle: 'Arte Cinética Monumental + 187 obras de 20 países da América Latina',
-        dateText: 'Em cartaz de 28/11 a 10/12 (Grátis às terças 01/12 e 08/12 e sextas à noite)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08'],
+        dateText: 'Em cartaz de 28/11 a 13/12 (Grátis às terças 01/12 e 08/12 e sextas 04/12 e 11/12 à noite)',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'MASP (Dois Edifícios) — Av. Paulista, 1578',
         neighborhood: 'Bela Vista · São Paulo - SP',
         priceText: 'Grátis às terças (10h-20h) e sextas (18h-21h) | R$ 42 (meia)',
@@ -873,7 +952,7 @@
         title: 'Tomie Ohtake: o sol daqui (+ Matéria impressa)',
         subtitle: 'Retrospectiva de 25 anos do Instituto com ~100 pinturas e acervo pessoal',
         dateText: 'Terça a domingo, das 11h00 às 19h00 (em cartaz até fev/2027)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Instituto Tomie Ohtake — Rua Coropés, 88',
         neighborhood: 'Pinheiros · São Paulo - SP',
         priceText: '100% Gratuito todos os dias (sem agendamento)',
@@ -892,8 +971,8 @@
         category: 'cultura',
         title: 'Sara Ramo: a fúria dos restos vivos & Beatriz Milhazes: gravuras',
         subtitle: '90 obras e instalações de Sara Ramo + 27 gravuras monumentais de Milhazes',
-        dateText: 'Quarta a segunda, das 10h às 18h (Grátis aos sábados 28/11 e 05/12)',
-        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-02', '2026-12-05', '2026-12-06'],
+        dateText: 'Quarta a segunda, das 10h às 18h (Grátis aos sábados 28/11, 05/12 e 12/12 e dom 13/12)',
+        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-02', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13'],
         location: 'Pinacoteca de São Paulo (Pina Estação) — Largo General Osório, 66',
         neighborhood: 'Santa Efigênia / Luz · São Paulo - SP',
         priceText: 'Grátis aos sábados (28/11 e 05/12) | R$ 20 (meia)',
@@ -973,8 +1052,8 @@
         category: 'cursos',
         title: 'Oficinas do Ateliê Público de Cerâmica – "Natal dos Sentidos"',
         subtitle: 'Cerâmica artesanal, pintura, esmaltação e queima de alta temperatura',
-        dateText: '03/12 a 10/12/2026 (várias turmas diárias)',
-        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10'],
+        dateText: '03/12 a 13/12/2026 (várias turmas diárias)',
+        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Oficina Cultural Oswald de Andrade — Rua Três Rios, 363',
         neighborhood: 'Bom Retiro (Metrô Tiradentes) · São Paulo - SP',
         priceText: 'Gratuito (materiais e queima incluídos)',
@@ -1175,8 +1254,8 @@
         category: 'feiras',
         title: 'Feira de Artes e Artesanato + Abertura do Natal Iluminado de Embu',
         subtitle: 'Bate-volta de artesanato, plantas, gastronomia e shows na praça',
-        dateText: 'Feira: 28-29/11 e 05-06/12 (9h-18h) | Natal Iluminado: a partir de 05/12 às 19h',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-05', '2026-12-06'],
+        dateText: 'Feira: 28-29/11, 05-06/12 e 12-13/12 (9h-18h) | Natal Iluminado: 05 a 13/12 às 19h',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-05', '2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Largo 21 de Abril e Centro Histórico de Embu das Artes',
         neighborhood: 'Embu das Artes · Grande São Paulo - SP',
         priceText: 'Entrada Gratuita',
@@ -1195,8 +1274,8 @@
         category: 'feiras',
         title: 'Vegfest Brasil 2026 — Feira Vegana no Parque Ibirapuera',
         subtitle: 'Feira gastronômica plant-based, cosméticos, moda e Cozinha Show',
-        dateText: '10/12/2026 (quinta-feira), das 10h00 às 19h00 (segue até 13/12)',
-        dates: ['2026-12-10'],
+        dateText: '10/12 a 13/12/2026 (quinta a domingo), das 10h00 às 19h00',
+        dates: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
         location: 'Pavilhão da Bienal no Parque Ibirapuera — Av. Pedro Álvares Cabral, s/n',
         neighborhood: 'Vila Mariana · São Paulo - SP',
         priceText: 'Entrada Gratuita na Feira e Cozinha Show (com credenciamento)',
@@ -1210,10 +1289,92 @@
           { label: 'Vegfest Oficial', url: 'https://vegfest.com.br/' }
         ]
       },
+      // AGENTE 07: DANÇA (ATUALIZADO v1.1 — Prioridade 1: Festas com Aula; Prioridade 2: Aulas sem Festa; Prioridade 3: Bailes + Vogue)
+      {
+        id: 'danca-3',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Aulas de Forró Pré-Baile + Baile no Canto da Ema',
+        subtitle: 'Forró Pé de Serra / Universitário · Aula de 1h seguida de Baile na mesma noite',
+        dateText: 'Qua (19h), Qui (19h30), Sex (20h30), Sáb (20h30) e Dom (17h) — até 13/12',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Canto da Ema — Av. Brig. Faria Lima, 364',
+        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
+        priceText: 'R$ 28,00 (aula avulsa + dá 50% de desconto no ingresso inteiro do baile)',
+        isFree: false,
+        why: 'Prioridade máxima do Agente 07: permite aprender na aula de 1h dividida em 3 níveis (básico, intermediário e avançado) e já praticar imediatamente no baile com 50% de desconto e sem pegar fila.',
+        details: [
+          ['Horários na janela (28/11 a 13/12)', 'Sábados (28/11, 05/12 e 12/12): aula 20h30 | baile 22h · Domingos (29/11, 06/12 e 13/12): aula 17h | baile 19h · Quartas (02/12 e 09/12): aula 19h | baile 20h · Quintas (03/12 e 10/12): aula 19h30 | baile 20h30 · Sextas (04/12 e 11/12): aula 20h30 | baile 22h.'],
+          ['Pagamento e Condições', 'R$ 28,00 por pessoa na portaria (dinheiro ou PIX). Não requer inscrição prévia nem par.'],
+          ['Verificação', 'Canto da Ema Oficial, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Aulas no Canto da Ema', url: 'https://www.cantodaema.com.br/aulas-de-danca/' }
+        ]
+      },
+      {
+        id: 'danca-7',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Forró da Cidade — Aula + Baile no Jai Club',
+        subtitle: 'Forró Pé de Serra e Raízes · Aula às 19h incluída no ingresso do Baile',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras): Aula 19h às 20h | Baile 20h às 04h',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Jai Club — Rua Vergueiro, 2676',
+        neighborhood: 'Vila Mariana (Metrô Ana Rosa) · São Paulo - SP',
+        priceText: 'R$ 15,00 a R$ 30,00 (ingresso único inclui Aula + Baile)',
+        isFree: false,
+        why: 'Festa tradicional de quarta-feira com aula aberta de 1h incluída antes do baile, ideal para aprender os passos às 19h e praticar na sequência com bandas e DJs.',
+        details: [
+          ['Nível e Dinâmica', 'Iniciante e aberto a todos os níveis. Não precisa levar par; basta chegar às 19h com o ingresso da noite.'],
+          ['Verificação', 'Jai Club e Agenda Muito Forró, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Jai Club', url: 'https://www.instagram.com/jaiclub/' }
+        ]
+      },
+      {
+        id: 'danca-8',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Forró dos Ratos — Aula + Baile em Vinil no Estúdio Lâmina',
+        subtitle: 'Forró Pé de Serra Tradicional · Aula às 19h seguida de Baile 100% Vinil e Show',
+        dateText: '30/11 e 07/12/2026 (segundas-feiras): Aula 19h às 20h30 | Baile 20h30 às 01h',
+        dates: ['2026-11-30', '2026-12-07'],
+        location: 'Estúdio Lâmina — Av. São João, 108, 4º andar',
+        neighborhood: 'Centro Histórico (Metrô São Bento) · São Paulo - SP',
+        priceText: 'R$ 45 (antecipado Aula + Baile) | R$ 15 a R$ 30 (Somente Baile)',
+        isFree: false,
+        why: 'Excelente opção de segunda-feira que oferece modalidade específica de ingresso "Aula + Baile" com professores convidados (como Evandro Paz) antes do baile em vinil.',
+        details: [
+          ['Modalidades de Ingresso', 'Aula + Baile: R$ 45 (antecipado Sympla) a R$ 60 (porta). Somente Baile: R$ 15 a R$ 30.'],
+          ['Verificação', 'Sympla e Estúdio Lâmina, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Forró dos Ratos', url: 'https://www.instagram.com/forrodosratos/' }
+        ]
+      },
+      {
+        id: 'danca-9',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Noite de Forró no Bar do Baixo (Aula + Trio ao Vivo)',
+        subtitle: 'Forró Pé de Serra na Vila Madalena · Aula às 19h30 seguida de Baile',
+        dateText: 'Quintas (03 e 10/12) e Domingos (29/11, 06/12 e 13/12), aula às 19h30 | baile 20h30',
+        dates: ['2026-11-29', '2026-12-03', '2026-12-06', '2026-12-10', '2026-12-13'],
+        location: 'Bar do Baixo — Rua Girassol, 67',
+        neighborhood: 'Vila Madalena · São Paulo - SP',
+        priceText: 'Colaborativo / Couvert acessível (R$ 20 a R$ 30)',
+        isFree: false,
+        why: 'Combina aula de aquecimento no início da noite para quem chega cedo com baile de trio de forró pé de serra ao vivo.',
+        details: [
+          ['Inscrição', 'Ordem de chegada, sem necessidade de par ou inscrição prévia.'],
+          ['Verificação', 'Busca Dança e Bar do Baixo, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Bar do Baixo', url: 'https://www.instagram.com/bardobaixo/' }
+        ]
+      },
       {
         id: 'danca-1',
         category: 'danca',
-        title: 'Projeto Forró do Bom — Aula Aberta de Forró no Vale',
+        title: '[Prioridade 2 · Aula sem Festa] Projeto Forró do Bom — Aula Aberta no Vale',
         subtitle: 'Forró Pé de Serra com condução livre (Iniciante às 20h e Interm. às 21h)',
         dateText: '03/12 e 10/12/2026 (quintas-feiras), das 20h00 às 22h00 (2h)',
         dates: ['2026-12-03', '2026-12-10'],
@@ -1224,18 +1385,59 @@
         why: 'Aula prática, aberta e gratuita no coração do Centro, com proposta acolhedora de condução livre e divisão por nível (1ª hora iniciante, 2ª hora intermediário).',
         details: [
           ['Professores e Dinâmica', 'Idealizado pelos instrutores Ellen e Felipe Trizi. Das 20h às 21h foco em passos básicos para iniciantes; das 21h às 22h giros e dinâmicas de condução para nível intermediário.'],
-          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 28/11/2026']
+          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
         ],
         links: [
           { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
         ]
       },
       {
+        id: 'danca-5',
+        category: 'danca',
+        title: '[Prioridade 2 · Aula sem Festa] Aula Experimental Gratuita na Escola Pé Descalço',
+        subtitle: 'Metodologia Pé Descalço (Turmas exclusivas para iniciantes do zero)',
+        dateText: 'Sábados (18h00), Quartas (20h00) e Quintas (20h30) — até 12/12',
+        dates: ['2026-11-28', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-09', '2026-12-10', '2026-12-12'],
+        location: 'Escola Pé Descalço (Unidades Pinheiros, Paulista e Ipiranga)',
+        neighborhood: 'Pinheiros (Rua Cunha Gago, 331) · São Paulo - SP',
+        priceText: 'Aula experimental gratuita (mediante agendamento)',
+        isFree: true,
+        why: 'Uma das escolas de forró mais conhecidas do país, com metodologia estruturada por níveis e aula experimental gratuita para novos alunos sem necessidade de levar par.',
+        details: [
+          ['Como agendar', 'Agendamento prévio obrigatório pelo site oficial ou pelo WhatsApp da unidade Pinheiros: (11) 91684-2693.'],
+          ['Verificação', 'Escola Pé Descalço Oficial, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Pé Descalço Oficial', url: 'https://www.pedescalco.com.br/' }
+        ]
+      },
+      {
+        id: 'danca-4',
+        category: 'danca',
+        title: '[Prioridade 2/3 · Aulas & Bailes] Remelexo Brasil — Aulas com Buiu & Bailes Pé de Serra',
+        subtitle: 'Aulas regulares (Dom, Seg, Ter, Sex) e Bailes Tradicionais (Sex, Sáb e Dom)',
+        dateText: 'De 29/11 a 13/12/2026 (Aulas 16h30/18h30/19h30 | Bailes Sex/Sáb 22h e Dom 19h)',
+        dates: ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Remelexo Brasil — Rua Ferreira de Araújo, 1076',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: 'Aulas: Wellhub (Gympass) ou Sympla | Bailes: a partir de R$ 25 (1º lote)',
+        isFree: false,
+        why: 'Tradicional casa e escola de forró pé de serra de Pinheiros, oferecendo tanto as aulas do prof. Cláudio Santos (Buiu) quanto os bailes de fim de semana.',
+        details: [
+          ['Inscrição e Ingressos', 'Aulas via Sympla ("Aulas Remelexo"), Wellhub ou WhatsApp (11) 94082-7879. Ingressos dos bailes de sexta, sábado e domingo via Sympla.'],
+          ['Verificação', 'Sympla e Remelexo Brasil, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Remelexo Brasil', url: 'https://www.remelexobrasil.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
         id: 'danca-2',
         category: 'danca',
-        title: 'Aula Aberta e Vivência de Vogue no Novo Anhangabaú',
-        subtitle: 'Vogue Old Way, fundamentos de Vogue Femme e Cultura Ballroom',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras), a partir das 19h00/20h00',
+        title: '[Vogue / Ballroom] Aula Aberta e Vivência de Vogue no Novo Anhangabaú',
+        subtitle: 'Vogue Old Way, fundamentos de Vogue Femme, Runway e Cultura Ballroom',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras), a partir das 18h00/19h00',
         dates: ['2026-12-02', '2026-12-09'],
         location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
         neighborhood: 'Centro Histórico · São Paulo - SP',
@@ -1244,91 +1446,201 @@
         why: 'Vivência prática e gratuita de Vogue conduzida por artistas e educadores da cena Ballroom paulistana.',
         details: [
           ['Nível e Inscrição', 'Aberto a iniciantes e todos os níveis. Não exige inscrição antecipada; basta comparecer ao espaço de dança do Vale.'],
-          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 28/11/2026']
+          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
         ],
         links: [
           { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
         ]
       },
       {
-        id: 'danca-3',
-        category: 'danca',
-        title: 'Aulas de Forró Pré-Baile no Canto da Ema',
-        subtitle: 'Forró Pé de Serra / Universitário (Básico, Intermediário e Avançado)',
-        dateText: 'Qua (19h), Qui (19h30), Sex (20h30), Sáb (20h30) e Dom (17h)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-09', '2026-12-10'],
-        location: 'Canto da Ema — Av. Brig. Faria Lima, 364',
-        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
-        priceText: 'R$ 28,00 (aula avulsa + dá 50% de desconto no baile da noite)',
-        isFree: false,
-        why: 'Combina 1h de aula prática dividida em 3 níveis (sem precisar levar par) com 50% de desconto e entrada sem fila para já praticar no baile/show logo após a aula.',
-        details: [
-          ['Horários na janela (1h de duração)', 'Sábados (28/11 e 05/12): 20h30 · Domingos (29/11 e 06/12): 17h00 · Quartas (02/12 e 09/12): 19h00 · Quintas (03/12 e 10/12): 19h30 · Sexta (04/12): 20h30.'],
-          ['Pagamento', 'R$ 28,00 por pessoa pago na portaria em dinheiro ou PIX (sem necessidade de agendamento).'],
-          ['Verificação', 'Canto da Ema Oficial, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Aulas no Canto da Ema', url: 'https://www.cantodaema.com.br/aulas-de-danca/' }
-        ]
-      },
-      {
-        id: 'danca-4',
-        category: 'danca',
-        title: 'Aulas Remelexo — Forró Pé de Serra com Cláudio Santos (Buiu)',
-        subtitle: 'Turmas de Forró Raízes / Pé de Serra para Iniciantes e Intermediários',
-        dateText: 'Dom (16h30), Seg (18h30), Ter (19h30) e Sex (19h30)',
-        dates: ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-04', '2026-12-06', '2026-12-07', '2026-12-08'],
-        location: 'Remelexo Brasil — Rua Ferreira de Araújo, 1076',
-        neighborhood: 'Pinheiros · São Paulo - SP',
-        priceText: 'Aceita Wellhub (Gympass) ou ingresso via Sympla',
-        isFree: false,
-        why: 'Tradicional escola e casa de forró de Pinheiros, ótima para quem tem Wellhub/Gympass ou quer fazer aula avulsa sem precisar de par.',
-        details: [
-          ['Inscrição', 'Via Sympla ("Aulas Remelexo"), Wellhub ou pelo WhatsApp oficial da casa: (11) 94082-7879.'],
-          ['Verificação', 'Sympla e Remelexo Brasil, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
-        ]
-      },
-      {
-        id: 'danca-5',
-        category: 'danca',
-        title: 'Aula Experimental Gratuita na Escola de Forró Pé Descalço',
-        subtitle: 'Metodologia Pé Descalço (Turmas exclusivas para iniciantes do zero)',
-        dateText: 'Sábados (18h00), Quartas (20h00) e Quintas (20h30)',
-        dates: ['2026-11-28', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-09', '2026-12-10'],
-        location: 'Escola Pé Descalço (Unidade Pinheiros) — Rua Cunha Gago, 331',
-        neighborhood: 'Pinheiros · São Paulo - SP',
-        priceText: 'Aula experimental gratuita (mediante agendamento)',
-        isFree: true,
-        why: 'Uma das escolas de forró mais conhecidas do país, com metodologia estruturada por níveis e aula experimental gratuita para novos alunos sem necessidade de levar par.',
-        details: [
-          ['Como agendar', 'Agendamento prévio obrigatório pelo site oficial ou pelo WhatsApp da unidade Pinheiros: (11) 91684-2693.'],
-          ['Verificação', 'Escola Pé Descalço Oficial, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Pé Descalço Oficial', url: 'https://www.pedescalco.com.br/' }
-        ]
-      },
-      {
         id: 'danca-6',
         category: 'danca',
-        title: 'Aulas e Experimental de Vogue Dance (Voguing) na WA Danças',
-        subtitle: 'Fundamentos de passarela, poses, linhas e movimentos Ballroom',
-        dateText: 'Turmas semanais regulares (28/11 a 10/12 — mediante agendamento)',
-        dates: ['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08', '2026-12-10'],
-        location: 'Unidade Paulista (Rua Augusta, 1221) e Tatuapé (Rua Jarinu, 358)',
+        title: '[Vogue / Ballroom] Aulas e Experimental de Vogue Dance na WA Danças',
+        subtitle: 'Fundamentos de passarela, poses, linhas, Old Way, New Way e Vogue Femme',
+        dateText: 'Turmas semanais regulares (30/11 a 12/12 — mediante agendamento)',
+        dates: ['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08', '2026-12-10', '2026-12-12'],
+        location: 'Unidades Paulista (Rua Augusta, 1221/1273) e Tatuapé (Rua Jarinu, 358)',
         neighborhood: 'Consolação / Tatuapé · São Paulo - SP',
-        priceText: 'Aula experimental mediante agendamento',
+        priceText: 'Aula experimental sob agendamento (aceita ClassPass e TotalPass)',
         isFree: false,
-        why: 'Opção em estúdio de dança na Rua Augusta ou no Tatuapé dedicada especificamente à técnica de Vogue Dance para iniciantes.',
+        why: 'Opção estruturada em estúdio de dança na Rua Augusta ou no Tatuapé dedicada especificamente à técnica de Vogue Dance para iniciantes.',
         details: [
           ['Inscrição / Agendamento', 'Agendamento de aula experimental pelo site oficial ou via WhatsApp: (11) 98510-0165.'],
-          ['Verificação', 'WA Danças Oficial, verificado em 28/11/2026']
+          ['Verificação', 'WA Danças Oficial, verificado em 29/11/2026']
         ],
         links: [
           { label: 'WA Danças — Vogue', url: 'https://wadancas.com.br/vogue-dance/' }
+        ]
+      },
+      {
+        id: 'danca-10',
+        category: 'danca',
+        title: '[Descoberta · Aula + Baile] Groove 011 — Aula Aberta + Baile de Samba-Rock no Vale',
+        subtitle: 'Samba-Rock Paulistano e Black Music · Aula aberta seguida de Baile ao Ar Livre',
+        dateText: '04/12 e 11/12/2026 (sextas-feiras), das 19h00 às 23h00',
+        dates: ['2026-12-04', '2026-12-11'],
+        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Gratuito (sem necessidade de inscrição ou par)',
+        isFree: true,
+        why: 'Descoberta relacionada de dança social paulistana que une aula aberta para iniciantes às 19h e baile gratuito ao ar livre na sequência.',
+        details: [
+          ['Dinâmica', 'Projeto idealizado pelo DJ Sammy Ricardo e professores convidados. Basta chegar às 19h para a aula e ficar para o baile até as 23h.'],
+          ['Verificação', 'Portal Novo Anhangabaú e Veja SP, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+        ]
+      },
+
+      // AGENTE 08: ESPORTES E COMPETIÇÕES (NOVO NA v1.1)
+      {
+        id: 'esportes-1',
+        category: 'esportes',
+        title: 'Superliga Masculina: Vôlei Renata (Campinas) x Suzano Vôlei',
+        subtitle: 'Vôlei · Nível Nacional (7ª rodada do 1º turno da Superliga 2026/2027)',
+        dateText: '01/12/2026 (terça-feira), às 18h30',
+        dates: ['2026-12-01'],
+        location: 'Ginásio Poliesportivo do Taquaral — Av. Dr. Heitor Penteado, s/n',
+        neighborhood: 'Parque Taquaral · Campinas - SP (~95 km de SP)',
+        priceText: 'Ingresso online (com opção de meia-entrada solidária mediante 1 kg de alimento)',
+        isFree: false,
+        why: 'Clássico paulista direto entre duas das principais forças do voleibol masculino do estado, com atmosfera tradicional de ginásio cheio no Taquaral.',
+        details: [
+          ['Equipes e Nível', 'Vôlei Renata (Campinas) x Suzano Vôlei · Competição Nacional (Superliga Masculina CBV).'],
+          ['Acesso do Público', 'Aberto ao público mediante ingresso digital comercializado nos canais oficiais do Vôlei Renata.'],
+          ['Verificação', 'Confederação Brasileira de Voleibol (CBV) e Vôlei Renata, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Vôlei Renata', url: 'https://www.voleirenata.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-2',
+        category: 'esportes',
+        title: 'Superliga Feminina: Osasco São Cristóvão Saúde x Gerdau Minas',
+        subtitle: 'Vôlei · Nível Nacional (Grande Clássico da Superliga Feminina 2026/2027)',
+        dateText: '04/12/2026 (sexta-feira), às 21h00',
+        dates: ['2026-12-04'],
+        location: 'Ginásio Municipal Prefeito José Liberatti — Rua Jubair Celestino, 150',
+        neighborhood: 'Presidente Altino · Osasco - Grande SP (Fácil acesso CPTM)',
+        priceText: 'Ingresso via canais oficiais do Osasco Voleibol Clube',
+        isFree: false,
+        why: 'Um dos maiores clássicos do voleibol feminino nacional e sul-americano, colocando frente a frente duas equipes multicampeãs no caldeirão do José Liberatti em Osasco.',
+        details: [
+          ['Equipes e Nível', 'Osasco São Cristóvão Saúde x Gerdau Minas · Competição Nacional (Superliga Feminina CBV).'],
+          ['Acesso do Público', 'Aberto ao público com ingresso antecipado e check-in para sócio-torcedor Juntos por Osasco.'],
+          ['Verificação', 'CBV e Osasco Voleibol Clube, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Osasco Voleibol', url: 'https://osascovoleibol.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-3',
+        category: 'esportes',
+        title: 'Superliga em Bauru: Sesi Vôlei Bauru x Dentil Praia Clube (04/12) & x Goiás (06/12)',
+        subtitle: 'Vôlei Feminino e Masculino · Nível Nacional · Entrada Gratuita Meu SESI',
+        dateText: '04/12 (sexta, 18h30 — Feminino) e 06/12/2026 (domingo, 16h00 — Masculino)',
+        dates: ['2026-12-04', '2026-12-06'],
+        location: 'Arena Paulo Skaf (SESI Bauru) — Rua Rubens Arruda, Quadra 7',
+        neighborhood: 'Altos da Cidade · Bauru - SP (Interior Paulista — deslocamento necessário)',
+        priceText: 'Gratuito (mediante reserva digital obrigatória no portal Meu SESI)',
+        isFree: true,
+        why: 'Confronto de altíssimo nível técnico contra o Dentil Praia Clube (sexta) e jogo da Superliga Masculina (domingo) em uma das arenas mais modernas do Brasil, com entrada 100% gratuita.',
+        details: [
+          ['Partidas Confirmadas', '04/12 às 18h30 (Superliga Feminina): Sesi Vôlei Bauru x Dentil Praia Clube. 06/12 às 16h00 (Superliga Masculina): Sesi Bauru x Saneago Goiás.'],
+          ['Acesso do Público', 'Gratuito mediante emissão prévia do ingresso digital no sistema Meu SESI.'],
+          ['Verificação', 'SESI-SP e CBV, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Reserva Meu SESI', url: 'https://meu.sesisp.org.br' }
+        ]
+      },
+      {
+        id: 'esportes-4',
+        category: 'esportes',
+        title: 'Águas Abertas: Circuito TH5 de Travessia Aquática e Aquathlon — Etapa Bertioga',
+        subtitle: 'Natação em Águas Abertas & Aquathlon · Etapa de Encerramento 2026',
+        dateText: '06/12/2026 (domingo), largadas a partir do período da manhã',
+        dates: ['2026-12-06'],
+        location: 'Praia do Indaiá (Canto do Indaiá)',
+        neighborhood: 'Bertioga · Litoral Paulista (~110 km de SP)',
+        priceText: 'Aberto e Gratuito para espectadores na praia',
+        isFree: true,
+        why: 'Oportunidade ao ar livre no litoral paulista para assistir de perto às largadas, contornos de boia, transições água-corrida e chegadas na calma Praia do Indaiá.',
+        details: [
+          ['Modalidade e Nível', 'Natação em águas abertas e Aquathlon · Nível Estadual / Regional.'],
+          ['Acesso do Público', 'Livre e gratuito ao longo da faixa de areia e área de transição.'],
+          ['Verificação', 'TH5 Eventos, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'TH5 Eventos', url: 'https://www.th5eventos.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-5',
+        category: 'esportes',
+        title: 'Superliga Masculina em Guarulhos: Vôlei Guarulhos x Norde (08/12) & x São José (12/12)',
+        subtitle: 'Vôlei · Nível Nacional (Rodadas 8 e 9 do 1º turno na Grande SP)',
+        dateText: '08/12 (terça-feira, 18h30) e 12/12/2026 (sábado, 18h30)',
+        dates: ['2026-12-08', '2026-12-12'],
+        location: 'Ginásio Arnaldo José Celeste (Ponte Grande) — Av. Domingos Fanganielo, 315',
+        neighborhood: 'Ponte Grande · Guarulhos - Grande SP (Acesso rápido via Marginal/Dutra)',
+        priceText: 'Ingressos via Sympla (portões abrem 1h30 antes)',
+        isFree: false,
+        why: 'Duas partidas em casa do Vôlei Guarulhos na Grande SP (incluindo o clássico regional de sábado, 12/12, contra o Viapol Vôlei São José) em um ginásio compacto e muito próximo da quadra.',
+        details: [
+          ['Jogos na Janela', '08/12 (terça, 18h30): Vôlei Guarulhos x Norde Vôlei · 12/12 (sábado, 18h30): Vedacit/Sil Vôlei Guarulhos x Viapol Vôlei São José.'],
+          ['Verificação', 'CBV e Sympla / Vôlei Guarulhos, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-6',
+        category: 'esportes',
+        title: 'Superliga Masculina: Suzano Vôlei x Montes Claros Vôlei',
+        subtitle: 'Vôlei · Nível Nacional (8ª rodada do 1º turno na Arena Suzano)',
+        dateText: '08/12/2026 (terça-feira), às 18h30',
+        dates: ['2026-12-08'],
+        location: 'Arena Suzano — Av. Senador Roberto Simonsen, 90',
+        neighborhood: 'Jardim Imperador · Suzano - Grande SP (Acessível via Linha 11-Coral CPTM)',
+        priceText: 'Ingresso online (com opção habitual de ingresso solidário + 1 kg de alimento)',
+        isFree: false,
+        why: 'A Arena Suzano é uma das praças mais vibrantes e barulhentas do voleibol paulista, recebendo um confronto tradicional da Superliga Masculina.',
+        details: [
+          ['Equipes e Nível', 'Suzano Vôlei x Montes Claros Vôlei · Competição Nacional (Superliga Masculina CBV).'],
+          ['Verificação', 'CBV e Suzano Vôlei, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Suzano Vôlei', url: 'https://suzanovoleioficial.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-7',
+        category: 'esportes',
+        title: 'Superliga Feminina: Flor de Ypê Paulistano Barueri x Fluminense',
+        subtitle: 'Vôlei · Nível Nacional (9ª rodada do 1º turno) · Entrada Gratuita',
+        dateText: '09/12/2026 (quarta-feira), às 21h00',
+        dates: ['2026-12-09'],
+        location: 'Ginásio Poliesportivo José Corrêa — Av. Guilherme Perereca Guglielmo, 1000',
+        neighborhood: 'Centro · Barueri - Grande SP (Próximo à Estação Barueri Linha 8-Diamante)',
+        priceText: 'Gratuito (mediante emissão antecipada de ingresso digital via Sympla)',
+        isFree: true,
+        why: 'Grande jogo noturno da Superliga Feminina na Região Metropolitana com entrada gratuita, opondo a jovem equipe comandada por Wagão ao tradicional Fluminense.',
+        details: [
+          ['Acesso do Público', 'Entrada gratuita com reserva digital obrigatória pela Sympla nos canais do Barueri Volleyball Club.'],
+          ['Nota Editorial sobre Natação (08 a 12/12)', 'O Campeonato Brasileiro Infantil de Natação (Troféu Maurício Bekenn) ocorre no Clube Paineiras do Morumby de 08 a 12/12, mas está sinalizado com "acesso do público externo não confirmado" por ocorrer em clube social fechado.'],
+          ['Verificação', 'CBV, Fluminense FC e Barueri Volleyball Club, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Barueri Volleyball Club', url: 'https://bvc-volei.org' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       }
     ];
@@ -1411,7 +1723,7 @@
           <button
             onclick="selectCategory('${cat.id}')"
             style="left: ${leftPct.toFixed(2)}%; top: ${topPct.toFixed(2)}%;"
-            class="m3-node absolute -translate-x-1/2 -translate-y-1/2 w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-full flex flex-col items-center justify-center text-center p-1.5 cursor-pointer border-2 z-10 ${
+            class="m3-node absolute -translate-x-1/2 -translate-y-1/2 w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full flex flex-col items-center justify-center text-center p-1 cursor-pointer border-2 z-10 ${
               active
                 ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] m3-node-active'
                 : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
