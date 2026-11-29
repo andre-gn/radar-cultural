@@ -1,0 +1,4 @@
+# Ignorar arquivos locais de credenciais e estado de polling
+.env
+*.secret*
+.telegram_offset
