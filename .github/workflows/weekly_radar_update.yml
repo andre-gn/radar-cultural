@@ -1,0 +1,55 @@
+name: Atualizacao Semanal do Radar Cultural (Nuvem)
+
+on:
+  # Toda quarta-feira às 18:00 horário de São Paulo (21:00 UTC) — roda mesmo com o PC desligado!
+  schedule:
+    - cron: '0 21 * * 3'
+
+  # Permite disparar manualmente a qualquer momento pela aba Actions do GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar SDK oficial do Google Gemini
+        run: pip install --quiet google-genai
+
+      - name: Executar os 8 agentes em paralelo e atualizar index.html
+        id: build
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/weekly_cloud_update.py
+
+      - name: Commit e Push da nova versão para o GitHub Pages
+        run: |
+          git config user.name "Radar Cultural Bot"
+          git config user.email "radar-cultural-bot@users.noreply.github.com"
+          git add index.html v*.html README.md
+          git commit -m "chore: atualização semanal automática ${{ steps.build.outputs.new_version }} (${{ steps.build.outputs.date_range }})"
+          git push
+
+      - name: Criar Release no GitHub mantendo histórico
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.build.outputs.new_version }}" \
+            --title "${{ steps.build.outputs.new_version }} — Radar Cultural (${{ steps.build.outputs.date_range }})" \
+            --notes "Atualização automática em nuvem com os 8 agentes (${{ steps.build.outputs.event_count }} eventos verificados para os próximos 2 finais de semana)."
+
+      - name: Avisar o grupo do Telegram sobre a nova versão
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/telegram_github_bot.py --notify-update
