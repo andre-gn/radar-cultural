@@ -129,13 +129,28 @@ def send_message(token, chat_id, text):
         )
 
 
-def format_single_category(cat_key, events):
+def parse_meta(index_path="index.html"):
+    version, date_range = "v2.0", "06/12 a 20/12"
+    if not os.path.exists(index_path):
+        return version, date_range
+    with open(index_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    vm = re.search(r'<option value="index\.html" selected>(v\d+\.\d+)', content)
+    if vm:
+        version = vm.group(1)
+    dm = re.search(r'(\d{2}/\d{2} a \d{2}/\d{2})', content)
+    if dm:
+        date_range = dm.group(1)
+    return version, date_range
+
+
+def format_single_category(cat_key, events, date_range="06/12 a 20/12"):
     cat_label = CATEGORY_LABELS[cat_key]
     items = [e for e in events if e["category"] == cat_key]
     free_count = sum(1 for e in items if e["isFree"])
     lines = [
         f"<b>{cat_label}</b>",
-        f"<i>{len(items)} eventos na programação ({free_count} gratuitos) · até 13/12</i>\n",
+        f"<i>{len(items)} eventos na programação ({free_count} gratuitos) · {date_range}</i>\n",
     ]
     for idx, ev in enumerate(items, 1):
         free_tag = " 🟢 <b>[GRÁTIS]</b>" if ev["isFree"] else ""
@@ -182,14 +197,16 @@ def build_response(cmd, events):
     now = datetime.now(BRT)
     today_str = now.strftime("%Y-%m-%d")
     today_br = now.strftime("%d/%m/%Y")
+    version, date_range = parse_meta("index.html")
 
     if cmd in COMMAND_TO_CATEGORY:
-        return format_single_category(COMMAND_TO_CATEGORY[cmd], events)
+        return format_single_category(COMMAND_TO_CATEGORY[cmd], events, date_range)
 
     if cmd in ("/site", "/link"):
         return (
-            f"🌐 <b>Radar Cultural SP — Painel Interativo (v1.1)</b>\n\n"
+            f"🌐 <b>Radar Cultural SP — Painel Interativo ({version})</b>\n\n"
             f"👉 <a href=\"{SITE_URL}\">{SITE_URL}</a>\n\n"
+            f"• <b>Janela ativa:</b> {date_range}\n"
             f"• <b>Roda de 8 Agentes:</b> Shows, Festas, Cinema, Exposições, Oficinas, Feiras, Dança e Esportes\n"
             f"• <b>Histórico:</b> Seletor de versões no topo da página"
         )
@@ -197,8 +214,8 @@ def build_response(cmd, events):
     if cmd in ("/resumo", "/grupos", "/categorias", "/contar"):
         free_total = sum(1 for e in events if e["isFree"])
         lines = [
-            "📊 <b>Resumo por Grupo — Radar Cultural SP (v1.1)</b>",
-            "<i>Toque no comando de cada grupo para ver todos os eventos dele:</i>\n",
+            f"📊 <b>Resumo por Grupo — Radar Cultural SP ({version})</b>",
+            f"<i>Janela ativa: {date_range} · Toque no comando de cada grupo:</i>\n",
         ]
         for cat_key, cat_label in CATEGORY_LABELS.items():
             cat_evs = [e for e in events if e["category"] == cat_key]
@@ -230,7 +247,7 @@ def build_response(cmd, events):
 
     if cmd == "/gratis":
         filtered = [e for e in events if e["isFree"]]
-        return format_events_list(filtered, "💸 Todos os Eventos 100% Gratuitos no Radar", "Janela até 13/12/2026")
+        return format_events_list(filtered, "💸 Todos os Eventos 100% Gratuitos no Radar", f"Janela {date_range}")
 
     return (
         f"🎭 <b>Bot do Radar Cultural SP (@radar_sp_al_bot)</b>\n\n"
