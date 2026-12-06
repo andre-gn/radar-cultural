@@ -1,12 +1,7 @@
 name: Telegram Bot & Notificacoes do Radar Cultural
 
 on:
-  # 1. Dispara aviso automático no grupo sempre que index.html for atualizado na branch main ou uma Release for criada
-  push:
-    branches:
-      - main
-    paths:
-      - 'index.html'
+  # 1. Dispara aviso automático único no grupo sempre que uma nova Release for publicada
   release:
     types: [published]
 
