@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Cultural SP — Material Design 3</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #121318;
+      --card: #1b1d24;
+      --border: #2c2f3a;
+      --foreground: #e3e2e9;
+      --muted-foreground: #9ca3b5;
+      --placeholder: #6e7588;
+      --primary: #b8c4ff;
+      --primary-foreground: #0d1d6b;
+      --secondary: #282b38;
+      --secondary-foreground: #dbe1ff;
+      --success: #6dd58c;
+      --link: #b8c4ff;
+    }
+    html.light {
+      --background: #f8f9ff;
+      --card: #ffffff;
+      --border: #dfe2eb;
+      --foreground: #191c20;
+      --muted-foreground: #545f70;
+      --placeholder: #74777f;
+      --primary: #3556c8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e7ff;
+      --secondary-foreground: #0d1d6b;
+      --success: #146c2e;
+      --link: #3556c8;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Material Design 3 Elevation & Motion */
+    .m3-surface {
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .m3-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+                  border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22);
+    }
+    .m3-pill {
+      border-radius: 9999px;
+      transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-node {
+      transition: transform 240ms cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 240ms cubic-bezier(0.2, 0, 0, 1),
+                  border-color 240ms cubic-bezier(0.2, 0, 0, 1),
+                  background-color 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .m3-node:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .m3-node-active {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 8px 22px -4px rgba(0, 0, 0, 0.35);
+    }
+    .reading-measure {
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body class="m3-surface antialiased min-h-screen p-0 m-0">
+
+  <!-- M3 Top App Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+          RC
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Radar Cultural · São Paulo</h1>
+            <span class="px-2.5 py-0.5 text-xs font-medium m3-pill bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
+              28/11 a 13/12 (Dom)
+            </span>
+            <select
+              onchange="if(this.value) window.location.href=this.value"
+              class="px-2.5 py-0.5 text-xs font-mono font-semibold m3-pill bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] cursor-pointer focus:outline-none"
+              title="Histórico de versões do Radar Cultural"
+            >
+              <option value="index.html">v2.0 (8 Agentes · 06/12 a 20/12)</option>
+              <option value="v1.1.html" selected>v1.1 (8 Agentes · até 13/12)</option>
+              <option value="v1.0.html">v1.0 (7 Agentes · até 10/12)</option>
+            </select>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">
+            Orquestração de 8 agentes editoriais · Atualizado em 29/11/2026 (v1.1)
+          </p>
+        </div>
+      </div>
+
+      <!-- M3 Search Pill & Quick Toggles -->
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end min-w-[240px]">
+        <div class="relative flex-1 sm:w-64">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)]">🔎</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar evento, artista, local..."
+            oninput="applyFilters()"
+            class="w-full bg-[var(--background)] border border-[var(--border)] m3-pill pl-9 pr-8 py-2 text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          />
+          <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">✕</button>
+        </div>
+
+        <button
+          id="btn-saved-top"
+          onclick="toggleSavedFilter()"
+          class="px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0"
+          title="Filtrar Meu Roteiro"
+        >
+          <span>★</span>
+          <span class="hidden sm:inline">Roteiro</span>
+          <span id="saved-count-pill" class="font-mono font-bold">0</span>
+        </button>
+        <button
+          id="btn-theme-toggle"
+          onclick="document.documentElement.classList.toggle('light')"
+          class="px-3 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium cursor-pointer shrink-0"
+          title="Alternar Tema Claro/Escuro"
+        >
+          ◐
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- HERO SECTION: Circular Radial Hub + Active Agent Editorial Card -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- Left: Radial Category Wheel (All 7 categories in a circle + Center All) -->
+      <div class="lg:col-span-6 m3-card p-4 sm:p-6 flex flex-col items-center justify-between">
+        <div class="w-full flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Roda de Curadoria (8 Agentes · v1.1)
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">
+            Toque em um nó para filtrar
+          </span>
+        </div>
+
+        <!-- Circular Hub Container -->
+        <div class="relative w-[310px] h-[310px] sm:w-[360px] sm:h-[360px] my-2 select-none shrink-0">
+          <!-- Decorative SVG Orbit Rings & Spokes -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 360">
+            <circle cx="180" cy="180" r="126" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <circle cx="180" cy="180" r="56" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.6" />
+            <g id="wheel-spokes"></g>
+          </svg>
+
+          <!-- Center Node: TODOS -->
+          <button
+            id="wheel-center-node"
+            onclick="selectCategory('all')"
+            style="left: 50%; top: 50%;"
+            class="m3-node absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-center p-2 cursor-pointer border-2 z-10"
+          >
+            <span class="text-lg sm:text-xl leading-none mb-1">✦</span>
+            <span class="text-xs sm:text-sm font-bold leading-tight">Visão Geral</span>
+            <span id="center-total-badge" class="text-xs font-mono opacity-85 mt-0.5">45 eventos</span>
+          </button>
+
+          <!-- 7 Perimeter Category Nodes injected via JS -->
+          <div id="wheel-perimeter-nodes"></div>
+        </div>
+
+        <div class="w-full flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+          <span>🟢 <strong id="stat-free" class="text-[var(--foreground)] font-mono">22</strong> opções gratuitas</span>
+          <span>📌 <strong id="stat-total" class="text-[var(--foreground)] font-mono">45</strong> verificadas</span>
+        </div>
+      </div>
+
+      <!-- Right: Material Editorial Summary & Reading Controls -->
+      <div class="lg:col-span-6 m3-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="agent-hero-icon" class="w-12 h-12 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-2xl shrink-0">
+                ✦
+              </div>
+              <div>
+                <div id="agent-hero-tag" class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+                  Orquestração Completa · 8 Agentes (v1.1)
+                </div>
+                <h2 id="agent-hero-title" class="text-lg sm:text-xl font-bold tracking-tight">
+                  Panorama Cultural de São Paulo
+                </h2>
+              </div>
+            </div>
+            <span id="agent-hero-count" class="px-3 py-1 m3-pill text-xs font-mono font-semibold bg-[var(--background)] border border-[var(--border)] shrink-0">
+              45 itens
+            </span>
+          </div>
+
+          <p id="agent-hero-desc" class="text-sm text-[var(--muted-foreground)] reading-measure">
+            Selecione qualquer uma das 7 categorias no círculo ao lado para focar em um recorte editorial específico — ou navegue abaixo no modo de leitura contínua com cartões amplos e tipografia confortável.
+          </p>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)] flex items-center gap-1.5">
+                <span>💡</span> Roteiro Cruzado Sugerido
+              </span>
+              <button onclick="nextSynergy()" class="px-2.5 py-1 m3-pill border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer">
+                Outra sugestão ↻
+              </button>
+            </div>
+            <p id="synergy-text" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+              <strong>05 e 06/12 na Cinemateca:</strong> Combine a <em>Feira Sabor Nacional de Natal</em> (Feiras) durante o dia com as sessões gratuitas em 4K da <em>Jornada Glauber Rocha</em> (Cinema).
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-3 border-t border-[var(--border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-free-only"
+                onclick="toggleFreeOnly()"
+                class="px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
+              >
+                <span>💸</span> Só Entrada Gratuita
+              </button>
+
+              <button
+                id="btn-saved-only"
+                onclick="toggleSavedFilter()"
+                class="px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
+              >
+                <span>★</span> Meu Roteiro
+              </button>
+            </div>
+
+            <div class="inline-flex m3-pill border border-[var(--border)] bg-[var(--background)] p-1">
+              <button
+                id="view-reading"
+                onclick="setViewMode('reading')"
+                class="px-3 py-1.5 m3-pill text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer"
+              >
+                Leitura Editorial
+              </button>
+              <button
+                id="view-grid"
+                onclick="setViewMode('grid')"
+                class="px-3 py-1.5 m3-pill text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer"
+              >
+                Grade (2 col)
+              </button>
+              <button
+                id="view-timeline"
+                onclick="setViewMode('timeline')"
+                class="px-3 py-1.5 m3-pill text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer"
+              >
+                Por Dia
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0 mr-1">Data:</span>
+            <div id="date-tabs" class="flex items-center gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-2">
+      <div id="results-label">Mostrando todos os 45 eventos</div>
+      <button id="btn-reset-all" onclick="resetAllFilters()" class="hidden px-3 py-1 m3-pill bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium cursor-pointer">
+        Limpar filtros ✕
+      </button>
+    </div>
+
+    <main id="events-container" class="min-w-0"></main>
+
+  </div>
+
+  <!-- M3 Dialog / Bottom Sheet Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[var(--card)] border border-[var(--border)] w-full sm:max-w-2xl rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] overflow-y-auto p-5 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+        <div class="space-y-1.5 min-w-0">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-2"></div>
+          <h2 id="modal-title" class="text-lg sm:text-2xl font-bold leading-snug tracking-tight"></h2>
+          <p id="modal-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+        <button onclick="closeModal()" class="px-3 py-1.5 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer shrink-0">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-sm reading-measure"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+        <button id="modal-save-btn" onclick="toggleSaveFromModal()" class="px-4 py-2.5 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-medium cursor-pointer flex items-center gap-2">
+          ★ Salvar no Roteiro
+        </button>
+        <div id="modal-links" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: 'all',
+        shortName: 'Todos',
+        name: 'Visão Geral (v1.1)',
+        icon: '✦',
+        agent: 'Todos os 8 Agentes (v1.1)',
+        mission: 'Curadoria consolidada de São Paulo e região entre 28/11 e 13/12/2026 (domingo). Inclui o novo Agente 08 (Esportes) e a atualização de prioridade do Agente 07 (Dança: Festas de Forró com Aula).'
+      },
+      {
+        id: 'shows',
+        shortName: 'Shows',
+        name: '01 · Shows & Festivais',
+        icon: '🎸',
+        agent: 'Agente 01: Shows e Festivais',
+        mission: 'Música brasileira, pop rock nacional, indie e festivais com afinidade com referências como Pitty, além de apresentações acessíveis no Sesc e centros culturais.'
+      },
+      {
+        id: 'festas',
+        shortName: 'Festas',
+        name: '02 · Festas LGBTQIA+',
+        icon: '🪩',
+        agent: 'Agente 02: Festas Pop & LGBTQIA+',
+        mission: 'Noites dançantes voltadas ao público LGBTQIA+/gay com repertório de pop brasileiro, divas do pop internacional e funk pop dançante (referências: ZIG Duplex, Kevinho, Augusta).'
+      },
+      {
+        id: 'cinema',
+        shortName: 'Cinema',
+        name: '03 · Cinema',
+        icon: '🎬',
+        agent: 'Agente 03: Cinema',
+        mission: 'Estreias e maratonas de terror/horror, cinema brasileiro contemporâneo e restaurado em 4K, mostras em cinemas de rua e promoções verificadas.'
+      },
+      {
+        id: 'cultura',
+        shortName: 'Cultura',
+        name: '04 · Exposições',
+        icon: '🖼️',
+        agent: 'Agente 04: Cultura e Exposições',
+        mission: 'Arte brasileira e latino-americana, retrospectivas de grandes artistas e mostras com entrada gratuita ou dias de gratuidade na capital.'
+      },
+      {
+        id: 'cursos',
+        shortName: 'Oficinas',
+        name: '05 · Oficinas & Cursos',
+        icon: '🏺',
+        agent: 'Agente 05: Atividades Manuais e Cursos',
+        mission: 'Experiências práticas de aprender fazendo: cerâmica de alta temperatura, bordado livre, bordado em papel, colagem analógica e impressão 3D.'
+      },
+      {
+        id: 'feiras',
+        shortName: 'Feiras',
+        name: '06 · Feiras & Parques',
+        icon: '🌿',
+        agent: 'Agente 06: Feiras de Rua e Ao Ar Livre',
+        mission: 'Feiras gastronômicas, pequenos produtores, design autoral e eventos culturais em parques, Memorial da América Latina, Cinemateca e Ibirapuera.'
+      },
+      {
+        id: 'danca',
+        shortName: 'Dança',
+        name: '07 · Dança (Forró & Vogue)',
+        icon: '💃',
+        agent: 'Agente 07: Dança (Atualizado v1.1)',
+        mission: 'Prioridade 1: Festas e bailes de Forró com aula antes do baile (aprender e praticar na mesma ocasião). Prioridade 2: Aulas sem festa. Prioridade 3: Bailes tradicionais, além de Vogue / Cultura Ballroom.'
+      },
+      {
+        id: 'esportes',
+        shortName: 'Esportes',
+        name: '08 · Esportes & Competições',
+        icon: '🏐',
+        agent: 'Agente 08: Esportes e Competições (Novo v1.1)',
+        mission: 'Competições esportivas para assistir presencialmente como espectador em São Paulo e região: jogos da Superliga Masculina e Feminina de Vôlei, ginástica, natação, águas abertas e remo.'
+      }
+    ];
+
+    const DATES = [
+      { id: 'all', label: 'Todos' },
+      { id: '2026-11-28', label: '28/11 Sáb' },
+      { id: '2026-11-29', label: '29/11 Dom' },
+      { id: '2026-11-30', label: '30/11 Seg' },
+      { id: '2026-12-01', label: '01/12 Ter' },
+      { id: '2026-12-02', label: '02/12 Qua' },
+      { id: '2026-12-03', label: '03/12 Qui' },
+      { id: '2026-12-04', label: '04/12 Sex' },
+      { id: '2026-12-05', label: '05/12 Sáb' },
+      { id: '2026-12-06', label: '06/12 Dom' },
+      { id: '2026-12-07', label: '07/12 Seg' },
+      { id: '2026-12-08', label: '08/12 Ter' },
+      { id: '2026-12-09', label: '09/12 Qua' },
+      { id: '2026-12-10', label: '10/12 Qui' },
+      { id: '2026-12-11', label: '11/12 Sex' },
+      { id: '2026-12-12', label: '12/12 Sáb' },
+      { id: '2026-12-13', label: '13/12 Dom' }
+    ];
+
+    const SYNERGIES = [
+      "<strong>05 e 06/12 na Cinemateca:</strong> Combine a <em>Feira Sabor Nacional de Natal</em> (Feiras) durante o dia com as sessões gratuitas em 4K da <em>Jornada Glauber Rocha</em> (Cinema).",
+      "<strong>03/12 no CCSP (Vergueiro):</strong> Às 18h tem <em>Aula Aberta de Forró</em> e logo em seguida, às 19h, show gratuito de <em>Xaxado Novo</em> no Jardim Sul (Shows + Dança).",
+      "<strong>Quartas (02 e 09/12) na Av. Paulista:</strong> Faça as oficinas gratuitas de <em>Bordado</em> ou <em>Impressão 3D</em> no Sesc Paulista e visite <em>Cosmo/Chão</em> + <em>Ocupação Hector Babenco</em> ao lado no Itaú Cultural.",
+      "<strong>Sábados (28/11 e 05/12) no Centro:</strong> Pela manhã tem <em>Oficina de Colagem</em> na República (05/12), à tarde entrada gratuita na <em>Pinacoteca</em> (Sara Ramo & Beatriz Milhazes) e à noite festa na <em>ZIG Duplex</em>.",
+      "<strong>10/12 no Sesc Pompeia:</strong> Visite gratuitamente a exposição <em>Rosa Magalhães: Esplendor Caleidoscópico</em> na Área de Convivência antes do show do <em>Criolo</em> na Comedoria às 21h."
+    ];
+
+    const EVENTS = [
+      {
+        id: 'shows-1',
+        category: 'shows',
+        title: 'Letrux — Encerramento da turnê SadSexySillySongs',
+        subtitle: 'Indie / Pop Rock Alternativo Brasileiro',
+        dateText: '28/11/2026 (sábado), casa às 19h30 | show às 21h00',
+        dates: ['2026-11-28'],
+        location: 'Casa Natura Musical — Rua Artur de Azevedo, 2134',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: 'R$ 45,00 (meia Lote 1) / R$ 90,00 (inteira)',
+        isFree: false,
+        why: 'Nome central do indie e pop rock alternativo brasileiro, Letrux compartilha público, presença de palco intensa e lirismo autoral com a cena de Pitty.',
+        details: [
+          ['Evento / Artista', 'Letrux (show de encerramento da turnê SadSexySillySongs)'],
+          ['Preço e Taxas', 'R$ 45,00 (meia-entrada – Lote 1 Pista em pé) e R$ 90,00 (inteira – Lote 1 Pista em pé); sem taxa na bilheteria física da Casa Natura Musical ou sujeito a taxa na Sympla.'],
+          ['Verificação', 'Casa Natura Musical e Sympla, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Casa Natura Musical', url: 'https://casanaturamusical.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'shows-2',
+        category: 'shows',
+        title: 'Aterciopelados no Cine Joia (MUCHO! Ciudad Sonora)',
+        subtitle: 'Rock Alternativo Latino-Americano',
+        dateText: '29/11/2026 (domingo), casa às 17h00 | show às 19h00',
+        dates: ['2026-11-29'],
+        location: 'Cine Joia — Praça Carlos Gomes, 82',
+        neighborhood: 'Liberdade · São Paulo - SP',
+        priceText: 'A partir de R$ 150 (meia) / R$ 160 (social)',
+        isFree: false,
+        why: 'Banda histórica do rock alternativo latino-americano liderada por Andrea Echeverri, referência de rock com protagonismo feminino e guitarras marcantes.',
+        details: [
+          ['Preços e Lotes', 'R$ 150 a R$ 170 (meia-entrada legal), R$ 160 a R$ 180 (meia social mediante 1 kg de alimento) e R$ 300 a R$ 380 (inteira).'],
+          ['Verificação', 'Cine Joia e Sympla, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Cine Joia', url: 'https://cinejoia.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'shows-3',
+        category: 'shows',
+        title: 'Noite UMA Produtora na SIM São Paulo 2026',
+        subtitle: 'Alice Caymmi, Júlia Mestre, Bia Ferreira, Majur, Dexter e mais',
+        dateText: '30/11/2026 (segunda-feira), abertura às 19h00',
+        dates: ['2026-11-30'],
+        location: 'Cine Joia — Praça Carlos Gomes, 82',
+        neighborhood: 'Liberdade · São Paulo - SP',
+        priceText: 'A partir de R$ 50 (meia / ingresso social)',
+        isFree: false,
+        why: 'Reúne em um único palco 12 nomes fortes do pop brasileiro alternativo e contemporâneo, com destaque para a atitude pop-rock e performática de Alice Caymmi, Júlia Mestre e Bia Ferreira.',
+        details: [
+          ['Line-up completo', 'Alice Caymmi, Júlia Mestre, Bia Ferreira, Majur, Dexter, Os Tropix, Bia Soull, Celo Dut, Dora Sanches, Léo da Bodega, Leoa e Veja Luz.'],
+          ['Preços', 'Lote 1: R$ 50 (meia e social com 1 kg de alimento) / R$ 100 (inteira); Lote 2: R$ 60 / R$ 120; Lote 3: R$ 70 / R$ 140.'],
+          ['Verificação', 'Cine Joia, SIM São Paulo e Shotgun, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Cine Joia', url: 'https://cinejoia.com.br' },
+          { label: 'Shotgun', url: 'https://shotgun.live' }
+        ]
+      },
+      {
+        id: 'shows-4',
+        category: 'shows',
+        title: 'Noite Bananada na SIM SP 2026',
+        subtitle: 'Flávia Carolina & Dinho Almeida (Boogarins), Pelados, Célia Sampaio',
+        dateText: '01/12/2026 (terça-feira), das 19h00 às 23h55',
+        dates: ['2026-12-01'],
+        location: 'Cine Joia — Praça Carlos Gomes, 82',
+        neighborhood: 'Liberdade · São Paulo - SP',
+        priceText: 'Ingresso Social (1kg alimento) / Credencial SIM',
+        isFree: false,
+        why: 'Showcase assinado pelo Festival Bananada, focado na cena de guitarras, indie rock e psicodelia brasileira (com Dinho do Boogarins e a banda paulistana Pelados).',
+        details: [
+          ['Atrações', 'Flávia Carolina & Dinho Almeida (Boogarins), Pelados, Célia Sampaio, Cool Sorcery e DJ Bananudo.'],
+          ['Condições', 'Entrada integrada para credenciados da SIM SP e venda de ingressos avulsos com opção de Ingresso Social.'],
+          ['Verificação', 'Cine Joia e SIM São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'SIM São Paulo', url: 'https://www.simsaopaulo.com' },
+          { label: 'Cine Joia', url: 'https://cinejoia.com.br' }
+        ]
+      },
+      {
+        id: 'shows-5',
+        category: 'shows',
+        title: 'Bia Ferreira e Ellen Oléria no Bona',
+        subtitle: 'Show intimista · Música Brasileira Contemporânea, Soul & Rock',
+        dateText: '02/12/2026 (quarta-feira), casa às 19h00 | show às 21h00',
+        dates: ['2026-12-02'],
+        location: 'Bona Casa de Música — Rua Dr. Paulo Vieira, 101',
+        neighborhood: 'Sumaré · São Paulo - SP',
+        priceText: 'R$ 52 (Elo) / R$ 65 (meia/social) / R$ 130',
+        isFree: false,
+        why: 'Encontro intimista de duas potências vocais e autorais da música brasileira contemporânea que transitam entre soul, rock, MPB e canção engajada.',
+        details: [
+          ['Preços', 'R$ 65,00 (meia-entrada ou ingresso social mediante 1 kg de alimento), R$ 52,00 (clientes cartão Elo) e R$ 130,00 (inteira) + taxa Eventim.'],
+          ['Verificação', 'Bona Casa de Música e Eventim, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Bona Casa de Música', url: 'https://www.bona.art.br' },
+          { label: 'Eventim', url: 'https://www.eventim.com.br' }
+        ]
+      },
+      {
+        id: 'shows-6',
+        category: 'shows',
+        title: 'Temporada de Forró no Jardim Sul — Xaxado Novo e Nando do Acordeon',
+        subtitle: 'Shows gratuitos ao ar livre + Aula aberta de Forró (03/12 às 18h)',
+        dateText: '03/12 e 10/12/2026 (quintas-feiras), às 19h00',
+        dates: ['2026-12-03', '2026-12-10'],
+        location: 'Centro Cultural São Paulo (CCSP) — Rua Vergueiro, 1000',
+        neighborhood: 'Paraíso · São Paulo - SP',
+        priceText: 'Gratuito',
+        isFree: true,
+        why: 'Opção 100% gratuita e ao ar livre ao lado do metrô Vergueiro, celebrando a música brasileira e conectando show ao vivo com aula aberta de forró.',
+        details: [
+          ['Programação', '03/12: Aula aberta de forró às 18h00 e show de Xaxado Novo às 19h00. 10/12: Show de Nando do Acordeon às 19h00.'],
+          ['Acesso', 'Entrada gratuita no Jardim Sul do CCSP, sujeita à lotação do espaço.'],
+          ['Verificação', 'Centro Cultural São Paulo (CCSP), verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'shows-7',
+        category: 'shows',
+        title: 'Primavera Sound São Paulo 2026',
+        subtitle: 'Black Pantera, The Strokes, Gorillaz, Ana Frango Elétrico, Julia Mestre e mais',
+        dateText: '05/12 e 06/12/2026 (sáb e dom), das 12h30 às 22h30',
+        dates: ['2026-12-05', '2026-12-06'],
+        location: 'Autódromo de Interlagos — Av. Sen. Teotônio Vilela, 261',
+        neighborhood: 'Interlagos · São Paulo - SP',
+        priceText: 'A partir de R$ 483 (meia/dia) — Evento de preço alto',
+        isFree: false,
+        why: 'Maior festival do período em SP, unindo o rock nacional pesado do Black Pantera (parceiros diretos da cena de Pitty), novo pop brasileiro (Ana Frango Elétrico, Julia Mestre, Johnny Hooker, Gaby Amarantos) e The Strokes/Gorillaz.',
+        details: [
+          ['Destaques Nacionais e Internacionais', 'Sábado (05/12): The Strokes, FKA twigs, Lily Allen, Courtney Barnett, Black Pantera. Domingo (06/12): Gorillaz, Ana Frango Elétrico, Gaby Amarantos, Julia Mestre, Zé Ibarra, Johnny Hooker, Josyara, Melly, Duquesa.'],
+          ['Preços explícitos', 'Primavera Day (1 dia): R$ 483,00 (meia), R$ 627,90 (solidário) e R$ 966,00 (inteira). Passaporte 2 dias: R$ 869,40 (meia), R$ 1.130,22 (solidário) e R$ 1.738,80 (inteira). Taxa de 20% online via Ingresse (sem taxa na bilheteria física na Rua Bela Cintra, 1966).'],
+          ['Verificação', 'Primavera Sound SP e Ingresse, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Primavera Sound SP', url: 'https://www.primaverasound.com/pt/sao-paulo' },
+          { label: 'Ingresse', url: 'https://www.ingresse.com' }
+        ]
+      },
+      {
+        id: 'shows-8',
+        category: 'shows',
+        title: 'Criolo na Comedoria do Sesc Pompeia',
+        subtitle: 'Rap, Rock, Afrobeat e Samba na icônica Comedoria (Duas noites)',
+        dateText: '10/12 (quinta) e 11/12/2026 (sexta-feira), às 21h00',
+        dates: ['2026-12-10', '2026-12-11'],
+        location: 'Sesc Pompeia (Comedoria) — Rua Clélia, 93',
+        neighborhood: 'Pompeia · São Paulo - SP',
+        priceText: 'R$ 21 (Credencial) / R$ 35 (meia) / R$ 70 (inteira)',
+        isFree: false,
+        why: 'Show de um dos maiores nomes da música brasileira contemporânea na Comedoria do Sesc Pompeia com ingresso super acessível.',
+        details: [
+          ['Ingressos e abertura de vendas', 'R$ 21,00 (Credencial Plena), R$ 35,00 (meia-entrada) e R$ 70,00 (inteira), sem taxa. Vendas online no app Credencial Sesc SP / portal em 01/12 às 17h e nas bilheterias físicas em 02/12 às 17h.'],
+          ['Verificação', 'Sesc São Paulo, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
+        ]
+      },
+      {
+        id: 'shows-9',
+        category: 'shows',
+        title: 'Pitty — Turnê ⚡︎ PITTY ⚡︎ (Bate-volta Ribeirão Preto)',
+        subtitle: 'Referência Principal do Perfil · Rock Nacional ao Vivo',
+        dateText: '12/12/2026 (sábado), abertura da casa à noite',
+        dates: ['2026-12-12'],
+        location: 'CHF Espaço Cultural — Ribeirão Preto - SP',
+        neighborhood: 'Ribeirão Preto · Interior de SP (Deslocamento necessário)',
+        priceText: 'Ingressos via Bilheteria Digital',
+        isFree: false,
+        why: 'Com a ampliação da janela até 13/12, entra no radar o show da própria Pitty — referência central do Agente 01 — no interior paulista (na capital ela retorna ao Espaço Unimed em 13/03/2027).',
+        details: [
+          ['Sobre o evento', 'Apresentação oficial da turnê 2026 de Pitty em Ribeirão Preto no sábado, 12/12/2026.'],
+          ['Verificação', 'Bilheteria Digital e agenda oficial Pitty, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Bilheteria Digital', url: 'https://www.bilheteriadigital.com' }
+        ]
+      },
+      {
+        id: 'shows-10',
+        category: 'shows',
+        title: 'Djavan na Mercado Livre Arena Pacaembu',
+        subtitle: 'MPB & Pop Brasileiro Consagrado · Duas noites na nova Arena Pacaembu',
+        dateText: '12/12 (sábado) e 13/12/2026 (domingo), às 20h00',
+        dates: ['2026-12-12', '2026-12-13'],
+        location: 'Mercado Livre Arena Pacaembu — Praça Charles Miller, s/n',
+        neighborhood: 'Pacaembu · São Paulo - SP',
+        priceText: 'Ingressos via Ticketmaster (sujeito a disponibilidade de setor)',
+        isFree: false,
+        why: 'Grande espetáculo de música brasileira no fim de semana de encerramento da janela (12 e 13/12) na Arena Pacaembu.',
+        details: [
+          ['Datas confirmadas', 'Sábado (12/12/2026) e Domingo (13/12/2026) a partir das 20h00.'],
+          ['Verificação', 'Ticketmaster Brasil, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Ticketmaster', url: 'https://www.ticketmaster.com.br' }
+        ]
+      },
+      {
+        id: 'festas-1',
+        category: 'festas',
+        title: 'After do Casamento da Miley @ ZIGduplex',
+        subtitle: 'Pop Internacional, Miley Cyrus & Divas Pop',
+        dateText: '28/11/2026 (sábado), a partir das 23h30',
+        dates: ['2026-11-28'],
+        location: 'ZIG Duplex — Rua Araújo, 155',
+        neighborhood: 'República · São Paulo - SP',
+        priceText: 'R$ 30,00 (antecipado via Shotgun)',
+        isFree: false,
+        why: 'Acontece diretamente na ZIG Duplex — uma das principais referências explícitas de afinidade do perfil — com repertório 100% focado em pop e pista queer/LGBTQIA+.',
+        details: [
+          ['Público e Proposta', 'Festa temática voltada ao público queer/LGBTQIA+ e fãs de música pop, concebida como noite dançante celebratória com sorteio de brinde temático para ingressos antecipados.'],
+          ['Condições', 'Ingresso antecipado a R$ 30,00 na Shotgun. Classificação: 18 anos.'],
+          ['Verificação', 'Shotgun / ZIG Oficial, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'ZIG na Shotgun', url: 'https://shotgun.live/pt-br/venues/zig' }
+        ]
+      },
+      {
+        id: 'festas-2',
+        category: 'festas',
+        title: 'Nine1Nine — One Night Only! @ Kat Klub',
+        subtitle: 'Pop Internacional, Pop BR e Funk Hits (DJs Tintel, Gui, NALU, Jay Cee, Halenka)',
+        dateText: '28/11/2026 (sábado), abertura às 22h00',
+        dates: ['2026-11-28'],
+        location: 'Kat Klub — Rua Augusta, 609',
+        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
+        priceText: 'R$ 20 (antecipado) / R$ 30 a R$ 40 (porta)',
+        isFree: false,
+        why: 'Une público gay/LGBTQIA+ na Rua Augusta com múltiplas pistas dedicadas a pop internacional, pop brasileiro e funk pop dançante.',
+        details: [
+          ['Preços e Lista', 'Antecipado (fila preferencial): a partir de R$ 20,00. Na porta com lista: R$ 30 (seca) ou R$ 60 (consumação); sem lista: R$ 40 (seca) ou R$ 80 (consumação). Couvert de R$ 8 para VIP sem consumo.'],
+          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
+          { label: 'Shotgun', url: 'https://shotgun.live' }
+        ]
+      },
+      {
+        id: 'festas-3',
+        category: 'festas',
+        title: 'Bapho 10 Anos (12h de Festa + Open Bar)',
+        subtitle: 'Pop Nacional, Internacional, Divas Pop e Funk Pop Comercial',
+        dateText: '28/11/2026 (sábado), das 22h00 às 10h00 de domingo',
+        dates: ['2026-11-28'],
+        location: 'Vip Station — Rua Gibraltar, 346',
+        neighborhood: 'Santo Amaro · São Paulo - SP',
+        priceText: 'R$ 77 a R$ 115 (Pista Open Bar) + taxa',
+        isFree: false,
+        why: 'Edição de aniversário de uma das festas abertamente voltadas ao público gay mais conhecidas de SP para cantar e dançar pop e funk a noite inteira.',
+        details: [
+          ['Ingressos Open Bar', 'Pista Open Bar: lotes de R$ 77,00 a R$ 115,00 (+ taxa); Camarote Open Bar: R$ 148,50 a R$ 165,00 (+ taxa) via Sympla. Classificação: 18 anos.'],
+          ['Verificação', 'Sympla, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'festas-4',
+        category: 'festas',
+        title: 'Sem Freio — 14 Anos de Blitz Haus!',
+        subtitle: 'Funk Pop, Pancadão, Pop + Karaokê Gratuito e Fliperamas',
+        dateText: '28/11/2026 (sábado), das 20h00 às 06h00',
+        dates: ['2026-11-28'],
+        location: 'Blitz Haus — Rua Augusta, 657',
+        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
+        priceText: 'A partir de R$ 10 a R$ 30 (antecipado)',
+        isFree: false,
+        why: 'Excelente opção de baixo custo para quem tem alta afinidade com funk brasileiro dançante (referência Kevinho/funk hits) somado a pop e karaokê.',
+        details: [
+          ['Atrações e Estrutura', 'DJs Silvério, Vaz do Bega, Natan RV e 3 convidados. Casa de 3 andares com pista 3D no subsolo, lounge com jogos e karaokê gratuito no piso superior.'],
+          ['Preços', 'Antecipado via Sympla: R$ 10 (lote promocional), R$ 15 (2º lote), R$ 20 a R$ 30 (entrada seca) ou R$ 60 (consumível). Porta sem lista: R$ 45 (seca) ou R$ 80 (consumação).'],
+          ['Verificação', 'Blitz Haus e Sympla, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Blitz Haus', url: 'https://blitzhaus.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'festas-5',
+        category: 'festas',
+        title: 'Mega Conexão (28/11) & Bofesunday (29/11) @ Bofetada Club',
+        subtitle: 'Balada LGBTQIA+ Open Bar · Pop, Funk Pop e Karaokê',
+        dateText: '28/11 (sáb, 20h às 05h) e 29/11/2026 (dom, 20h às 04h30)',
+        dates: ['2026-11-28', '2026-11-29'],
+        location: 'Bofetada Club — Rua Peixoto Gomide, 131',
+        neighborhood: 'Jardim Paulista / Baixo Augusta · São Paulo - SP',
+        priceText: 'R$ 60 (Sáb Open Bar) / R$ 40 (Dom Open Bar)',
+        isFree: false,
+        why: 'Casa abertamente voltada ao público LGBTQIA+ com repertório direto de pop e funk comercial para cantar e dançar e ingresso Open Bar acessível.',
+        details: [
+          ['Programação', 'Sábado (28/11): Mega Conexão Open Bar (R$ 60 antecipado). Domingo (29/11): Bofesunday Open Bar com Dafiny Dezote e Miica (R$ 40 antecipado).'],
+          ['Verificação', 'Sympla, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'festas-6',
+        category: 'festas',
+        title: 'Fica, Vai Ter Pop! (04/12) & Club Miau! (05/12) @ Kat Klub',
+        subtitle: 'Divas Pop, Pop Brasil (Anitta, Pabllo Vittar) e Funk Hits',
+        dateText: '04/12, 05/12, 11/12 (sextas) e 12/12/2026 (sábados), a partir das 22h00',
+        dates: ['2026-12-04', '2026-12-05', '2026-12-11', '2026-12-12'],
+        location: 'Kat Klub — Rua Augusta, 609',
+        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
+        priceText: 'R$ 20 (antecipado) / R$ 30 a R$ 40 (porta)',
+        isFree: false,
+        why: 'Noites focadas em pop brasileiro, divas do pop internacional e funk hits para o público gay/LGBTQIA+ nos fins de semana de dezembro.',
+        details: [
+          ['Diferença entre as noites', 'Sextas (Fica, Vai Ter Pop!): 100% dedicada a hits de Lady Gaga, Beyoncé, Britney, Charli XCX, Chappell Roan, Anitta e Pabllo Vittar. Sábados (Club Miau!): duas pistas com Pop, Pop Brasil, Funk Hits e R&B.'],
+          ['Preços', 'Ingresso antecipado padrão: R$ 20,00 (fila preferencial). Porta com lista: R$ 30 (entrada) ou R$ 60 (consumação).'],
+          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
+          { label: 'Shotgun', url: 'https://shotgun.live' }
+        ]
+      },
+      {
+        id: 'festas-7',
+        category: 'festas',
+        title: 'Sempre Foi Baile (SFB) — Encerramento do Ano @ Ephigenia',
+        subtitle: 'Duas pistas simultâneas: Funk, Pop, Hip Hop, Disco & Dança Urbana',
+        dateText: '12/12/2026 (sábado), noite/madrugada',
+        dates: ['2026-12-12'],
+        location: 'Ephigenia — Viaduto Santa Ifigênia, 66 (Cobertura)',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Ingressos via Sympla (lotes antecipados)',
+        isFree: false,
+        why: 'Com a extensão até 13/12, entra o baile de encerramento de ano do Sempre Foi Baile na cobertura panorâmica do Ephigenia, muito frequentado pelo público queer e fãs de música dançante.',
+        details: [
+          ['Proposta', 'Duas pistas simultâneas misturando Funk, Disco, Hip Hop e intervenções de dança urbana com vista para o Centro de SP.'],
+          ['Verificação', 'Sympla e MeVou, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'cinema-1',
+        category: 'cinema',
+        title: 'Jornada BNDES Glauber Rocha (Pré-estreias 4K + Clássicos)',
+        subtitle: 'Cinema Nacional · Cópias restauradas em 4K e debates',
+        dateText: '02/12 a 06/12/2026 (qua a dom), sessões das 15h às 20h30',
+        dates: ['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'],
+        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
+        neighborhood: 'Vila Clementino · São Paulo - SP',
+        priceText: 'Gratuito (retirada 1h antes na bilheteria)',
+        isFree: true,
+        why: 'Oportunidade rara de assistir gratuitamente na tela grande a obras de Glauber Rocha recém-restauradas em 4K, acompanhadas de debates com especialistas e Paloma Rocha.',
+        details: [
+          ['Programação por dia', '02/12: Di Cavalcanti, di Glauber + Amazonas, Amazonas em 4K (18h30), Glauber 4K (19h30) e debate (20h). 03/12: Pátio + Barravento (17h), painel Cinema Negro (19h) e O Leão de Sete Cabeças (20h). 04/12: História do Brasil em 4K + conversa com Paloma Rocha (18h30). 05/12: Deus e o Diabo na Terra do Sol (20h30). 06/12: O Dragão da Maldade contra o Santo Guerreiro (15h) e A Idade da Terra (17h).'],
+          ['Verificação', 'Cinemateca Brasileira e BNDES, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Cinemateca Brasileira', url: 'https://www.cinemateca.org.br/' }
+        ]
+      },
+      {
+        id: 'cinema-2',
+        category: 'cinema',
+        title: 'Noitão Belas Artes: Edição Os Demônios',
+        subtitle: 'Maratona de Terror na Madrugada (3 filmes em 2 salas temáticas)',
+        dateText: '04/12/2026 (sexta-feira), a partir das 23h00 / 23h30',
+        dates: ['2026-12-04'],
+        location: 'Cine Reag Belas Artes — Rua da Consolação, 2423',
+        neighborhood: 'Consolação · São Paulo - SP',
+        priceText: 'R$ 40,00 (meia) / R$ 80,00 (inteira — 3 filmes)',
+        isFree: false,
+        why: 'O tradicional Noitão do Belas Artes dedica a madrugada ao horror clássico, religioso e folclórico com obras de Ken Russell, Michele Soavi e terror gótico soviético.',
+        details: [
+          ['Programação das Salas', 'Sala 1 (Maldição): 23h30 Os Demônios (1971, Ken Russell) · 01h50 Viy: O Espírito do Mal (1967) · 03h25 Filme Surpresa. Sala 2 (Heresia): 23h00 Os Demônios (1971) · 01h20 A Catedral (La Chiesa, 1989, Michele Soavi) · 02h55 Filme Surpresa.'],
+          ['Verificação', 'Cine Reag Belas Artes e Velox Tickets, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br/' }
+        ]
+      },
+      {
+        id: 'cinema-3',
+        category: 'cinema',
+        title: 'Estreia de Terror: Psicopata Vitoriana (Victorian Psycho)',
+        subtitle: 'Terror / Suspense Psicológico estrelado por Maika Monroe',
+        dateText: 'Estreia em 03/12/2026 (quinta-feira) — em cartaz até 13/12',
+        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Cinemark, Cinépolis e UCI Cinemas em São Paulo',
+        neighborhood: 'Vários bairros · São Paulo - SP',
+        priceText: 'Meia-entrada (50%) e promoções de cada rede',
+        isFree: false,
+        why: 'Estrelado por Maika Monroe (Longlegs, Corrente do Mal) e Thomasin McKenzie, thriller gótico de terror exibido em Cannes sobre uma governanta psicopata em 1858.',
+        details: [
+          ['Sobre o filme', 'Dirigido por Zachary Wigon e distribuído pela Diamond Films, adapta o romance de Virginia Feito com Maika Monroe, Thomasin McKenzie e Jason Isaacs.'],
+          ['Verificação', 'Diamond Films Brasil e Ingresso.com, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Diamond Films', url: 'https://diamondfilms.com.br/' },
+          { label: 'Ingresso.com', url: 'https://www.ingresso.com/' }
+        ]
+      },
+      {
+        id: 'cinema-4',
+        category: 'cinema',
+        title: '9º Phenomena Festival 2026 (Cinema Fantástico e de Horror)',
+        subtitle: 'Terror, Sci-Fi, Retrospectiva Ken Russell 4K e Cinema Mudo com Trilha ao Vivo',
+        dateText: '08/12 a 13/12/2026 (segue até 16/12)',
+        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Centro Cultural São Paulo (CCSP) — Sala Lima Barreto',
+        neighborhood: 'Paraíso (Rua Vergueiro, 1000) · São Paulo - SP',
+        priceText: 'Gratuito (retirada 1h antes na bilheteria)',
+        isFree: true,
+        why: 'Um dos principais festivais independentes de cinema de horror e fantasia de São Paulo com 20 sessões gratuitas e cópias restauradas em 4K.',
+        details: [
+          ['Destaques', 'Retrospectiva Ken Russell (Os Diabos em 4K, Viagens Alucinantes, Tommy e Gothic), sessão de cinema mudo japonês de horror com música ao vivo e raridades do terror. Classificação: 16 anos.'],
+          ['Verificação', 'Centro Cultural São Paulo (CCSP), verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br/' }
+        ]
+      },
+      {
+        id: 'cinema-5',
+        category: 'cinema',
+        title: 'Feito Pipa (Cinema Nacional) + Segunda a R$ 10 no Belas Artes',
+        subtitle: 'Longa brasileiro de Allan Deberton com Lázaro Ramos e Yuri Gomes',
+        dateText: 'Em cartaz de 28/11 a 10/12 (Promoção R$ 10 em 30/11 e 07/12)',
+        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-07'],
+        location: 'Cine Reag Belas Artes, CineSesc, IMS Paulista e Cinesala',
+        neighborhood: 'Consolação / Paulista / Pinheiros · São Paulo - SP',
+        priceText: 'R$ 10 (Segundas no Belas Artes c/ CTPS) | R$ 6 a R$ 12 no CineSesc',
+        isFree: false,
+        why: 'Um dos longas brasileiros mais premiados da temporada, com ótimas opções de desconto nas segundas-feiras do Belas Artes (R$ 10 apresentando CTPS física ou digital) ou no CineSesc.',
+        details: [
+          ['Condições de Desconto', 'Segundas no Belas Artes (30/11 e 07/12): qualquer sessão por R$ 10 mediante apresentação da Carteira de Trabalho (física ou digital, mesmo sem registro ativo). No CineSesc: R$ 6 a R$ 8 (Credencial Plena) e R$ 10 a R$ 12 (meia).'],
+          ['Verificação', 'Cine Belas Artes, Sesc SP e IMS, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br/' },
+          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' }
+        ]
+      },
+      {
+        id: 'cinema-6',
+        category: 'cinema',
+        title: 'Leviticus: Ritual de Sangue (Leviticus)',
+        subtitle: 'Terror Psicológico / Horror Sobrenatural (Sundance Midnight & MixBrasil)',
+        dateText: 'Em cartaz de 28/11 a 10/12/2026 (sessões diárias)',
+        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'],
+        location: 'Cine Satyros Bijou (Praça Roosevelt, 172) e circuito SP',
+        neighborhood: 'Consolação · São Paulo - SP',
+        priceText: 'Meia-entrada legal (50%) aplicável',
+        isFree: false,
+        why: 'Estrelado por Joe Bird (Fale Comigo) e Mia Wasikowska, terror sobrenatural tenso em que uma entidade assume a forma da pessoa que a vítima mais deseja.',
+        details: [
+          ['Sobre o filme', 'Dirigido por Adrian Chiarella, destaque da mostra Midnight de Sundance 2026 e exibido no Festival MixBrasil.'],
+          ['Verificação', 'Mares Filmes e Ingresso.com, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Ingresso.com', url: 'https://www.ingresso.com/' }
+        ]
+      },
+      {
+        id: 'cinema-7',
+        category: 'cinema',
+        title: '11º Panorama do Cinema Suíço + Circuito Spcine (R$ 2 a R$ 4)',
+        subtitle: 'Filmes premiados em Locarno no CineSesc e sessões populares Spcine',
+        dateText: '28/11 a 02/12/2026, sessões diárias às 20h00 no CineSesc',
+        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02'],
+        location: 'CineSesc — Rua Augusta, 2075 (e salas Spcine no CCSP/Olido)',
+        neighborhood: 'Cerqueira César · São Paulo - SP',
+        priceText: 'R$ 6 a R$ 12 (meia/Sesc) | Spcine: R$ 2 a R$ 4 (ou grátis)',
+        isFree: false,
+        why: 'Exibe inéditos do Festival de Locarno com ingressos acessíveis na Rua Augusta, além da retrospectiva gratuita de Alain Tanner no Sesc Digital.',
+        details: [
+          ['Grade 20h no CineSesc', '28/11: Frank & Louis · 29/11: O Senhor Acredita em Anjos, Sr. Drowak? · 30/11: Eu Te Amo, Eu Te Deixo · 01/12: Não Deixe o Sol · 02/12: Olá, Betty.'],
+          ['Desconto Permanente Spcine', 'Salas do Circuito Spcine (CCSP e Galeria Olido) operam com ingressos a R$ 4 (inteira) e R$ 2 (meia), mais sessões gratuitas de Open Air no Jardim Suspenso do CCSP em 03, 04, 05 e 10/12.'],
+          ['Verificação', 'Sesc São Paulo e Circuito Spcine, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' }
+        ]
+      },
+      {
+        id: 'cultura-1',
+        category: 'cultura',
+        title: 'Jesús Soto: obra aberta & Histórias latino-americanas',
+        subtitle: 'Arte Cinética Monumental + 187 obras de 20 países da América Latina',
+        dateText: 'Em cartaz de 28/11 a 13/12 (Grátis às terças 01/12 e 08/12 e sextas 04/12 e 11/12 à noite)',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'MASP (Dois Edifícios) — Av. Paulista, 1578',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: 'Grátis às terças (10h-20h) e sextas (18h-21h) | R$ 42 (meia)',
+        isFree: true,
+        why: 'Recém-inaugurada em 27/11, traz a instalação imersiva Pénétrable BBL Jaune (14m de tubos amarelos pelos quais o público caminha), passagem subterrânea com obra de Beatriz Milhazes e 5 andares de arte latino-americana.',
+        details: [
+          ['Condições de Gratuidade', 'Entrada gratuita para todos às terças-feiras o dia inteiro (10h às 20h) e às sextas-feiras à noite (18h às 21h). Nos demais dias: R$ 85 (inteira) e R$ 42 (meia). Agendamento online obrigatório pelo site do MASP mesmo nos dias gratuitos.'],
+          ['Verificação', 'MASP Oficial, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Ingressos MASP', url: 'https://masp.org.br/ingressos' }
+        ]
+      },
+      {
+        id: 'cultura-2',
+        category: 'cultura',
+        title: 'Tomie Ohtake: o sol daqui (+ Matéria impressa)',
+        subtitle: 'Retrospectiva de 25 anos do Instituto com ~100 pinturas e acervo pessoal',
+        dateText: 'Terça a domingo, das 11h00 às 19h00 (em cartaz até fev/2027)',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Instituto Tomie Ohtake — Rua Coropés, 88',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: '100% Gratuito todos os dias (sem agendamento)',
+        isFree: true,
+        why: 'Reúne cerca de 100 pinturas de diferentes fases de Tomie Ohtake em diálogo com cartas, fotografias, maquetes e documentos inéditos de sua casa-ateliê.',
+        details: [
+          ['Acesso', 'Entrada totalmente gratuita de terça a domingo, das 11h às 19h (última entrada às 18h), sem necessidade de reserva antecipada.'],
+          ['Verificação', 'Instituto Tomie Ohtake, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Instituto Tomie Ohtake', url: 'https://www.institutotomieohtake.org.br/exposicoes/tomie-ohtake-o-sol-daqui/' }
+        ]
+      },
+      {
+        id: 'cultura-3',
+        category: 'cultura',
+        title: 'Sara Ramo: a fúria dos restos vivos & Beatriz Milhazes: gravuras',
+        subtitle: '90 obras e instalações de Sara Ramo + 27 gravuras monumentais de Milhazes',
+        dateText: 'Quarta a segunda, das 10h às 18h (Grátis aos sábados 28/11, 05/12 e 12/12 e dom 13/12)',
+        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-02', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13'],
+        location: 'Pinacoteca de São Paulo (Pina Estação) — Largo General Osório, 66',
+        neighborhood: 'Santa Efigênia / Luz · São Paulo - SP',
+        priceText: 'Grátis aos sábados (28/11 e 05/12) | R$ 20 (meia)',
+        isFree: true,
+        why: 'Maior individual no Brasil da artista hispano-brasileira Sara Ramo no 4º andar, combinada no 2º andar com a coleção de gravuras de Beatriz Milhazes.',
+        details: [
+          ['Condições de Gratuidade', 'Entrada gratuita para todas as pessoas aos sábados (28/11 e 05/12). Nos demais dias (exceto terça, quando fecha): R$ 40 (inteira) e R$ 20 (meia; clientes Itaú pagam meia). O bilhete dá acesso aos 3 edifícios da Pinacoteca.'],
+          ['Verificação', 'Pinacoteca de São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Pinacoteca Oficial', url: 'https://pinacoteca.org.br' }
+        ]
+      },
+      {
+        id: 'cultura-4',
+        category: 'cultura',
+        title: 'Quanto mais desejo, mais invento o que vejo – Fernando Lemos',
+        subtitle: 'Centenário do mestre surrealista e modernista luso-brasileiro (~400 obras)',
+        dateText: 'Terça a domingo, das 10h00 às 20h00',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
+        location: 'IMS Paulista — Av. Paulista, 2424',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: '100% Gratuito todos os dias',
+        isFree: true,
+        why: 'Retrospectiva com 400 itens (fotografias experimentais, pinturas, desenhos, poemas e design) celebrando o centenário de Fernando Lemos.',
+        details: [
+          ['Dica extra no mesmo prédio', 'Aproveite a visita gratuita ao IMS Paulista para ver também a mostra Istambul: crônicas de uma cidade, de Ara Güler, e a Convocatória de Fotolivros ZUM/IMS 2026.'],
+          ['Verificação', 'Instituto Moreira Salles (IMS), verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'IMS Paulista', url: 'https://ims.com.br' }
+        ]
+      },
+      {
+        id: 'cultura-5',
+        category: 'cultura',
+        title: 'Rosa Magalhães: Esplendor Caleidoscópico',
+        subtitle: '107 desenhos originais, croquis e aquarelas da lendária carnavalesca',
+        dateText: 'Terça a sábado (10h às 21h), domingos (10h às 18h)',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
+        location: 'Sesc Pompeia (Área de Convivência) — Rua Clélia, 93',
+        neighborhood: 'Pompeia · São Paulo - SP',
+        priceText: '100% Gratuito (sem agendamento)',
+        isFree: true,
+        why: 'Ocupando a arquitetura de Lina Bo Bardi, revela a sofisticação plástica e a pesquisa histórica de Rosa Magalhães, maior vencedora da história do Sambódromo.',
+        details: [
+          ['Contexto', 'Reúne 107 trabalhos originais preservados no acervo da UERJ, percorrendo mais de 5 décadas de criação em fantasias, alegorias e cenografias.'],
+          ['Verificação', 'Sesc São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
+        ]
+      },
+      {
+        id: 'cultura-6',
+        category: 'cultura',
+        title: 'Cosmo/Chão (Francisco Brennand) & Ocupação Hector Babenco',
+        subtitle: 'Dobradinha gratuita na Av. Paulista: Sesc Paulista + Itaú Cultural',
+        dateText: 'Terça a domingo (Sesc Paulista e Itaú Cultural são vizinhos)',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
+        location: 'Sesc Av. Paulista (nº 119) e Itaú Cultural (nº 149)',
+        neighborhood: 'Bela Vista / Paraíso · São Paulo - SP',
+        priceText: '100% Gratuito em ambos os espaços',
+        isFree: true,
+        why: 'Em prédios colados na ponta da Paulista: escultura cerâmica de Francisco Brennand em diálogo com artistas contemporâneos no Sesc e os arquivos originais do cineasta Hector Babenco no Itaú Cultural.',
+        details: [
+          ['Horários', 'Sesc Paulista (5º andar): terça a sexta 10h-21h30; sáb e dom 10h-18h30. Itaú Cultural: terça a sábado 11h-20h; dom 11h-19h.'],
+          ['Verificação', 'Sesc SP e Itaú Cultural, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Sesc SP', url: 'https://www.sescsp.org.br' },
+          { label: 'Itaú Cultural', url: 'https://www.itaucultural.org.br' }
+        ]
+      },
+      {
+        id: 'cursos-1',
+        category: 'cursos',
+        title: 'Oficinas do Ateliê Público de Cerâmica – "Natal dos Sentidos"',
+        subtitle: 'Cerâmica artesanal, pintura, esmaltação e queima de alta temperatura',
+        dateText: '03/12 a 13/12/2026 (várias turmas diárias)',
+        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Oficina Cultural Oswald de Andrade — Rua Três Rios, 363',
+        neighborhood: 'Bom Retiro (Metrô Tiradentes) · São Paulo - SP',
+        priceText: 'Gratuito (materiais e queima incluídos)',
+        isFree: true,
+        why: 'Programação inaugural aberta ao público do primeiro ateliê público e gratuito de cerâmica de alta temperatura (até 1.260 °C) do espaço.',
+        details: [
+          ['Nível e Acessibilidade', 'Iniciante (aberto ao público geral, com bancadas acessíveis para cadeirantes e turmas com intérprete de Libras).'],
+          ['Inscrição', 'Exige inscrição prévia gratuita sujeita à disponibilidade de vagas nos canais do CULTSP PRO.'],
+          ['Verificação', 'Agência SP e CULTSP PRO, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Inscrições CULTSP PRO', url: 'https://www.cultsppro.org.br/cursos/inscricoes' }
+        ]
+      },
+      {
+        id: 'cursos-2',
+        category: 'cursos',
+        title: 'Bordado de Primavera no Bulevar (Sesc Av. Paulista)',
+        subtitle: 'Bordado livre e criação têxtil coletiva ao ar livre · Nível Iniciante',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 10h30 às 12h30 (2h)',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Sesc Avenida Paulista (Bulevar) — Av. Paulista, 119',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: 'Gratuito (materiais básicos fornecidos)',
+        isFree: true,
+        why: 'Experiência prática e descontraída de aprendizado manual ao ar livre com Jéssica Rampim e Marcela Pupato, sem necessidade de inscrição prévia.',
+        details: [
+          ['Inscrição e Materiais', 'Participação livre por ordem de chegada (a partir de 14 anos). Materiais básicos de uso coletivo disponibilizados pelo Espaço de Tecnologias e Artes.'],
+          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/bordado-de-primavera/' }
+        ]
+      },
+      {
+        id: 'cursos-3',
+        category: 'cursos',
+        title: 'Bordados em Superfícies (Papel, Fotografia e Colagem)',
+        subtitle: 'Bordado manual sobre suportes não convencionais com Maraiza Adami',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 14h30 às 16h30 (2h)',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Sesc Avenida Paulista (Lab 1, 4º andar) — Av. Paulista, 119',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: 'Gratuito (materiais fornecidos no local)',
+        isFree: true,
+        why: 'Vai além do bordado tradicional em tecido ao ensinar como perfurar e costurar sobre papel, fotografias e colagens.',
+        details: [
+          ['Inscrição / Vagas', 'Nível iniciante (a partir de 14 anos). Vagas limitadas com distribuição gratuita de senhas no local 30 minutos antes do início.'],
+          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/bordados-em-superficies/' }
+        ]
+      },
+      {
+        id: 'cursos-4',
+        category: 'cursos',
+        title: 'Criação de Jogos de Montar com Reciclagem e Impressão 3D',
+        subtitle: 'Cultura Maker, prototipagem e reciclagem de PLA com Daniel Seda',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 19h30 às 21h30 (2h)',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Sesc Avenida Paulista (Lab 1, 4º andar) — Av. Paulista, 119',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: 'Gratuito (retirada de senha 30 min antes)',
+        isFree: true,
+        why: 'Combina trabalho manual, design de jogos e impressão 3D no horário noturno (pós-expediente).',
+        details: [
+          ['O que você faz', 'Aprende na prática como reaproveitar descartes e sobras de filamento PLA de impressão 3D para criar peças modulares de encaixe.'],
+          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/criacao-de-jogos-de-montar-com-reciclagem-e-impressao-3d/' }
+        ]
+      },
+      {
+        id: 'cursos-5',
+        category: 'cursos',
+        title: 'Oficina de Arte em Colagem – Edição Papéis (Ateliê Belca)',
+        subtitle: 'Colagem analógica, composição + Quadro A3 emoldurado e café da manhã',
+        dateText: '05/12/2026 (sábado), das 09h00 às 12h30 (3h30 de duração)',
+        dates: ['2026-12-05'],
+        location: 'Ateliê Belca — Rua Araújo, 165, Conj. 11',
+        neighborhood: 'República (50m do Metrô) · São Paulo - SP',
+        priceText: 'Pago por aula avulsa (3 lotes na Sympla · materiais inclusos)',
+        isFree: false,
+        why: 'Manhã criativa de sábado em ateliê independente no Centro, saindo da aula com um quadro autoral tamanho A3 já emoldurado.',
+        details: [
+          ['Materiais incluídos', 'Papéis especiais, tesoura, cola, moldura tamanho A3 para levar a obra pronta para casa e café da manhã. Nível: Iniciante.'],
+          ['Verificação', 'Sympla e Ateliê Belca, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Ateliê Belca', url: 'https://www.belca.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'cursos-6',
+        category: 'cursos',
+        title: 'Workshop de Cerâmica – Especial de Réveillon (Artídoto Ateliê)',
+        subtitle: 'Modelagem manual em argila + Esmaltação e queima de alta temperatura',
+        dateText: '05/12/2026 (sábado), das 09h00 às 12h00 (3h de duração)',
+        dates: ['2026-12-05'],
+        location: 'Casinha — Rua Osvaldo José Barbosa, 11',
+        neighborhood: 'São Miguel Paulista · São Paulo - SP',
+        priceText: 'R$ 172,73 (inclui argila, esmaltação e queima)',
+        isFree: false,
+        why: 'Workshop prático de sábado para colocar a mão na argila do zero e produzir peças autorais que passam por queima real de alta temperatura.',
+        details: [
+          ['O que está incluído', 'Argila, empréstimo de ferramentas, orientação técnica e o processo posterior de esmaltação e queima realizado pelo ateliê para retirada antes das festas.'],
+          ['Verificação', 'Sympla (Artídoto Ateliê), verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'feiras-1',
+        category: 'feiras',
+        title: 'Abertura da 17ª Virada Inclusiva 2026 no Memorial da América Latina',
+        subtitle: 'Shows gratuitos (Tribo de Jah, Ilú Obá de Min), Food Trucks e Feira',
+        dateText: '28/11/2026 (sábado), das 09h00 às 17h00',
+        dates: ['2026-11-28'],
+        location: 'Memorial da América Latina (Portão 12) — Av. Mário de Andrade, 664',
+        neighborhood: 'Barra Funda · São Paulo - SP',
+        priceText: 'Entrada Gratuita (consumo pago nos food trucks)',
+        isFree: true,
+        why: 'Ocupa o Memorial da América Latina (uma das principais referências de local do agente) com shows gratuitos e gastronomia ao lado do metrô Barra Funda.',
+        details: [
+          ['Atrações', 'Shows de Tribo de Jah, Marcelo Rubens Paiva & Rock in Translation, Amanda Mittz e bloco Ilú Obá de Min, além de praça de alimentação e feira de empregabilidade.'],
+          ['Verificação', 'Sympla e Agência SP, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Ingresso Gratuito na Sympla', url: 'https://www.sympla.com.br/evento/virada-inclusiva-2026-no-memorial-da-america-latina/3648783' }
+        ]
+      },
+      {
+        id: 'feiras-2',
+        category: 'feiras',
+        title: 'Feira do Bem — Edição Praça Cidade de Milão',
+        subtitle: '100+ marcas autorais, festival gastronômico, música ao vivo e oficinas',
+        dateText: '29/11/2026 (domingo), das 10h00 às 19h00',
+        dates: ['2026-11-29'],
+        location: 'Praça Cidade de Milão (próximo ao Portão 7 do Parque Ibirapuera)',
+        neighborhood: 'Vila Nova Conceição · São Paulo - SP',
+        priceText: 'Entrada Gratuita (consumo e compras pagos à parte)',
+        isFree: true,
+        why: 'Passeio arborizado de domingo colado ao Parque Ibirapuera para garimpar design autoral, gastronomia e curtir música ao vivo.',
+        details: [
+          ['Destaques', 'Mais de 100 marcas autorais, mercearia gourmet, festival gastronômico e oficinas criativas gratuitas (evento pet friendly).'],
+          ['Verificação', 'Instagram @feiradobemoficial e Visite São Paulo, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Feira do Bem', url: 'https://www.instagram.com/feiradobemoficial/' }
+        ]
+      },
+      {
+        id: 'feiras-3',
+        category: 'feiras',
+        title: 'Feira Sabor Nacional — Edição de Natal na Cinemateca',
+        subtitle: '~100 pequenos produtores gastronômicos, Botecaria e música nos jardins',
+        dateText: '05/12 (sáb, 10h às 19h) e 06/12/2026 (dom, 10h às 18h)',
+        dates: ['2026-12-05', '2026-12-06'],
+        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
+        neighborhood: 'Vila Clementino / Vila Mariana · São Paulo - SP',
+        priceText: 'R$ 10,00 (meia / solidário c/ 1kg alimento) / R$ 20,00',
+        isFree: false,
+        why: 'Uma das feiras gastronômicas mais bem curadas da capital, ocupando os jardins da Cinemateca (pode ser combinada com as sessões gratuitas da Jornada Glauber Rocha no mesmo local).',
+        details: [
+          ['Expositores e Entrada', 'Queijos artesanais, embutidos, doces, cafés, pães, bebidas, espaço Botecaria e praça de alimentação. Entrada: R$ 10 (meia ou mediante 1 kg de alimento) e R$ 20 (inteira); grátis até 10 anos.'],
+          ['Verificação', 'Sympla e Cinemateca Brasileira, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Evento na Sympla', url: 'https://www.sympla.com.br/evento/feira-sabor-nacional/3282138' }
+        ]
+      },
+      {
+        id: 'feiras-4',
+        category: 'feiras',
+        title: 'Futuro Mercado — Edição "O Futuro do Presente"',
+        subtitle: '80 criadores independentes de arte, design, moda autoral e gastronomia',
+        dateText: '05/12 e 06/12/2026 (sábado e domingo), das 11h00 às 19h00',
+        dates: ['2026-12-05', '2026-12-06'],
+        location: 'iBT (Instituto Brasileiro de Teatro) — Av. Brig. Luís Antônio, 277',
+        neighborhood: 'Bela Vista · São Paulo - SP',
+        priceText: 'Entrada Gratuita',
+        isFree: true,
+        why: 'Foca no design independente brasileiro em um espaço cultural revitalizado e coberto na região central (Bela Vista).',
+        details: [
+          ['Programação', 'Cerca de 80 marcas e artistas independentes, talks, oficinas e área gastronômica com comidas e drinques.'],
+          ['Verificação', 'Instagram @futuromercado.co e Viva a Cidade News, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Futuro Mercado', url: 'https://www.instagram.com/futuromercado.co/' }
+        ]
+      },
+      {
+        id: 'feiras-5',
+        category: 'feiras',
+        title: 'Feira de Artes e Artesanato + Abertura do Natal Iluminado de Embu',
+        subtitle: 'Bate-volta de artesanato, plantas, gastronomia e shows na praça',
+        dateText: 'Feira: 28-29/11, 05-06/12 e 12-13/12 (9h-18h) | Natal Iluminado: 05 a 13/12 às 19h',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-05', '2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Largo 21 de Abril e Centro Histórico de Embu das Artes',
+        neighborhood: 'Embu das Artes · Grande São Paulo - SP',
+        priceText: 'Entrada Gratuita',
+        isFree: true,
+        why: 'Une um dos maiores polos de artesanato ao ar livre do estado com a festa gratuita de inauguração das luzes de Natal a partir de 05/12.',
+        details: [
+          ['Como aproveitar', 'Passeio diurno pelas barracas de artesanato, galerias e restaurantes (9h às 18h) emendando com o acendimento das luzes e shows gratuitos a partir das 19h no dia 05/12.'],
+          ['Verificação', 'Prefeitura de Embu das Artes, verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Prefeitura de Embu das Artes', url: 'https://cidadeembudasartes.sp.gov.br/' }
+        ]
+      },
+      {
+        id: 'feiras-6',
+        category: 'feiras',
+        title: 'Vegfest Brasil 2026 — Feira Vegana no Parque Ibirapuera',
+        subtitle: 'Feira gastronômica plant-based, cosméticos, moda e Cozinha Show',
+        dateText: '10/12 a 13/12/2026 (quinta a domingo), das 10h00 às 19h00',
+        dates: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Pavilhão da Bienal no Parque Ibirapuera — Av. Pedro Álvares Cabral, s/n',
+        neighborhood: 'Vila Mariana · São Paulo - SP',
+        priceText: 'Entrada Gratuita na Feira e Cozinha Show (com credenciamento)',
+        isFree: true,
+        why: 'Combina um passeio pelo Parque Ibirapuera com a maior feira vegana das Américas dentro do Pavilhão da Bienal (protegido de chuva).',
+        details: [
+          ['O que é gratuito e o que é pago', 'Acesso à Feira Vegana, Praça de Alimentação, Cozinha Show e Arena é gratuito mediante inscrição online. Apenas o Congresso fechado de palestras exige ingresso pago.'],
+          ['Verificação', 'Vegfest Brasil (SVB), verificado em 28/11/2026']
+        ],
+        links: [
+          { label: 'Vegfest Oficial', url: 'https://vegfest.com.br/' }
+        ]
+      },
+      // AGENTE 07: DANÇA (ATUALIZADO v1.1 — Prioridade 1: Festas com Aula; Prioridade 2: Aulas sem Festa; Prioridade 3: Bailes + Vogue)
+      {
+        id: 'danca-3',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Aulas de Forró Pré-Baile + Baile no Canto da Ema',
+        subtitle: 'Forró Pé de Serra / Universitário · Aula de 1h seguida de Baile na mesma noite',
+        dateText: 'Qua (19h), Qui (19h30), Sex (20h30), Sáb (20h30) e Dom (17h) — até 13/12',
+        dates: ['2026-11-28', '2026-11-29', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Canto da Ema — Av. Brig. Faria Lima, 364',
+        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
+        priceText: 'R$ 28,00 (aula avulsa + dá 50% de desconto no ingresso inteiro do baile)',
+        isFree: false,
+        why: 'Prioridade máxima do Agente 07: permite aprender na aula de 1h dividida em 3 níveis (básico, intermediário e avançado) e já praticar imediatamente no baile com 50% de desconto e sem pegar fila.',
+        details: [
+          ['Horários na janela (28/11 a 13/12)', 'Sábados (28/11, 05/12 e 12/12): aula 20h30 | baile 22h · Domingos (29/11, 06/12 e 13/12): aula 17h | baile 19h · Quartas (02/12 e 09/12): aula 19h | baile 20h · Quintas (03/12 e 10/12): aula 19h30 | baile 20h30 · Sextas (04/12 e 11/12): aula 20h30 | baile 22h.'],
+          ['Pagamento e Condições', 'R$ 28,00 por pessoa na portaria (dinheiro ou PIX). Não requer inscrição prévia nem par.'],
+          ['Verificação', 'Canto da Ema Oficial, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Aulas no Canto da Ema', url: 'https://www.cantodaema.com.br/aulas-de-danca/' }
+        ]
+      },
+      {
+        id: 'danca-7',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Forró da Cidade — Aula + Baile no Jai Club',
+        subtitle: 'Forró Pé de Serra e Raízes · Aula às 19h incluída no ingresso do Baile',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras): Aula 19h às 20h | Baile 20h às 04h',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Jai Club — Rua Vergueiro, 2676',
+        neighborhood: 'Vila Mariana (Metrô Ana Rosa) · São Paulo - SP',
+        priceText: 'R$ 15,00 a R$ 30,00 (ingresso único inclui Aula + Baile)',
+        isFree: false,
+        why: 'Festa tradicional de quarta-feira com aula aberta de 1h incluída antes do baile, ideal para aprender os passos às 19h e praticar na sequência com bandas e DJs.',
+        details: [
+          ['Nível e Dinâmica', 'Iniciante e aberto a todos os níveis. Não precisa levar par; basta chegar às 19h com o ingresso da noite.'],
+          ['Verificação', 'Jai Club e Agenda Muito Forró, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Jai Club', url: 'https://www.instagram.com/jaiclub/' }
+        ]
+      },
+      {
+        id: 'danca-8',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Forró dos Ratos — Aula + Baile em Vinil no Estúdio Lâmina',
+        subtitle: 'Forró Pé de Serra Tradicional · Aula às 19h seguida de Baile 100% Vinil e Show',
+        dateText: '30/11 e 07/12/2026 (segundas-feiras): Aula 19h às 20h30 | Baile 20h30 às 01h',
+        dates: ['2026-11-30', '2026-12-07'],
+        location: 'Estúdio Lâmina — Av. São João, 108, 4º andar',
+        neighborhood: 'Centro Histórico (Metrô São Bento) · São Paulo - SP',
+        priceText: 'R$ 45 (antecipado Aula + Baile) | R$ 15 a R$ 30 (Somente Baile)',
+        isFree: false,
+        why: 'Excelente opção de segunda-feira que oferece modalidade específica de ingresso "Aula + Baile" com professores convidados (como Evandro Paz) antes do baile em vinil.',
+        details: [
+          ['Modalidades de Ingresso', 'Aula + Baile: R$ 45 (antecipado Sympla) a R$ 60 (porta). Somente Baile: R$ 15 a R$ 30.'],
+          ['Verificação', 'Sympla e Estúdio Lâmina, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Forró dos Ratos', url: 'https://www.instagram.com/forrodosratos/' }
+        ]
+      },
+      {
+        id: 'danca-9',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Noite de Forró no Bar do Baixo (Aula + Trio ao Vivo)',
+        subtitle: 'Forró Pé de Serra na Vila Madalena · Aula às 19h30 seguida de Baile',
+        dateText: 'Quintas (03 e 10/12) e Domingos (29/11, 06/12 e 13/12), aula às 19h30 | baile 20h30',
+        dates: ['2026-11-29', '2026-12-03', '2026-12-06', '2026-12-10', '2026-12-13'],
+        location: 'Bar do Baixo — Rua Girassol, 67',
+        neighborhood: 'Vila Madalena · São Paulo - SP',
+        priceText: 'Colaborativo / Couvert acessível (R$ 20 a R$ 30)',
+        isFree: false,
+        why: 'Combina aula de aquecimento no início da noite para quem chega cedo com baile de trio de forró pé de serra ao vivo.',
+        details: [
+          ['Inscrição', 'Ordem de chegada, sem necessidade de par ou inscrição prévia.'],
+          ['Verificação', 'Busca Dança e Bar do Baixo, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Instagram Bar do Baixo', url: 'https://www.instagram.com/bardobaixo/' }
+        ]
+      },
+      {
+        id: 'danca-1',
+        category: 'danca',
+        title: '[Prioridade 2 · Aula sem Festa] Projeto Forró do Bom — Aula Aberta no Vale',
+        subtitle: 'Forró Pé de Serra com condução livre (Iniciante às 20h e Interm. às 21h)',
+        dateText: '03/12 e 10/12/2026 (quintas-feiras), das 20h00 às 22h00 (2h)',
+        dates: ['2026-12-03', '2026-12-10'],
+        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
+        neighborhood: 'Centro Histórico (Metrô Anhangabaú/São Bento) · São Paulo - SP',
+        priceText: 'Gratuito (sem inscrição prévia e sem necessidade de par)',
+        isFree: true,
+        why: 'Aula prática, aberta e gratuita no coração do Centro, com proposta acolhedora de condução livre e divisão por nível (1ª hora iniciante, 2ª hora intermediário).',
+        details: [
+          ['Professores e Dinâmica', 'Idealizado pelos instrutores Ellen e Felipe Trizi. Das 20h às 21h foco em passos básicos para iniciantes; das 21h às 22h giros e dinâmicas de condução para nível intermediário.'],
+          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+        ]
+      },
+      {
+        id: 'danca-5',
+        category: 'danca',
+        title: '[Prioridade 2 · Aula sem Festa] Aula Experimental Gratuita na Escola Pé Descalço',
+        subtitle: 'Metodologia Pé Descalço (Turmas exclusivas para iniciantes do zero)',
+        dateText: 'Sábados (18h00), Quartas (20h00) e Quintas (20h30) — até 12/12',
+        dates: ['2026-11-28', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-09', '2026-12-10', '2026-12-12'],
+        location: 'Escola Pé Descalço (Unidades Pinheiros, Paulista e Ipiranga)',
+        neighborhood: 'Pinheiros (Rua Cunha Gago, 331) · São Paulo - SP',
+        priceText: 'Aula experimental gratuita (mediante agendamento)',
+        isFree: true,
+        why: 'Uma das escolas de forró mais conhecidas do país, com metodologia estruturada por níveis e aula experimental gratuita para novos alunos sem necessidade de levar par.',
+        details: [
+          ['Como agendar', 'Agendamento prévio obrigatório pelo site oficial ou pelo WhatsApp da unidade Pinheiros: (11) 91684-2693.'],
+          ['Verificação', 'Escola Pé Descalço Oficial, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Pé Descalço Oficial', url: 'https://www.pedescalco.com.br/' }
+        ]
+      },
+      {
+        id: 'danca-4',
+        category: 'danca',
+        title: '[Prioridade 2/3 · Aulas & Bailes] Remelexo Brasil — Aulas com Buiu & Bailes Pé de Serra',
+        subtitle: 'Aulas regulares (Dom, Seg, Ter, Sex) e Bailes Tradicionais (Sex, Sáb e Dom)',
+        dateText: 'De 29/11 a 13/12/2026 (Aulas 16h30/18h30/19h30 | Bailes Sex/Sáb 22h e Dom 19h)',
+        dates: ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Remelexo Brasil — Rua Ferreira de Araújo, 1076',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: 'Aulas: Wellhub (Gympass) ou Sympla | Bailes: a partir de R$ 25 (1º lote)',
+        isFree: false,
+        why: 'Tradicional casa e escola de forró pé de serra de Pinheiros, oferecendo tanto as aulas do prof. Cláudio Santos (Buiu) quanto os bailes de fim de semana.',
+        details: [
+          ['Inscrição e Ingressos', 'Aulas via Sympla ("Aulas Remelexo"), Wellhub ou WhatsApp (11) 94082-7879. Ingressos dos bailes de sexta, sábado e domingo via Sympla.'],
+          ['Verificação', 'Sympla e Remelexo Brasil, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Remelexo Brasil', url: 'https://www.remelexobrasil.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'danca-2',
+        category: 'danca',
+        title: '[Vogue / Ballroom] Aula Aberta e Vivência de Vogue no Novo Anhangabaú',
+        subtitle: 'Vogue Old Way, fundamentos de Vogue Femme, Runway e Cultura Ballroom',
+        dateText: '02/12 e 09/12/2026 (quartas-feiras), a partir das 18h00/19h00',
+        dates: ['2026-12-02', '2026-12-09'],
+        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Gratuito (acesso livre por ordem de chegada)',
+        isFree: true,
+        why: 'Vivência prática e gratuita de Vogue conduzida por artistas e educadores da cena Ballroom paulistana.',
+        details: [
+          ['Nível e Inscrição', 'Aberto a iniciantes e todos os níveis. Não exige inscrição antecipada; basta comparecer ao espaço de dança do Vale.'],
+          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+        ]
+      },
+      {
+        id: 'danca-6',
+        category: 'danca',
+        title: '[Vogue / Ballroom] Aulas e Experimental de Vogue Dance na WA Danças',
+        subtitle: 'Fundamentos de passarela, poses, linhas, Old Way, New Way e Vogue Femme',
+        dateText: 'Turmas semanais regulares (30/11 a 12/12 — mediante agendamento)',
+        dates: ['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08', '2026-12-10', '2026-12-12'],
+        location: 'Unidades Paulista (Rua Augusta, 1221/1273) e Tatuapé (Rua Jarinu, 358)',
+        neighborhood: 'Consolação / Tatuapé · São Paulo - SP',
+        priceText: 'Aula experimental sob agendamento (aceita ClassPass e TotalPass)',
+        isFree: false,
+        why: 'Opção estruturada em estúdio de dança na Rua Augusta ou no Tatuapé dedicada especificamente à técnica de Vogue Dance para iniciantes.',
+        details: [
+          ['Inscrição / Agendamento', 'Agendamento de aula experimental pelo site oficial ou via WhatsApp: (11) 98510-0165.'],
+          ['Verificação', 'WA Danças Oficial, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'WA Danças — Vogue', url: 'https://wadancas.com.br/vogue-dance/' }
+        ]
+      },
+      {
+        id: 'danca-10',
+        category: 'danca',
+        title: '[Descoberta · Aula + Baile] Groove 011 — Aula Aberta + Baile de Samba-Rock no Vale',
+        subtitle: 'Samba-Rock Paulistano e Black Music · Aula aberta seguida de Baile ao Ar Livre',
+        dateText: '04/12 e 11/12/2026 (sextas-feiras), das 19h00 às 23h00',
+        dates: ['2026-12-04', '2026-12-11'],
+        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Gratuito (sem necessidade de inscrição ou par)',
+        isFree: true,
+        why: 'Descoberta relacionada de dança social paulistana que une aula aberta para iniciantes às 19h e baile gratuito ao ar livre na sequência.',
+        details: [
+          ['Dinâmica', 'Projeto idealizado pelo DJ Sammy Ricardo e professores convidados. Basta chegar às 19h para a aula e ficar para o baile até as 23h.'],
+          ['Verificação', 'Portal Novo Anhangabaú e Veja SP, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+        ]
+      },
+
+      // AGENTE 08: ESPORTES E COMPETIÇÕES (NOVO NA v1.1)
+      {
+        id: 'esportes-1',
+        category: 'esportes',
+        title: 'Superliga Masculina: Vôlei Renata (Campinas) x Suzano Vôlei',
+        subtitle: 'Vôlei · Nível Nacional (7ª rodada do 1º turno da Superliga 2026/2027)',
+        dateText: '01/12/2026 (terça-feira), às 18h30',
+        dates: ['2026-12-01'],
+        location: 'Ginásio Poliesportivo do Taquaral — Av. Dr. Heitor Penteado, s/n',
+        neighborhood: 'Parque Taquaral · Campinas - SP (~95 km de SP)',
+        priceText: 'Ingresso online (com opção de meia-entrada solidária mediante 1 kg de alimento)',
+        isFree: false,
+        why: 'Clássico paulista direto entre duas das principais forças do voleibol masculino do estado, com atmosfera tradicional de ginásio cheio no Taquaral.',
+        details: [
+          ['Equipes e Nível', 'Vôlei Renata (Campinas) x Suzano Vôlei · Competição Nacional (Superliga Masculina CBV).'],
+          ['Acesso do Público', 'Aberto ao público mediante ingresso digital comercializado nos canais oficiais do Vôlei Renata.'],
+          ['Verificação', 'Confederação Brasileira de Voleibol (CBV) e Vôlei Renata, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Vôlei Renata', url: 'https://www.voleirenata.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-2',
+        category: 'esportes',
+        title: 'Superliga Feminina: Osasco São Cristóvão Saúde x Gerdau Minas',
+        subtitle: 'Vôlei · Nível Nacional (Grande Clássico da Superliga Feminina 2026/2027)',
+        dateText: '04/12/2026 (sexta-feira), às 21h00',
+        dates: ['2026-12-04'],
+        location: 'Ginásio Municipal Prefeito José Liberatti — Rua Jubair Celestino, 150',
+        neighborhood: 'Presidente Altino · Osasco - Grande SP (Fácil acesso CPTM)',
+        priceText: 'Ingresso via canais oficiais do Osasco Voleibol Clube',
+        isFree: false,
+        why: 'Um dos maiores clássicos do voleibol feminino nacional e sul-americano, colocando frente a frente duas equipes multicampeãs no caldeirão do José Liberatti em Osasco.',
+        details: [
+          ['Equipes e Nível', 'Osasco São Cristóvão Saúde x Gerdau Minas · Competição Nacional (Superliga Feminina CBV).'],
+          ['Acesso do Público', 'Aberto ao público com ingresso antecipado e check-in para sócio-torcedor Juntos por Osasco.'],
+          ['Verificação', 'CBV e Osasco Voleibol Clube, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Osasco Voleibol', url: 'https://osascovoleibol.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-3',
+        category: 'esportes',
+        title: 'Superliga em Bauru: Sesi Vôlei Bauru x Dentil Praia Clube (04/12) & x Goiás (06/12)',
+        subtitle: 'Vôlei Feminino e Masculino · Nível Nacional · Entrada Gratuita Meu SESI',
+        dateText: '04/12 (sexta, 18h30 — Feminino) e 06/12/2026 (domingo, 16h00 — Masculino)',
+        dates: ['2026-12-04', '2026-12-06'],
+        location: 'Arena Paulo Skaf (SESI Bauru) — Rua Rubens Arruda, Quadra 7',
+        neighborhood: 'Altos da Cidade · Bauru - SP (Interior Paulista — deslocamento necessário)',
+        priceText: 'Gratuito (mediante reserva digital obrigatória no portal Meu SESI)',
+        isFree: true,
+        why: 'Confronto de altíssimo nível técnico contra o Dentil Praia Clube (sexta) e jogo da Superliga Masculina (domingo) em uma das arenas mais modernas do Brasil, com entrada 100% gratuita.',
+        details: [
+          ['Partidas Confirmadas', '04/12 às 18h30 (Superliga Feminina): Sesi Vôlei Bauru x Dentil Praia Clube. 06/12 às 16h00 (Superliga Masculina): Sesi Bauru x Saneago Goiás.'],
+          ['Acesso do Público', 'Gratuito mediante emissão prévia do ingresso digital no sistema Meu SESI.'],
+          ['Verificação', 'SESI-SP e CBV, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Reserva Meu SESI', url: 'https://meu.sesisp.org.br' }
+        ]
+      },
+      {
+        id: 'esportes-4',
+        category: 'esportes',
+        title: 'Águas Abertas: Circuito TH5 de Travessia Aquática e Aquathlon — Etapa Bertioga',
+        subtitle: 'Natação em Águas Abertas & Aquathlon · Etapa de Encerramento 2026',
+        dateText: '06/12/2026 (domingo), largadas a partir do período da manhã',
+        dates: ['2026-12-06'],
+        location: 'Praia do Indaiá (Canto do Indaiá)',
+        neighborhood: 'Bertioga · Litoral Paulista (~110 km de SP)',
+        priceText: 'Aberto e Gratuito para espectadores na praia',
+        isFree: true,
+        why: 'Oportunidade ao ar livre no litoral paulista para assistir de perto às largadas, contornos de boia, transições água-corrida e chegadas na calma Praia do Indaiá.',
+        details: [
+          ['Modalidade e Nível', 'Natação em águas abertas e Aquathlon · Nível Estadual / Regional.'],
+          ['Acesso do Público', 'Livre e gratuito ao longo da faixa de areia e área de transição.'],
+          ['Verificação', 'TH5 Eventos, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'TH5 Eventos', url: 'https://www.th5eventos.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-5',
+        category: 'esportes',
+        title: 'Superliga Masculina em Guarulhos: Vôlei Guarulhos x Norde (08/12) & x São José (12/12)',
+        subtitle: 'Vôlei · Nível Nacional (Rodadas 8 e 9 do 1º turno na Grande SP)',
+        dateText: '08/12 (terça-feira, 18h30) e 12/12/2026 (sábado, 18h30)',
+        dates: ['2026-12-08', '2026-12-12'],
+        location: 'Ginásio Arnaldo José Celeste (Ponte Grande) — Av. Domingos Fanganielo, 315',
+        neighborhood: 'Ponte Grande · Guarulhos - Grande SP (Acesso rápido via Marginal/Dutra)',
+        priceText: 'Ingressos via Sympla (portões abrem 1h30 antes)',
+        isFree: false,
+        why: 'Duas partidas em casa do Vôlei Guarulhos na Grande SP (incluindo o clássico regional de sábado, 12/12, contra o Viapol Vôlei São José) em um ginásio compacto e muito próximo da quadra.',
+        details: [
+          ['Jogos na Janela', '08/12 (terça, 18h30): Vôlei Guarulhos x Norde Vôlei · 12/12 (sábado, 18h30): Vedacit/Sil Vôlei Guarulhos x Viapol Vôlei São José.'],
+          ['Verificação', 'CBV e Sympla / Vôlei Guarulhos, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br' },
+          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-6',
+        category: 'esportes',
+        title: 'Superliga Masculina: Suzano Vôlei x Montes Claros Vôlei',
+        subtitle: 'Vôlei · Nível Nacional (8ª rodada do 1º turno na Arena Suzano)',
+        dateText: '08/12/2026 (terça-feira), às 18h30',
+        dates: ['2026-12-08'],
+        location: 'Arena Suzano — Av. Senador Roberto Simonsen, 90',
+        neighborhood: 'Jardim Imperador · Suzano - Grande SP (Acessível via Linha 11-Coral CPTM)',
+        priceText: 'Ingresso online (com opção habitual de ingresso solidário + 1 kg de alimento)',
+        isFree: false,
+        why: 'A Arena Suzano é uma das praças mais vibrantes e barulhentas do voleibol paulista, recebendo um confronto tradicional da Superliga Masculina.',
+        details: [
+          ['Equipes e Nível', 'Suzano Vôlei x Montes Claros Vôlei · Competição Nacional (Superliga Masculina CBV).'],
+          ['Verificação', 'CBV e Suzano Vôlei, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Suzano Vôlei', url: 'https://suzanovoleioficial.com.br' }
+        ]
+      },
+      {
+        id: 'esportes-7',
+        category: 'esportes',
+        title: 'Superliga Feminina: Flor de Ypê Paulistano Barueri x Fluminense',
+        subtitle: 'Vôlei · Nível Nacional (9ª rodada do 1º turno) · Entrada Gratuita',
+        dateText: '09/12/2026 (quarta-feira), às 21h00',
+        dates: ['2026-12-09'],
+        location: 'Ginásio Poliesportivo José Corrêa — Av. Guilherme Perereca Guglielmo, 1000',
+        neighborhood: 'Centro · Barueri - Grande SP (Próximo à Estação Barueri Linha 8-Diamante)',
+        priceText: 'Gratuito (mediante emissão antecipada de ingresso digital via Sympla)',
+        isFree: true,
+        why: 'Grande jogo noturno da Superliga Feminina na Região Metropolitana com entrada gratuita, opondo a jovem equipe comandada por Wagão ao tradicional Fluminense.',
+        details: [
+          ['Acesso do Público', 'Entrada gratuita com reserva digital obrigatória pela Sympla nos canais do Barueri Volleyball Club.'],
+          ['Nota Editorial sobre Natação (08 a 12/12)', 'O Campeonato Brasileiro Infantil de Natação (Troféu Maurício Bekenn) ocorre no Clube Paineiras do Morumby de 08 a 12/12, mas está sinalizado com "acesso do público externo não confirmado" por ocorrer em clube social fechado.'],
+          ['Verificação', 'CBV, Fluminense FC e Barueri Volleyball Club, verificado em 29/11/2026']
+        ],
+        links: [
+          { label: 'Barueri Volleyball Club', url: 'https://bvc-volei.org' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      }
+    ];
+
+    let selectedCategory = 'all';
+    let selectedDate = 'all';
+    let freeOnly = false;
+    let savedOnly = false;
+    let viewMode = 'reading';
+    let savedIds = new Set();
+    let currentModalEventId = null;
+    let synergyIndex = 0;
+
+    try {
+      const raw = localStorage.getItem('radar_cultural_saved');
+      if (raw) savedIds = new Set(JSON.parse(raw));
+    } catch (e) {}
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('radar_cultural_saved', JSON.stringify([...savedIds]));
+      } catch (e) {}
+      updateSavedCounters();
+    }
+
+    function updateSavedCounters() {
+      document.getElementById('saved-count-pill').textContent = savedIds.size;
+    }
+
+    function nextSynergy() {
+      synergyIndex = (synergyIndex + 1) % SYNERGIES.length;
+      document.getElementById('synergy-text').innerHTML = SYNERGIES[synergyIndex];
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+    }
+
+    function renderRadialWheel() {
+      const perimeterCats = CATEGORIES.slice(1);
+      const radiusPercent = 36.5;
+      const svgRadius = 126;
+
+      const centerBtn = document.getElementById('wheel-center-node');
+      const isAllActive = selectedCategory === 'all';
+      centerBtn.className = `m3-node absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-center p-2 cursor-pointer border-2 z-10 ${
+        isAllActive
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] m3-node-active'
+          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+      }`;
+      document.getElementById('center-total-badge').textContent = `${EVENTS.length} eventos`;
+
+      let spokesHtml = '';
+      let nodesHtml = '';
+
+      perimeterCats.forEach((cat, idx) => {
+        const angleDeg = -90 + (idx * 360 / perimeterCats.length);
+        const angleRad = (angleDeg * Math.PI) / 180;
+
+        const leftPct = 50 + radiusPercent * Math.cos(angleRad);
+        const topPct = 50 + radiusPercent * Math.sin(angleRad);
+
+        const svgX = 180 + svgRadius * Math.cos(angleRad);
+        const svgY = 180 + svgRadius * Math.sin(angleRad);
+
+        const active = selectedCategory === cat.id;
+        const count = EVENTS.filter(e => e.category === cat.id).length;
+
+        spokesHtml += `
+          <line
+            x1="180" y1="180"
+            x2="${svgX.toFixed(1)}" y2="${svgY.toFixed(1)}"
+            stroke="${active ? 'var(--primary)' : 'var(--border)'}"
+            stroke-width="${active ? '2.5' : '1.2'}"
+            stroke-dasharray="${active ? 'none' : '3 3'}"
+          />
+        `;
+
+        nodesHtml += `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            style="left: ${leftPct.toFixed(2)}%; top: ${topPct.toFixed(2)}%;"
+            class="m3-node absolute -translate-x-1/2 -translate-y-1/2 w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full flex flex-col items-center justify-center text-center p-1 cursor-pointer border-2 z-10 ${
+              active
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] m3-node-active'
+                : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+            }"
+            title="${cat.agent}"
+          >
+            <span class="text-base sm:text-lg leading-none">${cat.icon}</span>
+            <span class="text-xs font-bold leading-tight mt-1 truncate max-w-[66px] sm:max-w-[74px]">${cat.shortName}</span>
+            <span class="text-xs font-mono opacity-80 leading-none mt-0.5">${count}</span>
+          </button>
+        `;
+      });
+
+      document.getElementById('wheel-spokes').innerHTML = spokesHtml;
+      document.getElementById('wheel-perimeter-nodes').innerHTML = nodesHtml;
+
+      const currentMeta = getCategoryMeta(selectedCategory);
+      const catCount = selectedCategory === 'all'
+        ? EVENTS.length
+        : EVENTS.filter(e => e.category === selectedCategory).length;
+
+      document.getElementById('agent-hero-icon').textContent = currentMeta.icon;
+      document.getElementById('agent-hero-tag').textContent = currentMeta.agent;
+      document.getElementById('agent-hero-title').textContent = currentMeta.name;
+      document.getElementById('agent-hero-desc').textContent = currentMeta.mission;
+      document.getElementById('agent-hero-count').textContent = `${catCount} recomendações`;
+    }
+
+    function renderDateTabs() {
+      const container = document.getElementById('date-tabs');
+      container.innerHTML = DATES.map(d => {
+        const active = selectedDate === d.id;
+        return `
+          <button
+            onclick="selectDate('${d.id}')"
+            class="px-3 py-1.5 m3-pill text-xs font-medium whitespace-nowrap cursor-pointer border ${
+              active
+                ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-semibold'
+                : 'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border-[var(--border)]'
+            }"
+          >
+            ${d.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderRadialWheel();
+      applyFilters();
+    }
+
+    function selectDate(dateId) {
+      selectedDate = dateId;
+      renderDateTabs();
+      applyFilters();
+    }
+
+    function toggleFreeOnly() {
+      freeOnly = !freeOnly;
+      const btn = document.getElementById('btn-free-only');
+      btn.className = freeOnly
+        ? 'px-3.5 py-2 m3-pill border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5'
+        : 'px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5';
+      applyFilters();
+    }
+
+    function toggleSavedFilter() {
+      savedOnly = !savedOnly;
+      const activeCls = 'px-3.5 py-2 m3-pill border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shrink-0';
+      const inactiveCls = 'px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shrink-0';
+      document.getElementById('btn-saved-only').className = savedOnly ? activeCls : inactiveCls;
+      document.getElementById('btn-saved-top').className = savedOnly ? activeCls : inactiveCls;
+      applyFilters();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      ['reading', 'grid', 'timeline'].forEach(m => {
+        const btn = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          btn.className = 'px-3 py-1.5 m3-pill text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 m3-pill text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+        }
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      selectedCategory = 'all';
+      selectedDate = 'all';
+      freeOnly = false;
+      savedOnly = false;
+      document.getElementById('search-input').value = '';
+      const inactiveCls = 'px-3.5 py-2 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shrink-0';
+      document.getElementById('btn-free-only').className = inactiveCls;
+      document.getElementById('btn-saved-only').className = inactiveCls;
+      document.getElementById('btn-saved-top').className = inactiveCls;
+      renderRadialWheel();
+      renderDateTabs();
+      applyFilters();
+    }
+
+    function toggleSaveEvent(eventId, ev) {
+      if (ev) ev.stopPropagation();
+      if (savedIds.has(eventId)) {
+        savedIds.delete(eventId);
+      } else {
+        savedIds.add(eventId);
+      }
+      persistSaved();
+      applyFilters();
+      if (currentModalEventId === eventId) {
+        updateModalSaveButton(eventId);
+      }
+    }
+
+    function getFilteredEvents() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      document.getElementById('clear-search').classList.toggle('hidden', q.length === 0);
+
+      return EVENTS.filter(ev => {
+        if (selectedCategory !== 'all' && ev.category !== selectedCategory) return false;
+        if (selectedDate !== 'all' && !ev.dates.includes(selectedDate)) return false;
+        if (freeOnly && !ev.isFree) return false;
+        if (savedOnly && !savedIds.has(ev.id)) return false;
+        if (q.length > 0) {
+          const hay = [
+            ev.title,
+            ev.subtitle,
+            ev.location,
+            ev.neighborhood,
+            ev.priceText,
+            ev.why,
+            ...(ev.details ? ev.details.map(d => d.join(' ')) : [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyFilters() {
+      const filtered = getFilteredEvents();
+      const hasAnyFilter = selectedCategory !== 'all' || selectedDate !== 'all' || freeOnly || savedOnly || document.getElementById('search-input').value.trim().length > 0;
+      document.getElementById('btn-reset-all').classList.toggle('hidden', !hasAnyFilter);
+
+      const catMeta = getCategoryMeta(selectedCategory);
+      const dateMeta = DATES.find(d => d.id === selectedDate);
+      document.getElementById('results-label').innerHTML = `
+        Mostrando <strong class="text-[var(--foreground)] font-mono">${filtered.length}</strong> de ${EVENTS.length} eventos
+        ${selectedCategory !== 'all' ? `· <strong>${catMeta.name}</strong>` : ''}
+        ${selectedDate !== 'all' ? `· <span>${dateMeta.label}</span>` : ''}
+        ${freeOnly ? `· <span class="text-[var(--success)] font-medium">Entrada Gratuita</span>` : ''}
+        ${savedOnly ? `· <span class="text-[var(--primary)] font-medium">Meu Roteiro ★</span>` : ''}
+      `;
+
+      const container = document.getElementById('events-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="m3-card p-10 text-center space-y-3">
+            <div class="text-3xl">🔎</div>
+            <div class="text-base font-bold">Nenhum evento encontrado para essa combinação</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-md mx-auto">
+              Toque no centro da roda ("Visão Geral") ou limpe os filtros ativos para voltar a ver toda a programação.
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 m3-pill bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium cursor-pointer">
+              Restaurar todos os ${EVENTS.length} eventos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === 'reading') {
+        renderReadingView(filtered, container);
+      } else if (viewMode === 'grid') {
+        renderGridView(filtered, container);
+      } else {
+        renderTimelineView(filtered, container);
+      }
+    }
+
+    function renderReadingView(filtered, container) {
+      const catsToRender = selectedCategory === 'all'
+        ? CATEGORIES.slice(1)
+        : CATEGORIES.filter(c => c.id === selectedCategory);
+
+      const sectionsHtml = catsToRender.map(cat => {
+        const items = filtered.filter(e => e.category === cat.id);
+        if (items.length === 0) return '';
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-center justify-between gap-3 px-2 pt-2 border-b border-[var(--border)] pb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-lg">
+                  ${cat.icon}
+                </span>
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold tracking-tight">${cat.name}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">${cat.agent}</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 m3-pill text-xs font-mono bg-[var(--card)] border border-[var(--border)]">
+                ${items.length} ${items.length === 1 ? 'item' : 'itens'}
+              </span>
+            </div>
+
+            <div class="space-y-3.5">
+              ${items.map(ev => renderEditorialArticle(ev, cat)).join('')}
+            </div>
+          </section>
+        `;
+      }).filter(Boolean).join('');
+
+      container.innerHTML = `<div class="space-y-8">${sectionsHtml}</div>`;
+    }
+
+    function renderEditorialArticle(ev, cat) {
+      const isSaved = savedIds.has(ev.id);
+      return `
+        <article
+          onclick="openModal('${ev.id}')"
+          class="m3-card m3-card-interactive p-5 sm:p-6 cursor-pointer group"
+        >
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
+            <div class="space-y-3 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 m3-pill text-xs font-medium bg-[var(--background)] border border-[var(--border)]">
+                  ${cat.icon} ${cat.shortName}
+                </span>
+                ${
+                  ev.isFree
+                    ? `<span class="px-3 py-1 m3-pill text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Entrada Gratuita</span>`
+                    : ''
+                }
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">
+                  📍 ${ev.neighborhood}
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <h3 class="text-base sm:text-lg font-bold leading-snug group-hover:text-[var(--primary)] transition">
+                  ${ev.title}
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)]">
+                  ${ev.subtitle}
+                </p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[var(--foreground)] reading-measure pt-1">
+                <span class="font-semibold text-[var(--primary)]">Curadoria:</span> ${ev.why}
+              </p>
+            </div>
+
+            <div class="md:w-72 shrink-0 bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2 text-xs">
+                <div>
+                  <div class="text-[var(--muted-foreground)] font-medium">Quando</div>
+                  <div class="font-semibold mt-0.5">${ev.dateText}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)] font-medium">Onde</div>
+                  <div class="font-semibold mt-0.5">${ev.location}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)] font-medium">Valor</div>
+                  <div class="${ev.isFree ? 'text-[var(--success)] font-bold' : 'font-semibold'} mt-0.5">${ev.priceText}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]" onclick="event.stopPropagation()">
+                <button
+                  onclick="toggleSaveEvent('${ev.id}', event)"
+                  class="px-3 py-1.5 m3-pill border text-xs font-medium cursor-pointer ${
+                    isSaved
+                      ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+                      : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'
+                  }"
+                >
+                  ${isSaved ? '★ Salvo' : '☆ Salvar'}
+                </button>
+                <div class="flex items-center gap-1.5">
+                  ${ev.links.slice(0, 1).map(l => `
+                    <a
+                      href="${l.url}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 m3-pill bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium hover:opacity-90"
+                    >
+                      ${l.label} ↗
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGridView(filtered, container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filtered.map(ev => {
+            const cat = getCategoryMeta(ev.category);
+            const isSaved = savedIds.has(ev.id);
+            return `
+              <article
+                onclick="openModal('${ev.id}')"
+                class="m3-card m3-card-interactive p-5 flex flex-col justify-between gap-4 cursor-pointer group"
+              >
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2.5 py-1 m3-pill text-xs font-medium bg-[var(--background)] border border-[var(--border)]">
+                        ${cat.icon} ${cat.shortName}
+                      </span>
+                      ${ev.isFree ? `<span class="px-2.5 py-1 m3-pill text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Gratuito</span>` : ''}
+                    </div>
+                    <button
+                      onclick="toggleSaveEvent('${ev.id}', event)"
+                      class="px-3 py-1 m3-pill border text-xs font-medium cursor-pointer ${
+                        isSaved
+                          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+                          : 'border-[var(--border)] bg-[var(--background)]'
+                      }"
+                    >
+                      ${isSaved ? '★ Salvo' : '☆ Salvar'}
+                    </button>
+                  </div>
+
+                  <div>
+                    <h3 class="text-base font-bold leading-snug group-hover:text-[var(--primary)] transition">${ev.title}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${ev.subtitle}</p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)] reading-measure">
+                    ${ev.why}
+                  </p>
+                </div>
+
+                <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3 space-y-1 text-xs">
+                  <div><strong>📅</strong> ${ev.dateText}</div>
+                  <div><strong>📍</strong> ${ev.location}</div>
+                  <div><strong>🎟️</strong> <span class="${ev.isFree ? 'text-[var(--success)] font-semibold' : ''}">${ev.priceText}</span></div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderTimelineView(filtered, container) {
+      const daysToRender = selectedDate === 'all' ? DATES.slice(1) : DATES.filter(d => d.id === selectedDate);
+      const blocks = daysToRender.map(d => {
+        const dayEvents = filtered.filter(ev => ev.dates.includes(d.id));
+        if (dayEvents.length === 0) return '';
+        return `
+          <section class="m3-card p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <h3 class="text-base font-bold flex items-center gap-2">
+                <span>🗓️</span>
+                <span>${d.label}</span>
+              </h3>
+              <span class="px-3 py-0.5 m3-pill bg-[var(--background)] border border-[var(--border)] text-xs font-mono">
+                ${dayEvents.length} opções
+              </span>
+            </div>
+            <div class="divide-y divide-[var(--border)]">
+              ${dayEvents.map(ev => {
+                const cat = getCategoryMeta(ev.category);
+                const isSaved = savedIds.has(ev.id);
+                return `
+                  <div
+                    onclick="openModal('${ev.id}')"
+                    class="py-3 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--background)]/60 px-3 rounded-2xl transition cursor-pointer"
+                  >
+                    <div class="space-y-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 m3-pill text-xs bg-[var(--background)] border border-[var(--border)] font-medium">
+                          ${cat.icon} ${cat.shortName}
+                        </span>
+                        ${ev.isFree ? `<span class="px-2.5 py-0.5 m3-pill text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Gratuito</span>` : ''}
+                        <span class="text-xs text-[var(--muted-foreground)] font-mono">${ev.priceText}</span>
+                      </div>
+                      <div class="text-sm sm:text-base font-bold">${ev.title}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">📍 ${ev.location} · ⏰ ${ev.dateText}</div>
+                    </div>
+                    <button
+                      onclick="toggleSaveEvent('${ev.id}', event)"
+                      class="px-3 py-1.5 m3-pill border text-xs font-medium cursor-pointer shrink-0 self-end sm:self-center ${
+                        isSaved
+                          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+                          : 'border-[var(--border)] bg-[var(--background)]'
+                      }"
+                    >
+                      ${isSaved ? '★ Salvo' : '☆ Salvar'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).filter(Boolean);
+
+      container.innerHTML = `<div class="space-y-4">${blocks.join('')}</div>`;
+    }
+
+    function openModal(eventId) {
+      const ev = EVENTS.find(e => e.id === eventId);
+      if (!ev) return;
+      currentModalEventId = eventId;
+      const cat = getCategoryMeta(ev.category);
+
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="px-3 py-1 m3-pill text-xs font-medium bg-[var(--background)] border border-[var(--border)]">
+          ${cat.icon} ${cat.agent}
+        </span>
+        ${ev.isFree ? `<span class="px-3 py-1 m3-pill text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Entrada Gratuita</span>` : ''}
+      `;
+      document.getElementById('modal-title').textContent = ev.title;
+      document.getElementById('modal-subtitle').textContent = ev.subtitle;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+          <div><strong>📅 Data e horário:</strong> ${ev.dateText}</div>
+          <div><strong>📍 Local:</strong> ${ev.location} — <span class="text-[var(--muted-foreground)]">${ev.neighborhood}</span></div>
+          <div><strong>🎟️ Preço e condições:</strong> <span class="${ev.isFree ? 'text-[var(--success)] font-semibold' : ''}">${ev.priceText}</span></div>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Por que foi selecionado pelo Agente</div>
+          <p class="text-xs sm:text-sm leading-relaxed">${ev.why}</p>
+        </div>
+
+        ${(ev.details || []).map(([k, v]) => `
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">${k}</div>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${v}</p>
+          </div>
+        `).join('')}
+      `;
+
+      updateModalSaveButton(eventId);
+
+      document.getElementById('modal-links').innerHTML = ev.links.map(l => `
+        <a
+          href="${l.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2.5 m3-pill bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium hover:opacity-90 transition"
+        >
+          Abrir ${l.label} ↗
+        </a>
+      `).join('');
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function updateModalSaveButton(eventId) {
+      const btn = document.getElementById('modal-save-btn');
+      const isSaved = savedIds.has(eventId);
+      btn.className = isSaved
+        ? 'px-4 py-2.5 m3-pill border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium cursor-pointer flex items-center gap-2'
+        : 'px-4 py-2.5 m3-pill border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-medium cursor-pointer flex items-center gap-2';
+      btn.innerHTML = isSaved ? '★ Salvo no Meu Roteiro' : '☆ Salvar no Meu Roteiro';
+    }
+
+    function toggleSaveFromModal() {
+      if (!currentModalEventId) return;
+      toggleSaveEvent(currentModalEventId);
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      currentModalEventId = null;
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'detail-modal') {
+        closeModal();
+      }
+    }
+
+    document.getElementById('stat-total').textContent = EVENTS.length;
+    document.getElementById('stat-free').textContent = EVENTS.filter(e => e.isFree).length;
+    updateSavedCounters();
+    renderRadialWheel();
+    renderDateTabs();
+    applyFilters();
+  </script>
+</body>
+</html>
