@@ -6,7 +6,7 @@
 param(
   [switch]$SendWelcome,
   [switch]$SendUpdateNotification,
-  [string]$VersionTag = "v1.1"
+  [string]$VersionTag = "v2.0"
 )
 
 $ErrorActionPreference = 'Continue'
@@ -132,7 +132,7 @@ function Format-SingleCategoryList($CatKey, $AllEvents) {
 
   $sb = New-Object System.Text.StringBuilder
   [void]$sb.AppendLine("<b>$catName</b>")
-  [void]$sb.AppendLine("<i>$($items.Count) eventos na programação ($freeCount gratuitos) · até 13/12</i>`n")
+  [void]$sb.AppendLine("<i>$($items.Count) eventos na programação ($freeCount gratuitos) · 06/12 a 20/12</i>`n")
 
   $idx = 1
   foreach ($ev in $items) {
@@ -190,13 +190,13 @@ function Build-CommandResponse($Cmd, $ArgText = "") {
     '^/(esportes|volei)'     { return Format-SingleCategoryList "esportes" $allEvents }
 
     '^/(site|link)' {
-      return "🌐 <b>Radar Cultural SP — Painel Interativo (v1.1)</b>`n`n👉 <a href=""$SiteUrl"">$SiteUrl</a>`n`n• <b>Roda de 8 Agentes:</b> Shows, Festas, Cinema, Exposições, Oficinas, Feiras, Dança e Esportes`n• <b>Histórico:</b> Seletor v1.1 / v1.0 no topo da página"
+      return "🌐 <b>Radar Cultural SP — Painel Interativo ($VersionTag)</b>`n`n👉 <a href=""$SiteUrl"">$SiteUrl</a>`n`n• <b>Janela ativa:</b> 06/12 a 20/12/2026`n• <b>Roda de 8 Agentes:</b> Shows, Festas, Cinema, Exposições, Oficinas, Feiras, Dança e Esportes`n• <b>Histórico:</b> Seletor v2.0 / v1.1 / v1.0 no topo da página"
     }
     '^/(resumo|grupos|categorias|contar)' {
       $freeCount = ($allEvents | Where-Object { $_.isFree }).Count
       $sb = New-Object System.Text.StringBuilder
-      [void]$sb.AppendLine("📊 <b>Resumo por Grupo — Radar Cultural SP (v1.1)</b>")
-      [void]$sb.AppendLine("<i>Toque no comando de cada grupo para ver todos os eventos dele:</i>`n")
+      [void]$sb.AppendLine("📊 <b>Resumo por Grupo — Radar Cultural SP ($VersionTag)</b>")
+      [void]$sb.AppendLine("<i>Janela ativa: 06/12 a 20/12 · Toque no comando de cada grupo:</i>`n")
       foreach ($key in $CategoryLabels.Keys) {
         $catEvents = @($allEvents | Where-Object { $_.category -eq $key })
         $catFree   = @($catEvents | Where-Object { $_.isFree }).Count
@@ -234,7 +234,7 @@ function Build-CommandResponse($Cmd, $ArgText = "") {
     }
     '^/gratis' {
       $filtered = @($allEvents | Where-Object { $_.isFree })
-      return Format-EventsList $filtered "💸 Todos os Eventos 100% Gratuitos no Radar" "Janela até 13/12/2026"
+      return Format-EventsList $filtered "💸 Todos os Eventos 100% Gratuitos no Radar" "Janela 06/12 a 20/12/2026"
     }
     default {
       return "🎭 <b>Bot do Radar Cultural SP (@radar_sp_al_bot)</b>`n`n<b>1️⃣ Consultas Rápidas:</b>`n📅 /hoje — Eventos de hoje ($todayBr)`n🎉 /fds — Eventos do próximo fim de semana`n📊 /resumo — Contagem de eventos por grupo`n💸 /gratis — Todos os eventos gratuitos`n🌐 /site — Link do site do Radar Cultural`n`n<b>2️⃣ Ver tudo de um Grupo Específico:</b>`n🎸 /shows — Shows & Festivais`n🪩 /festas — Festas LGBTQIA+ & Pop`n🎬 /cinema — Cinema (Terror, Nacional & Descontos)`n🖼️ /cultura — Exposições & Museus`n🏺 /cursos — Oficinas & Cursos Manuais`n🌿 /feiras — Feiras de Rua & Parques`n💃 /danca — Dança (Forró & Vogue)`n🏐 /esportes — Esportes & Competições"
