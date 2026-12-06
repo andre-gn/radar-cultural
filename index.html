@@ -91,19 +91,20 @@
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Radar Cultural · São Paulo</h1>
             <span class="px-2.5 py-0.5 text-xs font-medium m3-pill bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
-              28/11 a 13/12 (Dom)
+              06/12 a 20/12 (Dom)
             </span>
             <select
               onchange="if(this.value) window.location.href=this.value"
               class="px-2.5 py-0.5 text-xs font-mono font-semibold m3-pill bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)] cursor-pointer focus:outline-none"
               title="Histórico de versões do Radar Cultural"
             >
-              <option value="index.html" selected>v1.1 (8 Agentes · até 13/12)</option>
+              <option value="index.html" selected>v2.0 (8 Agentes · 06/12 a 20/12)</option>
+              <option value="v1.1.html">v1.1 (8 Agentes · até 13/12)</option>
               <option value="v1.0.html">v1.0 (7 Agentes · até 10/12)</option>
             </select>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] truncate">
-            Orquestração de 8 agentes editoriais · Atualizado em 29/11/2026 (v1.1)
+            Orquestração de 8 agentes editoriais · Atualizado em 05/12/2026 (v2.0)
           </p>
         </div>
       </div>
@@ -153,7 +154,7 @@
       <div class="lg:col-span-6 m3-card p-4 sm:p-6 flex flex-col items-center justify-between">
         <div class="w-full flex items-center justify-between mb-1">
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-            Roda de Curadoria (8 Agentes · v1.1)
+            Roda de Curadoria (8 Agentes · v2.0)
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">
             Toque em um nó para filtrar
@@ -201,7 +202,7 @@
               </div>
               <div>
                 <div id="agent-hero-tag" class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-                  Orquestração Completa · 8 Agentes (v1.1)
+                  Orquestração Completa · 8 Agentes (v2.0)
                 </div>
                 <h2 id="agent-hero-title" class="text-lg sm:text-xl font-bold tracking-tight">
                   Panorama Cultural de São Paulo
@@ -227,7 +228,7 @@
               </button>
             </div>
             <p id="synergy-text" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
-              <strong>05 e 06/12 na Cinemateca:</strong> Combine a <em>Feira Sabor Nacional de Natal</em> (Feiras) durante o dia com as sessões gratuitas em 4K da <em>Jornada Glauber Rocha</em> (Cinema).
+              <strong>12 e 13/12 na Cinemateca:</strong> Combine o <em>Festival Jardim Secreto – Edição de Natal</em> (Feiras, grátis) durante o dia com a <em>Retrospectiva Carlos Reichenbach</em> em 35mm/4K (Cinema, grátis).
             </p>
           </div>
         </div>
@@ -326,10 +327,10 @@
       {
         id: 'all',
         shortName: 'Todos',
-        name: 'Visão Geral (v1.1)',
+        name: 'Visão Geral (v2.0)',
         icon: '✦',
-        agent: 'Todos os 8 Agentes (v1.1)',
-        mission: 'Curadoria consolidada de São Paulo e região entre 28/11 e 13/12/2026 (domingo). Inclui o novo Agente 08 (Esportes) e a atualização de prioridade do Agente 07 (Dança: Festas de Forró com Aula).'
+        agent: 'Todos os 8 Agentes (v2.0)',
+        mission: 'Curadoria renovada de São Paulo e região para a janela de 06/12 a 20/12/2026 (2 finais de semana completos + domingo 06/12). Toque em qualquer um dos 8 agentes na roda ao lado para explorar.'
       },
       {
         id: 'shows',
@@ -384,29 +385,21 @@
         shortName: 'Dança',
         name: '07 · Dança (Forró & Vogue)',
         icon: '💃',
-        agent: 'Agente 07: Dança (Atualizado v1.1)',
-        mission: 'Prioridade 1: Festas e bailes de Forró com aula antes do baile (aprender e praticar na mesma ocasião). Prioridade 2: Aulas sem festa. Prioridade 3: Bailes tradicionais, além de Vogue / Cultura Ballroom.'
+        agent: 'Agente 07: Dança (Forró & Ballroom)',
+        mission: 'Prioridade 1: Festas e bailes de Forró com aula antes do baile. Prioridade 2: Aulas sem festa. Prioridade 3: Bailes tradicionais, além de Vogue / Cultura Ballroom (incluindo Kiki Ball e Vivência no Sesc).'
       },
       {
         id: 'esportes',
         shortName: 'Esportes',
         name: '08 · Esportes & Competições',
         icon: '🏐',
-        agent: 'Agente 08: Esportes e Competições (Novo v1.1)',
-        mission: 'Competições esportivas para assistir presencialmente como espectador em São Paulo e região: jogos da Superliga Masculina e Feminina de Vôlei, ginástica, natação, águas abertas e remo.'
+        agent: 'Agente 08: Esportes e Competições',
+        mission: 'Competições esportivas para assistir presencialmente em São Paulo e região: Mundial de Clubes de Vôlei Feminino da FIVB em SP, Superliga Masculina e Feminina, CBI Natação, Remo de Praia e Águas Abertas.'
       }
     ];
 
     const DATES = [
       { id: 'all', label: 'Todos' },
-      { id: '2026-11-28', label: '28/11 Sáb' },
-      { id: '2026-11-29', label: '29/11 Dom' },
-      { id: '2026-11-30', label: '30/11 Seg' },
-      { id: '2026-12-01', label: '01/12 Ter' },
-      { id: '2026-12-02', label: '02/12 Qua' },
-      { id: '2026-12-03', label: '03/12 Qui' },
-      { id: '2026-12-04', label: '04/12 Sex' },
-      { id: '2026-12-05', label: '05/12 Sáb' },
       { id: '2026-12-06', label: '06/12 Dom' },
       { id: '2026-12-07', label: '07/12 Seg' },
       { id: '2026-12-08', label: '08/12 Ter' },
@@ -414,245 +407,204 @@
       { id: '2026-12-10', label: '10/12 Qui' },
       { id: '2026-12-11', label: '11/12 Sex' },
       { id: '2026-12-12', label: '12/12 Sáb' },
-      { id: '2026-12-13', label: '13/12 Dom' }
+      { id: '2026-12-13', label: '13/12 Dom' },
+      { id: '2026-12-14', label: '14/12 Seg' },
+      { id: '2026-12-15', label: '15/12 Ter' },
+      { id: '2026-12-16', label: '16/12 Qua' },
+      { id: '2026-12-17', label: '17/12 Qui' },
+      { id: '2026-12-18', label: '18/12 Sex' },
+      { id: '2026-12-19', label: '19/12 Sáb' },
+      { id: '2026-12-20', label: '20/12 Dom' }
     ];
 
     const SYNERGIES = [
-      "<strong>05 e 06/12 na Cinemateca:</strong> Combine a <em>Feira Sabor Nacional de Natal</em> (Feiras) durante o dia com as sessões gratuitas em 4K da <em>Jornada Glauber Rocha</em> (Cinema).",
-      "<strong>03/12 no CCSP (Vergueiro):</strong> Às 18h tem <em>Aula Aberta de Forró</em> e logo em seguida, às 19h, show gratuito de <em>Xaxado Novo</em> no Jardim Sul (Shows + Dança).",
-      "<strong>Quartas (02 e 09/12) na Av. Paulista:</strong> Faça as oficinas gratuitas de <em>Bordado</em> ou <em>Impressão 3D</em> no Sesc Paulista e visite <em>Cosmo/Chão</em> + <em>Ocupação Hector Babenco</em> ao lado no Itaú Cultural.",
-      "<strong>Sábados (28/11 e 05/12) no Centro:</strong> Pela manhã tem <em>Oficina de Colagem</em> na República (05/12), à tarde entrada gratuita na <em>Pinacoteca</em> (Sara Ramo & Beatriz Milhazes) e à noite festa na <em>ZIG Duplex</em>.",
-      "<strong>10/12 no Sesc Pompeia:</strong> Visite gratuitamente a exposição <em>Rosa Magalhães: Esplendor Caleidoscópico</em> na Área de Convivência antes do show do <em>Criolo</em> na Comedoria às 21h."
+      "<strong>12 e 13/12 na Cinemateca:</strong> Combine o <em>Festival Jardim Secreto – Edição de Natal</em> (Feiras, grátis) durante o dia com a <em>Retrospectiva Carlos Reichenbach</em> em 35mm/4K (Cinema, grátis).",
+      "<strong>10 a 13/12 no Parque Ibirapuera:</strong> Curta a <em>Vegfest Brasil 2026</em> (grátis) na Bienal, os últimos dias da mostra <em>Afropindorama</em> no Museu Afro Brasil e o <em>Natal do Ibira</em> com Show do Lago ao anoitecer!",
+      "<strong>10 e 17/12 no CCSP (Vergueiro):</strong> Às 18h tem <em>Aula Gratuita de Forró</em> com Thamyra Miranda e às 19h show ao vivo no Jardim Sul — e de 08 a 16/12 ainda rola o <em>9º Phenomena Festival</em> grátis no mesmo prédio!",
+      "<strong>13/12 (2º Domingo Grátis) no Centro & Zona Leste:</strong> Manhã gratuita nos 3 prédios da <em>Pinacoteca</em> (Ismael Nery, Sara Ramo e Beatriz Milhazes) e tarde nas Finais do <em>Mundial de Clubes de Vôlei</em> no Tatuapé.",
+      "<strong>16 e 19/12 no Sesc Pompeia:</strong> Participe da oficina gratuita <em>Cerâmica Fria e Escrita (tipografia 3D)</em> às 14h e visite a mostra gratuita <em>Rosa Magalhães: Esplendor Caleidoscópico</em> na Área de Convivência."
     ];
 
     const EVENTS = [
       {
         id: 'shows-1',
         category: 'shows',
-        title: 'Letrux — Encerramento da turnê SadSexySillySongs',
-        subtitle: 'Indie / Pop Rock Alternativo Brasileiro',
-        dateText: '28/11/2026 (sábado), casa às 19h30 | show às 21h00',
-        dates: ['2026-11-28'],
-        location: 'Casa Natura Musical — Rua Artur de Azevedo, 2134',
-        neighborhood: 'Pinheiros · São Paulo - SP',
-        priceText: 'R$ 45,00 (meia Lote 1) / R$ 90,00 (inteira)',
+        title: 'Primavera Sound São Paulo 2026 — Dia 2',
+        subtitle: 'Gorillaz, Ana Frango Elétrico, Julia Mestre, Gaby Amarantos, Duquesa, Melly e Arca',
+        dateText: '06/12/2026 (domingo), portões às 12h30 | shows das 13h40 às 00h00',
+        dates: ['2026-12-06'],
+        location: 'Autódromo de Interlagos — Av. Sen. Teotônio Vilela, 261',
+        neighborhood: 'Interlagos · São Paulo - SP',
+        priceText: 'R$ 514,50 (meia) / R$ 668,85 (solidário) / R$ 1.029 (inteira) + 20% taxa online',
         isFree: false,
-        why: 'Nome central do indie e pop rock alternativo brasileiro, Letrux compartilha público, presença de palco intensa e lirismo autoral com a cena de Pitty.',
+        why: 'Reúne a vanguarda do pop brasileiro e da nova MPB alternativa (Ana Frango Elétrico, Julia Mestre, Melly, Gaby Amarantos) no mesmo line-up de Gorillaz. Evento de preço elevado, incluído pela relevância (transmissão grátis no Globoplay/Multishow a partir de 16h10).',
         details: [
-          ['Evento / Artista', 'Letrux (show de encerramento da turnê SadSexySillySongs)'],
-          ['Preço e Taxas', 'R$ 45,00 (meia-entrada – Lote 1 Pista em pé) e R$ 90,00 (inteira – Lote 1 Pista em pé); sem taxa na bilheteria física da Casa Natura Musical ou sujeito a taxa na Sympla.'],
-          ['Verificação', 'Casa Natura Musical e Sympla, verificado em 28/11/2026']
+          ['Bilheteria sem taxa', 'Bilheteria física oficial na Rua Augusta, 2690, sala 316 (seg. a sex., 10h às 18h).'],
+          ['Verificação', 'Primavera Sound São Paulo, Ingresse e Exame — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Casa Natura Musical', url: 'https://casanaturamusical.com.br' },
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+          { label: 'Primavera Sound SP', url: 'https://www.primaverasound.com/pt/sao-paulo' },
+          { label: 'Ingresse', url: 'https://www.ingresse.com/' }
         ]
       },
       {
         id: 'shows-2',
         category: 'shows',
-        title: 'Aterciopelados no Cine Joia (MUCHO! Ciudad Sonora)',
-        subtitle: 'Rock Alternativo Latino-Americano',
-        dateText: '29/11/2026 (domingo), casa às 17h00 | show às 19h00',
-        dates: ['2026-11-29'],
-        location: 'Cine Joia — Praça Carlos Gomes, 82',
-        neighborhood: 'Liberdade · São Paulo - SP',
-        priceText: 'A partir de R$ 150 (meia) / R$ 160 (social)',
+        title: 'Nando Reis — Especial "Sou Delas" (Noites no Memorial)',
+        subtitle: 'Voz e Violão · Pop Rock Nacional revisitando Cássia Eller e Marisa Monte',
+        dateText: '10/12/2026 (quinta-feira), portões às 19h00 | show às 21h00',
+        dates: ['2026-12-10'],
+        location: 'Auditório Simón Bolívar — Memorial da América Latina (Av. Mário de Andrade, 664)',
+        neighborhood: 'Barra Funda · São Paulo - SP',
+        priceText: 'A partir de R$ 160,00 (meia) até R$ 400,00 (inteira) via Sympla Bileto',
         isFree: false,
-        why: 'Banda histórica do rock alternativo latino-americano liderada por Andrea Echeverri, referência de rock com protagonismo feminino e guitarras marcantes.',
+        why: 'Um dos maiores compositores do pop rock nacional revisita, em formato intimista voz e violão, clássicos eternizados por grandes vozes femininas como Cássia Eller e Marisa Monte.',
         details: [
-          ['Preços e Lotes', 'R$ 150 a R$ 170 (meia-entrada legal), R$ 160 a R$ 180 (meia social mediante 1 kg de alimento) e R$ 300 a R$ 380 (inteira).'],
-          ['Verificação', 'Cine Joia e Sympla, verificado em 28/11/2026']
+          ['Setores', 'Plateia lateral superior a R$ 320 inteira / R$ 160 meia; plateia central inferior até R$ 400 inteira (+ taxa online).'],
+          ['Verificação', 'Sympla Bileto, UOL e Alpha FM — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Cine Joia', url: 'https://cinejoia.com.br' },
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+          { label: 'Sympla Bileto', url: 'https://bileto.sympla.com.br/event/128543' }
         ]
       },
       {
         id: 'shows-3',
         category: 'shows',
-        title: 'Noite UMA Produtora na SIM São Paulo 2026',
-        subtitle: 'Alice Caymmi, Júlia Mestre, Bia Ferreira, Majur, Dexter e mais',
-        dateText: '30/11/2026 (segunda-feira), abertura às 19h00',
-        dates: ['2026-11-30'],
-        location: 'Cine Joia — Praça Carlos Gomes, 82',
-        neighborhood: 'Liberdade · São Paulo - SP',
-        priceText: 'A partir de R$ 50 (meia / ingresso social)',
+        title: 'Criolo na Comedoria do Sesc Pompeia',
+        subtitle: 'Rap, Música Brasileira e Peso Lírico · Duas noites com preço popular',
+        dateText: '10/12 (quinta-feira) e 11/12/2026 (sexta-feira), às 21h00 (90 min)',
+        dates: ['2026-12-10', '2026-12-11'],
+        location: 'Sesc Pompeia — Comedoria (Rua Clélia, 93)',
+        neighborhood: 'Pompeia · São Paulo - SP',
+        priceText: 'R$ 21,00 (Credencial Plena) / R$ 35,00 (meia) / R$ 70,00 (inteira), sem taxa',
         isFree: false,
-        why: 'Reúne em um único palco 12 nomes fortes do pop brasileiro alternativo e contemporâneo, com destaque para a atitude pop-rock e performática de Alice Caymmi, Júlia Mestre e Bia Ferreira.',
+        why: 'Mistura rap, música brasileira, peso lírico e energia de palco intensa em um dos espaços mais emblemáticos da cena paulistana, com ingressos a valores populares.',
         details: [
-          ['Line-up completo', 'Alice Caymmi, Júlia Mestre, Bia Ferreira, Majur, Dexter, Os Tropix, Bia Soull, Celo Dut, Dora Sanches, Léo da Bodega, Leoa e Veja Luz.'],
-          ['Preços', 'Lote 1: R$ 50 (meia e social com 1 kg de alimento) / R$ 100 (inteira); Lote 2: R$ 60 / R$ 120; Lote 3: R$ 70 / R$ 140.'],
-          ['Verificação', 'Cine Joia, SIM São Paulo e Shotgun, verificado em 28/11/2026']
+          ['Ingressos', 'Sem taxa de conveniência pelo portal/app do Sesc SP (sujeito à disponibilidade).'],
+          ['Verificação', 'Portal Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Cine Joia', url: 'https://cinejoia.com.br' },
-          { label: 'Shotgun', url: 'https://shotgun.live' }
+          { label: 'Sesc Pompeia', url: 'https://www.sescsp.org.br/unidades/pompeia/' }
         ]
       },
       {
         id: 'shows-4',
         category: 'shows',
-        title: 'Noite Bananada na SIM SP 2026',
-        subtitle: 'Flávia Carolina & Dinho Almeida (Boogarins), Pelados, Célia Sampaio',
-        dateText: '01/12/2026 (terça-feira), das 19h00 às 23h55',
-        dates: ['2026-12-01'],
-        location: 'Cine Joia — Praça Carlos Gomes, 82',
-        neighborhood: 'Liberdade · São Paulo - SP',
-        priceText: 'Ingresso Social (1kg alimento) / Credencial SIM',
-        isFree: false,
-        why: 'Showcase assinado pelo Festival Bananada, focado na cena de guitarras, indie rock e psicodelia brasileira (com Dinho do Boogarins e a banda paulistana Pelados).',
+        title: 'Elefante Naumann convida João Perreka (Projeto Sonar)',
+        subtitle: 'Rock Alternativo, Grunge, Jazz e Pop Autoral · Entrada Gratuita',
+        dateText: '11/12/2026 (sexta-feira), às 20h00',
+        dates: ['2026-12-11'],
+        location: 'Sesc Guarulhos — Praça de Convivência (Rua Guilherme Lino dos Santos, 1200)',
+        neighborhood: 'Jardim Flor do Campo · Guarulhos - Grande SP',
+        priceText: 'Gratuito (sem necessidade de retirada prévia de ingressos)',
+        isFree: true,
+        why: 'Show autoral da cena independente da Grande SP que combina rock alternativo, grunge e pop — afinidade sonora direta com a energia guitarrística de referência como Pitty, com entrada gratuita.',
         details: [
-          ['Atrações', 'Flávia Carolina & Dinho Almeida (Boogarins), Pelados, Célia Sampaio, Cool Sorcery e DJ Bananudo.'],
-          ['Condições', 'Entrada integrada para credenciados da SIM SP e venda de ingressos avulsos com opção de Ingresso Social.'],
-          ['Verificação', 'Cine Joia e SIM São Paulo, verificado em 28/11/2026']
+          ['Acesso', 'Livre na Praça de Convivência do Sesc Guarulhos.'],
+          ['Verificação', 'Portal Sesc SP e Click Guarulhos — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'SIM São Paulo', url: 'https://www.simsaopaulo.com' },
-          { label: 'Cine Joia', url: 'https://cinejoia.com.br' }
+          { label: 'Sesc Guarulhos', url: 'https://www.sescsp.org.br/unidades/guarulhos/' }
         ]
       },
       {
         id: 'shows-5',
         category: 'shows',
-        title: 'Bia Ferreira e Ellen Oléria no Bona',
-        subtitle: 'Show intimista · Música Brasileira Contemporânea, Soul & Rock',
-        dateText: '02/12/2026 (quarta-feira), casa às 19h00 | show às 21h00',
-        dates: ['2026-12-02'],
-        location: 'Bona Casa de Música — Rua Dr. Paulo Vieira, 101',
-        neighborhood: 'Sumaré · São Paulo - SP',
-        priceText: 'R$ 52 (Elo) / R$ 65 (meia/social) / R$ 130',
+        title: 'FBC — Show do projeto "Skarnaval"',
+        subtitle: 'Música Urbana Brasileira, Ska e Guitarras na Casa Natura Musical',
+        dateText: '12/12/2026 (sábado), abertura da casa às 19h30 | show às 21h00',
+        dates: ['2026-12-12'],
+        location: 'Casa Natura Musical — Rua Artur de Azevedo, 2134',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: 'R$ 40 a R$ 75 (meia) / R$ 80 a R$ 150 (inteira) · Cota grátis para pessoas trans/NB',
         isFree: false,
-        why: 'Encontro intimista de duas potências vocais e autorais da música brasileira contemporânea que transitam entre soul, rock, MPB e canção engajada.',
+        why: 'O artista mineiro apresenta sua nova fase calcada nos EPs Skarnaval, fundindo música urbana brasileira, ska e guitarras com pegada roqueira no palco de Pinheiros.',
         details: [
-          ['Preços', 'R$ 65,00 (meia-entrada ou ingresso social mediante 1 kg de alimento), R$ 52,00 (clientes cartão Elo) e R$ 130,00 (inteira) + taxa Eventim.'],
-          ['Verificação', 'Bona Casa de Música e Eventim, verificado em 28/11/2026']
+          ['Bilheteria e Cota', 'Sem taxa na bilheteria física nos dias de show; cota de ingressos gratuitos via Sympla para pessoas trans, travestis e não-binárias (sujeita à disponibilidade).'],
+          ['Verificação', 'Casa Natura Musical, Sympla e Veja SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Bona Casa de Música', url: 'https://www.bona.art.br' },
-          { label: 'Eventim', url: 'https://www.eventim.com.br' }
+          { label: 'Casa Natura Musical', url: 'https://casanaturamusical.com.br/' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br/' }
         ]
       },
       {
         id: 'shows-6',
         category: 'shows',
-        title: 'Temporada de Forró no Jardim Sul — Xaxado Novo e Nando do Acordeon',
-        subtitle: 'Shows gratuitos ao ar livre + Aula aberta de Forró (03/12 às 18h)',
-        dateText: '03/12 e 10/12/2026 (quintas-feiras), às 19h00',
-        dates: ['2026-12-03', '2026-12-10'],
-        location: 'Centro Cultural São Paulo (CCSP) — Rua Vergueiro, 1000',
-        neighborhood: 'Paraíso · São Paulo - SP',
-        priceText: 'Gratuito',
-        isFree: true,
-        why: 'Opção 100% gratuita e ao ar livre ao lado do metrô Vergueiro, celebrando a música brasileira e conectando show ao vivo com aula aberta de forró.',
+        title: 'Djavan — Turnê "Djavanear 50 Anos. Só Sucessos"',
+        subtitle: 'Celebração de cinco décadas de grandes sucessos da MPB no Pacaembu',
+        dateText: '12/12 (sábado) e 13/12/2026 (domingo), portões às 16h00 | show às 20h00',
+        dates: ['2026-12-12', '2026-12-13'],
+        location: 'Mercado Livre Arena Pacaembu — Praça Charles Miller, s/n',
+        neighborhood: 'Pacaembu · São Paulo - SP',
+        priceText: 'A partir de R$ 130 (meia Arquibancada) / R$ 210 (meia Pista) + 20% taxa online',
+        isFree: false,
+        why: 'Celebração histórica de cinco décadas de um dos maiores nomes da música popular brasileira em show de grandes sucessos na nova Arena Pacaembu.',
         details: [
-          ['Programação', '03/12: Aula aberta de forró às 18h00 e show de Xaxado Novo às 19h00. 10/12: Show de Nando do Acordeon às 19h00.'],
-          ['Acesso', 'Entrada gratuita no Jardim Sul do CCSP, sujeita à lotação do espaço.'],
-          ['Verificação', 'Centro Cultural São Paulo (CCSP), verificado em 28/11/2026']
+          ['Setores e Valores', 'Arquibancada Norte: R$ 130 meia / R$ 260 inteira; Pista: R$ 210 / R$ 420; Cadeira Leste/Oeste: R$ 245 / R$ 490; Pista Premium: R$ 297,50 / R$ 595. Sem taxa na bilheteria física oficial (Shopping Ibirapuera).'],
+          ['Verificação', 'Ticketmaster Brasil e Band — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br' }
+          { label: 'Ticketmaster', url: 'https://www.ticketmaster.com.br/' }
         ]
       },
       {
         id: 'shows-7',
         category: 'shows',
-        title: 'Primavera Sound São Paulo 2026',
-        subtitle: 'Black Pantera, The Strokes, Gorillaz, Ana Frango Elétrico, Julia Mestre e mais',
-        dateText: '05/12 e 06/12/2026 (sáb e dom), das 12h30 às 22h30',
-        dates: ['2026-12-05', '2026-12-06'],
-        location: 'Autódromo de Interlagos — Av. Sen. Teotônio Vilela, 261',
-        neighborhood: 'Interlagos · São Paulo - SP',
-        priceText: 'A partir de R$ 483 (meia/dia) — Evento de preço alto',
+        title: 'Pitty — Turnê do álbum "PITTY" (Sorocaba 19/12 e Ribeirão Preto 12/12)',
+        subtitle: 'Referência Central do Perfil · Rock Nacional ao Vivo (Bate-volta de SP)',
+        dateText: '19/12/2026 (sábado) em Sorocaba às 20h | também em 12/12 em Ribeirão Preto',
+        dates: ['2026-12-12', '2026-12-19'],
+        location: 'Clube União Recreativo Campestre — Rua Francisco Paulo Braion, 650 (Sorocaba)',
+        neighborhood: 'Sorocaba (~100 km de SP) · e Ribeirão Preto (12/12)',
+        priceText: 'A partir de R$ 100,00 (Sorocaba via Meaple / Ribeirão via Ticketmaster)',
         isFree: false,
-        why: 'Maior festival do período em SP, unindo o rock nacional pesado do Black Pantera (parceiros diretos da cena de Pitty), novo pop brasileiro (Ana Frango Elétrico, Julia Mestre, Johnny Hooker, Gaby Amarantos) e The Strokes/Gorillaz.',
+        why: 'É a própria referência central de curadoria do radar, apresentando a nova turnê do álbum homônimo PITTY junto aos clássicos do rock nacional em Sorocaba (bate-volta de ~1h30 da capital).',
         details: [
-          ['Destaques Nacionais e Internacionais', 'Sábado (05/12): The Strokes, FKA twigs, Lily Allen, Courtney Barnett, Black Pantera. Domingo (06/12): Gorillaz, Ana Frango Elétrico, Gaby Amarantos, Julia Mestre, Zé Ibarra, Johnny Hooker, Josyara, Melly, Duquesa.'],
-          ['Preços explícitos', 'Primavera Day (1 dia): R$ 483,00 (meia), R$ 627,90 (solidário) e R$ 966,00 (inteira). Passaporte 2 dias: R$ 869,40 (meia), R$ 1.130,22 (solidário) e R$ 1.738,80 (inteira). Taxa de 20% online via Ingresse (sem taxa na bilheteria física na Rua Bela Cintra, 1966).'],
-          ['Verificação', 'Primavera Sound SP e Ingresse, verificado em 28/11/2026']
+          ['Duas datas na janela', '19/12 (Sáb) em Sorocaba no Clube União Recreativo Campestre (Meaple, a partir de R$ 100). 12/12 (Sáb) em Ribeirão Preto no CHF Espaço Cultural (Ticketmaster, R$ 100 meia / R$ 110 social).'],
+          ['Verificação', 'pitty.com.br/agenda, Meaple e Ticketmaster — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Primavera Sound SP', url: 'https://www.primaverasound.com/pt/sao-paulo' },
-          { label: 'Ingresse', url: 'https://www.ingresse.com' }
+          { label: 'Agenda Pitty', url: 'https://pitty.com.br/agenda' },
+          { label: 'Meaple', url: 'https://meaple.com.br/' }
         ]
       },
       {
         id: 'shows-8',
         category: 'shows',
-        title: 'Criolo na Comedoria do Sesc Pompeia',
-        subtitle: 'Rap, Rock, Afrobeat e Samba na icônica Comedoria (Duas noites)',
-        dateText: '10/12 (quinta) e 11/12/2026 (sexta-feira), às 21h00',
-        dates: ['2026-12-10', '2026-12-11'],
-        location: 'Sesc Pompeia (Comedoria) — Rua Clélia, 93',
-        neighborhood: 'Pompeia · São Paulo - SP',
-        priceText: 'R$ 21 (Credencial) / R$ 35 (meia) / R$ 70 (inteira)',
+        title: 'Supercombo — Último show da "Turnê Caranguejo" (abertura: Swave)',
+        subtitle: 'Rock Alternativo Brasileiro Contemporâneo no Cine Joia',
+        dateText: '20/12/2026 (domingo), abertura dos portões às 18h00',
+        dates: ['2026-12-20'],
+        location: 'Cine Joia — Praça Carlos Gomes, 82',
+        neighborhood: 'Liberdade · São Paulo - SP',
+        priceText: 'A partir de R$ 70,00 (lotes iniciais na Articket)',
         isFree: false,
-        why: 'Show de um dos maiores nomes da música brasileira contemporânea na Comedoria do Sesc Pompeia com ingresso super acessível.',
+        why: 'Uma das bandas mais representativas do rock alternativo brasileiro contemporâneo encerra sua turnê no Cine Joia, dialogando diretamente com o público e a estética sonora de Pitty.',
         details: [
-          ['Ingressos e abertura de vendas', 'R$ 21,00 (Credencial Plena), R$ 35,00 (meia-entrada) e R$ 70,00 (inteira), sem taxa. Vendas online no app Credencial Sesc SP / portal em 01/12 às 17h e nas bilheterias físicas em 02/12 às 17h.'],
-          ['Verificação', 'Sesc São Paulo, verificado em 29/11/2026']
+          ['Ingressos', 'Venda oficial pela plataforma Articket; abertura da casa às 18h com show de abertura da banda Swave.'],
+          ['Verificação', 'Cine Joia e Articket — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
-        ]
-      },
-      {
-        id: 'shows-9',
-        category: 'shows',
-        title: 'Pitty — Turnê ⚡︎ PITTY ⚡︎ (Bate-volta Ribeirão Preto)',
-        subtitle: 'Referência Principal do Perfil · Rock Nacional ao Vivo',
-        dateText: '12/12/2026 (sábado), abertura da casa à noite',
-        dates: ['2026-12-12'],
-        location: 'CHF Espaço Cultural — Ribeirão Preto - SP',
-        neighborhood: 'Ribeirão Preto · Interior de SP (Deslocamento necessário)',
-        priceText: 'Ingressos via Bilheteria Digital',
-        isFree: false,
-        why: 'Com a ampliação da janela até 13/12, entra no radar o show da própria Pitty — referência central do Agente 01 — no interior paulista (na capital ela retorna ao Espaço Unimed em 13/03/2027).',
-        details: [
-          ['Sobre o evento', 'Apresentação oficial da turnê 2026 de Pitty em Ribeirão Preto no sábado, 12/12/2026.'],
-          ['Verificação', 'Bilheteria Digital e agenda oficial Pitty, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Bilheteria Digital', url: 'https://www.bilheteriadigital.com' }
-        ]
-      },
-      {
-        id: 'shows-10',
-        category: 'shows',
-        title: 'Djavan na Mercado Livre Arena Pacaembu',
-        subtitle: 'MPB & Pop Brasileiro Consagrado · Duas noites na nova Arena Pacaembu',
-        dateText: '12/12 (sábado) e 13/12/2026 (domingo), às 20h00',
-        dates: ['2026-12-12', '2026-12-13'],
-        location: 'Mercado Livre Arena Pacaembu — Praça Charles Miller, s/n',
-        neighborhood: 'Pacaembu · São Paulo - SP',
-        priceText: 'Ingressos via Ticketmaster (sujeito a disponibilidade de setor)',
-        isFree: false,
-        why: 'Grande espetáculo de música brasileira no fim de semana de encerramento da janela (12 e 13/12) na Arena Pacaembu.',
-        details: [
-          ['Datas confirmadas', 'Sábado (12/12/2026) e Domingo (13/12/2026) a partir das 20h00.'],
-          ['Verificação', 'Ticketmaster Brasil, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Ticketmaster', url: 'https://www.ticketmaster.com.br' }
+          { label: 'Cine Joia', url: 'https://cinejoia.com.br/' },
+          { label: 'Articket', url: 'https://articket.com.br/' }
         ]
       },
       {
         id: 'festas-1',
         category: 'festas',
-        title: 'After do Casamento da Miley @ ZIGduplex',
-        subtitle: 'Pop Internacional, Miley Cyrus & Divas Pop',
-        dateText: '28/11/2026 (sábado), a partir das 23h30',
-        dates: ['2026-11-28'],
-        location: 'ZIG Duplex — Rua Araújo, 155',
-        neighborhood: 'República · São Paulo - SP',
-        priceText: 'R$ 30,00 (antecipado via Shotgun)',
+        title: 'ARCA presents Airdoll (Ao Vivo) @ ZIG Studio',
+        subtitle: 'Arca, Linn da Quebrada, Jup do Bairro, Lucas Kid, Aun Helden e Fuso',
+        dateText: '06/12/2026 (domingo), a partir das 23h00',
+        dates: ['2026-12-06'],
+        location: 'ZIG Studio — Av. Pacaembu, 33',
+        neighborhood: 'Barra Funda · São Paulo - SP',
+        priceText: 'R$ 150,00 via Shotgun (Classificação: 18 anos)',
         isFree: false,
-        why: 'Acontece diretamente na ZIG Duplex — uma das principais referências explícitas de afinidade do perfil — com repertório 100% focado em pop e pista queer/LGBTQIA+.',
+        why: 'Destaque queer internacional na casa de referência ZIG Studio reunindo Arca com ícones da cena brasileira Linn da Quebrada e Jup do Bairro (sonoridade experimental/clubber/reggaeton).',
         details: [
-          ['Público e Proposta', 'Festa temática voltada ao público queer/LGBTQIA+ e fãs de música pop, concebida como noite dançante celebratória com sorteio de brinde temático para ingressos antecipados.'],
-          ['Condições', 'Ingresso antecipado a R$ 30,00 na Shotgun. Classificação: 18 anos.'],
-          ['Verificação', 'Shotgun / ZIG Oficial, verificado em 28/11/2026']
+          ['Público e Proposta', 'Noite especial da rede ZIG celebrando a cultura queer e LGBTQIAPN+ com shows e DJ sets até de madrugada.'],
+          ['Verificação', 'Shotgun (perfil oficial ZIG) — verificado em 05/12/2026']
         ],
         links: [
           { label: 'ZIG na Shotgun', url: 'https://shotgun.live/pt-br/venues/zig' }
@@ -661,18 +613,18 @@
       {
         id: 'festas-2',
         category: 'festas',
-        title: 'Nine1Nine — One Night Only! @ Kat Klub',
-        subtitle: 'Pop Internacional, Pop BR e Funk Hits (DJs Tintel, Gui, NALU, Jay Cee, Halenka)',
-        dateText: '28/11/2026 (sábado), abertura às 22h00',
-        dates: ['2026-11-28'],
+        title: 'Fica, Vai Ter Pop! (Pista 1) + Festa da Taylor Open Bar (Pista 2) @ Kat Klub',
+        subtitle: 'Divas Pop, Pop Brasil (Anitta, Pabllo Vittar), Electropop e Funk Pop',
+        dateText: '11/12/2026 (sexta-feira), a partir das 22h00',
+        dates: ['2026-12-11'],
         location: 'Kat Klub — Rua Augusta, 609',
         neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
-        priceText: 'R$ 20 (antecipado) / R$ 30 a R$ 40 (porta)',
+        priceText: 'Antecipado R$ 20 a R$ 35 | Na porta c/ lista: VIP até 00h (R$ 20 após 00h)',
         isFree: false,
-        why: 'Une público gay/LGBTQIA+ na Rua Augusta com múltiplas pistas dedicadas a pop internacional, pop brasileiro e funk pop dançante.',
+        why: 'Alta afinidade direta: casa abertamente LGBTQIA+ na Rua Augusta com pista 100% dedicada a divas do pop internacional, pop brasileiro e funk pop, além de lista VIP até meia-noite.',
         details: [
-          ['Preços e Lista', 'Antecipado (fila preferencial): a partir de R$ 20,00. Na porta com lista: R$ 30 (seca) ou R$ 60 (consumação); sem lista: R$ 40 (seca) ou R$ 80 (consumação). Couvert de R$ 8 para VIP sem consumo.'],
-          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 28/11/2026']
+          ['Pistas e Lista', 'Pista 1: Fica, Vai Ter Pop! (Britney, Gaga, Beyoncé, Rihanna, Chappell Roan, Anitta, Pabllo Vittar). Pista 2: Festa da Taylor Open Bar (ingressos separados). VIP sem consumo tem couvert de R$ 8.'],
+          ['Verificação', 'Kat Klub Oficial, Sympla e Shotgun — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
@@ -682,60 +634,60 @@
       {
         id: 'festas-3',
         category: 'festas',
-        title: 'Bapho 10 Anos (12h de Festa + Open Bar)',
-        subtitle: 'Pop Nacional, Internacional, Divas Pop e Funk Pop Comercial',
-        dateText: '28/11/2026 (sábado), das 22h00 às 10h00 de domingo',
-        dates: ['2026-11-28'],
-        location: 'Vip Station — Rua Gibraltar, 346',
-        neighborhood: 'Santo Amaro · São Paulo - SP',
-        priceText: 'R$ 77 a R$ 115 (Pista Open Bar) + taxa',
+        title: 'Miau – Pré-Verão! (12/12) e All I Want For Christmas Is Miau! (19/12) @ Kat Klub',
+        subtitle: 'Pop Internacional, Pop Brasil e Funk Hits com DJs confirmados nos 2 sábados',
+        dateText: '12/12 (sábado, 22h às 06h) e 19/12/2026 (sábado, a partir das 22h)',
+        dates: ['2026-12-12', '2026-12-19'],
+        location: 'Kat Klub — Rua Augusta, 609',
+        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
+        priceText: 'R$ 20,00 (antecipado) | Porta c/ lista: R$ 30 seca ou R$ 60 consumação',
         isFree: false,
-        why: 'Edição de aniversário de uma das festas abertamente voltadas ao público gay mais conhecidas de SP para cantar e dançar pop e funk a noite inteira.',
+        why: 'Combinação exata de casa LGBTQIA+ consolidada, preço acessível (R$ 20 antecipado) e pista dedicada ao trio pop internacional + pop brasileiro + funk hits nos dois sábados da janela.',
         details: [
-          ['Ingressos Open Bar', 'Pista Open Bar: lotes de R$ 77,00 a R$ 115,00 (+ taxa); Camarote Open Bar: R$ 148,50 a R$ 165,00 (+ taxa) via Sympla. Classificação: 18 anos.'],
-          ['Verificação', 'Sympla, verificado em 28/11/2026']
+          ['DJs Confirmados', '12/12 (Miau Pré-Verão, c/ double caipirinha até 00h): Heey James, Guixty, Mael Nery, Jay Franchini e Nalu. 19/12 (All I Want For Christmas Is Miau!): Zoe, Jefry Star, Fefo, Guixty e Jhoow da ZL.'],
+          ['Verificação', 'Kat Klub Oficial e Shotgun — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+          { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
+          { label: 'Shotgun', url: 'https://shotgun.live' }
         ]
       },
       {
         id: 'festas-4',
         category: 'festas',
-        title: 'Sem Freio — 14 Anos de Blitz Haus!',
-        subtitle: 'Funk Pop, Pancadão, Pop + Karaokê Gratuito e Fliperamas',
-        dateText: '28/11/2026 (sábado), das 20h00 às 06h00',
-        dates: ['2026-11-28'],
-        location: 'Blitz Haus — Rua Augusta, 657',
-        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
-        priceText: 'A partir de R$ 10 a R$ 30 (antecipado)',
+        title: 'Blue Space: Show de Lorena Simpson ("Jet Lag") + Silvetty Montilla',
+        subtitle: 'Clube Gay Tradicional · Dance Pop ao Vivo, Performances Drag e DJs',
+        dateText: '19/12/2026 (sábado), das 23h00 às 06h00',
+        dates: ['2026-12-19'],
+        location: 'Blue Space — Rua Brigadeiro Galvão, 723',
+        neighborhood: 'Barra Funda · São Paulo - SP',
+        priceText: 'Lotes promocionais antecipados via Sympla e site oficial',
         isFree: false,
-        why: 'Excelente opção de baixo custo para quem tem alta afinidade com funk brasileiro dançante (referência Kevinho/funk hits) somado a pop e karaokê.',
+        why: 'Reúne uma das boates mais tradicionais do público gay/LGBTQIA+ de São Paulo, diva do dance-pop brasileiro ao vivo (Lorena Simpson) e performance icônica de Silvetty Montilla.',
         details: [
-          ['Atrações e Estrutura', 'DJs Silvério, Vaz do Bega, Natan RV e 3 convidados. Casa de 3 andares com pista 3D no subsolo, lounge com jogos e karaokê gratuito no piso superior.'],
-          ['Preços', 'Antecipado via Sympla: R$ 10 (lote promocional), R$ 15 (2º lote), R$ 20 a R$ 30 (entrada seca) ou R$ 60 (consumível). Porta sem lista: R$ 45 (seca) ou R$ 80 (consumação).'],
-          ['Verificação', 'Blitz Haus e Sympla, verificado em 28/11/2026']
+          ['Line-up', 'Show ao vivo de Lorena Simpson (Brand New Day, Jet Lag), performances de Silvetty Montilla, DJ convidado Herbert Tonn e residentes da casa.'],
+          ['Verificação', 'Sympla e Blue Space — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Blitz Haus', url: 'https://blitzhaus.com.br' },
+          { label: 'Blue Space', url: 'https://bluespace.com.br' },
           { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
         id: 'festas-5',
         category: 'festas',
-        title: 'Mega Conexão (28/11) & Bofesunday (29/11) @ Bofetada Club',
-        subtitle: 'Balada LGBTQIA+ Open Bar · Pop, Funk Pop e Karaokê',
-        dateText: '28/11 (sáb, 20h às 05h) e 29/11/2026 (dom, 20h às 04h30)',
-        dates: ['2026-11-28', '2026-11-29'],
-        location: 'Bofetada Club — Rua Peixoto Gomide, 131',
-        neighborhood: 'Jardim Paulista / Baixo Augusta · São Paulo - SP',
-        priceText: 'R$ 60 (Sáb Open Bar) / R$ 40 (Dom Open Bar)',
+        title: 'Gambiarra – A Festa (Domingos de Dezembro no Art Lounge)',
+        subtitle: '100% Música Brasileira Dançante: Pop BR, Funk, Axé e Hits Nacionais',
+        dateText: '06/12, 13/12 e 20/12/2026 (domingos), das 23h00 às 05h00',
+        dates: ['2026-12-06', '2026-12-13', '2026-12-20'],
+        location: 'Art Lounge — Praça Benedito Calixto, 177',
+        neighborhood: 'Pinheiros · São Paulo - SP',
+        priceText: 'R$ 20 (antecipado) ou R$ 40 (consumação) via Sympla | Porta: R$ 30 / R$ 60',
         isFree: false,
-        why: 'Casa abertamente voltada ao público LGBTQIA+ com repertório direto de pop e funk comercial para cantar e dançar e ingresso Open Bar acessível.',
+        why: 'Opção acessível (R$ 20 antecipado) em todos os domingos da janela, com pista animada voltada ao pop brasileiro, funk e hits nacionais em ambiente acolhedor com forte presença LGBTQIA+.',
         details: [
-          ['Programação', 'Sábado (28/11): Mega Conexão Open Bar (R$ 60 antecipado). Domingo (29/11): Bofesunday Open Bar com Dafiny Dezote e Miica (R$ 40 antecipado).'],
-          ['Verificação', 'Sympla, verificado em 28/11/2026']
+          ['Proposta', 'Tradicional festa paulistana com 18 anos de história celebrando música brasileira em clima livre de rótulos.'],
+          ['Verificação', 'Sympla e agenda oficial — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Sympla', url: 'https://www.sympla.com.br' }
@@ -744,40 +696,59 @@
       {
         id: 'festas-6',
         category: 'festas',
-        title: 'Fica, Vai Ter Pop! (04/12) & Club Miau! (05/12) @ Kat Klub',
-        subtitle: 'Divas Pop, Pop Brasil (Anitta, Pabllo Vittar) e Funk Hits',
-        dateText: '04/12, 05/12, 11/12 (sextas) e 12/12/2026 (sábados), a partir das 22h00',
-        dates: ['2026-12-04', '2026-12-05', '2026-12-11', '2026-12-12'],
-        location: 'Kat Klub — Rua Augusta, 609',
-        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
-        priceText: 'R$ 20 (antecipado) / R$ 30 a R$ 40 (porta)',
+        title: 'Último Rolê do Ano | Rolê do Poxa (com Piscina Liberada)',
+        subtitle: 'Festa da Comunidade LGBTQIAP+ · Funk, Pop e Hits Paulistanos',
+        dateText: '12/12/2026 (sábado), das 21h00 às 06h00',
+        dates: ['2026-12-12'],
+        location: 'Prince Tower Eventos — Rua Mamoré, 305',
+        neighborhood: 'Bom Retiro · São Paulo - SP',
+        priceText: 'Lotes antecipados a partir de R$ 34,00 via Sympla (+ taxa)',
         isFree: false,
-        why: 'Noites focadas em pop brasileiro, divas do pop internacional e funk hits para o público gay/LGBTQIA+ nos fins de semana de dezembro.',
+        why: 'Festa explicitamente da comunidade LGBTQIAP+ (foco em mulheres lésbicas e bissexuais, aberta a toda a comunidade) com funk e pop dançante e piscina liberada em noite de verão.',
         details: [
-          ['Diferença entre as noites', 'Sextas (Fica, Vai Ter Pop!): 100% dedicada a hits de Lady Gaga, Beyoncé, Britney, Charli XCX, Chappell Roan, Anitta e Pabllo Vittar. Sábados (Club Miau!): duas pistas com Pop, Pop Brasil, Funk Hits e R&B.'],
-          ['Preços', 'Ingresso antecipado padrão: R$ 20,00 (fila preferencial). Porta com lista: R$ 30 (entrada) ou R$ 60 (consumação).'],
-          ['Verificação', 'Kat Klub Oficial e Shotgun, verificado em 29/11/2026']
+          ['Estrutura', 'Piscina liberada para uso, ambiente climatizado, chapelaria e camarotes.'],
+          ['Verificação', 'Sympla e Rolê Entretenimento — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Kat Klub Oficial', url: 'https://katklub.com.br' },
-          { label: 'Shotgun', url: 'https://shotgun.live' }
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
         id: 'festas-7',
         category: 'festas',
-        title: 'Sempre Foi Baile (SFB) — Encerramento do Ano @ Ephigenia',
-        subtitle: 'Duas pistas simultâneas: Funk, Pop, Hip Hop, Disco & Dança Urbana',
-        dateText: '12/12/2026 (sábado), noite/madrugada',
-        dates: ['2026-12-12'],
-        location: 'Ephigenia — Viaduto Santa Ifigênia, 66 (Cobertura)',
-        neighborhood: 'Centro Histórico · São Paulo - SP',
-        priceText: 'Ingressos via Sympla (lotes antecipados)',
+        title: 'Blitz 2000 – Hits dos Anos 2000! @ Blitz Haus',
+        subtitle: 'Divas Pop (Britney, Beyoncé, Gaga), Furacão 2000/Funk + Karaokê Gratuito',
+        dateText: '12/12/2026 (sábado), das 20h00 às 06h00 (outras datas: 11, 18 e 19/12)',
+        dates: ['2026-12-11', '2026-12-12', '2026-12-18', '2026-12-19'],
+        location: 'Blitz Haus — Rua Augusta, 657',
+        neighborhood: 'Consolação (Baixo Augusta) · São Paulo - SP',
+        priceText: 'A partir de R$ 10 (lote promo) / R$ 20 (antecipado) via Sympla',
         isFree: false,
-        why: 'Com a extensão até 13/12, entra o baile de encerramento de ano do Sempre Foi Baile na cobertura panorâmica do Ephigenia, muito frequentado pelo público queer e fãs de música dançante.',
+        why: 'Ingresso muito acessível (a partir de R$ 10) somado a repertório de alta afinidade com divas pop, funk/Furacão 2000 e karaokê gratuito para cantar e dançar (casa mista/diversa da Augusta).',
         details: [
-          ['Proposta', 'Duas pistas simultâneas misturando Funk, Disco, Hip Hop e intervenções de dança urbana com vista para o Centro de SP.'],
-          ['Verificação', 'Sympla e MeVou, verificado em 29/11/2026']
+          ['Outras noites na janela', '11/12 (sexta): Deu Match na Haus – Festa do Pijama; 18/12 (sexta): Fluxo – O Mandelão da Blitz Haus!; 19/12 (sábado): Summer Eletro Blitz (lotes a partir de R$ 10).'],
+          ['Verificação', 'Blitz Haus Oficial e Sympla — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Blitz Haus', url: 'https://blitzhaus.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'festas-8',
+        category: 'festas',
+        title: 'Sempre Foi Baile (SFB) – Encerramento do Ano @ Ephigenia',
+        subtitle: 'Duas pistas na cobertura panorâmica: Funk, Disco, Hip Hop e Dança Urbana',
+        dateText: '12/12/2026 (sábado), das 22h00 às 05h00',
+        dates: ['2026-12-12'],
+        location: 'Ephigenia — Cobertura do Viaduto Santa Ifigênia, 66 (22º e 23º andares)',
+        neighborhood: 'Centro Histórico · São Paulo - SP',
+        priceText: 'Referência de R$ 60,00 via Sympla (+ taxa; classificação 18+)',
+        isFree: false,
+        why: 'Pista dançante de funk e disco na cobertura do Ephigenia com vista para o Centro de SP, forte energia de dança urbana e público jovem, alternativo e diverso.',
+        details: [
+          ['Acesso e Proposta', 'Referência para carro por app: Rua Líbero Badaró, 633. Duas pistas simultâneas com intervenções de dançarinos urbanos.'],
+          ['Verificação', 'Sympla e 2SP — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Sympla', url: 'https://www.sympla.com.br' }
@@ -786,161 +757,163 @@
       {
         id: 'cinema-1',
         category: 'cinema',
-        title: 'Jornada BNDES Glauber Rocha (Pré-estreias 4K + Clássicos)',
-        subtitle: 'Cinema Nacional · Cópias restauradas em 4K e debates',
-        dateText: '02/12 a 06/12/2026 (qua a dom), sessões das 15h às 20h30',
-        dates: ['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'],
-        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
-        neighborhood: 'Vila Clementino · São Paulo - SP',
-        priceText: 'Gratuito (retirada 1h antes na bilheteria)',
+        title: '9º Phenomena Festival (com Retrospectiva Ken Russell em 4K)',
+        subtitle: 'Terror, Cinema Fantástico, Os Diabos 4K e Cinema Mudo com Trilha ao Vivo',
+        dateText: '08/12 a 16/12/2026 (cerca de 20 sessões gratuitas)',
+        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16'],
+        location: 'Centro Cultural São Paulo (CCSP) — Sala Lima Barreto (Rua Vergueiro, 1000)',
+        neighborhood: 'Paraíso / Liberdade · São Paulo - SP',
+        priceText: 'Gratuito (retirada presencial na bilheteria 1h antes de cada sessão)',
         isFree: true,
-        why: 'Oportunidade rara de assistir gratuitamente na tela grande a obras de Glauber Rocha recém-restauradas em 4K, acompanhadas de debates com especialistas e Paloma Rocha.',
+        why: 'Principal festival paulistano dedicado a terror, sci-fi e cinema insólito, com restauração 4K de Os Diabos (1971), Viagens Alucinantes, Tommy, Gothic e sessão de horror mudo japonês musicada ao vivo.',
         details: [
-          ['Programação por dia', '02/12: Di Cavalcanti, di Glauber + Amazonas, Amazonas em 4K (18h30), Glauber 4K (19h30) e debate (20h). 03/12: Pátio + Barravento (17h), painel Cinema Negro (19h) e O Leão de Sete Cabeças (20h). 04/12: História do Brasil em 4K + conversa com Paloma Rocha (18h30). 05/12: Deus e o Diabo na Terra do Sol (20h30). 06/12: O Dragão da Maldade contra o Santo Guerreiro (15h) e A Idade da Terra (17h).'],
-          ['Verificação', 'Cinemateca Brasileira e BNDES, verificado em 28/11/2026']
+          ['Acesso', 'Entrada 100% gratuita por ordem de chegada com retirada de ingressos na bilheteria física do CCSP 1 hora antes.'],
+          ['Verificação', 'CCSP e Circuito Spcine — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Cinemateca Brasileira', url: 'https://www.cinemateca.org.br/' }
+          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br' },
+          { label: 'Circuito Spcine', url: 'https://circuitospcine.com.br' }
         ]
       },
       {
         id: 'cinema-2',
         category: 'cinema',
-        title: 'Noitão Belas Artes: Edição Os Demônios',
-        subtitle: 'Maratona de Terror na Madrugada (3 filmes em 2 salas temáticas)',
-        dateText: '04/12/2026 (sexta-feira), a partir das 23h00 / 23h30',
-        dates: ['2026-12-04'],
-        location: 'Cine Reag Belas Artes — Rua da Consolação, 2423',
-        neighborhood: 'Consolação · São Paulo - SP',
-        priceText: 'R$ 40,00 (meia) / R$ 80,00 (inteira — 3 filmes)',
+        title: 'Psicopata Vitoriana (Victorian Psycho)',
+        subtitle: 'Terror / Suspense Psicológico com Maika Monroe (18 anos · 103 min)',
+        dateText: 'Em cartaz de 06/12 a 20/12/2026 (estreia nacional em 03/12)',
+        dates: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Redes Cinemark, Cinépolis e UCI Cinemas em São Paulo',
+        neighborhood: 'Vários bairros · São Paulo - SP',
+        priceText: 'Conforme unidade e dia da semana (meia-entrada legal aplicável)',
         isFree: false,
-        why: 'O tradicional Noitão do Belas Artes dedica a madrugada ao horror clássico, religioso e folclórico com obras de Ken Russell, Michele Soavi e terror gótico soviético.',
+        why: 'Principal lançamento inédito de terror psicológico em cartaz neste dezembro: ambientado na Inglaterra de 1858, acompanha uma governanta (Maika Monroe) que esconde impulsos violentos numa mansão isolada.',
         details: [
-          ['Programação das Salas', 'Sala 1 (Maldição): 23h30 Os Demônios (1971, Ken Russell) · 01h50 Viy: O Espírito do Mal (1967) · 03h25 Filme Surpresa. Sala 2 (Heresia): 23h00 Os Demônios (1971) · 01h20 A Catedral (La Chiesa, 1989, Michele Soavi) · 02h55 Filme Surpresa.'],
-          ['Verificação', 'Cine Reag Belas Artes e Velox Tickets, verificado em 28/11/2026']
+          ['Ficha', 'Dir. Zachary Wigon, adaptado do romance de Virginia Feito, distribuição Diamond Films.'],
+          ['Verificação', 'Cinemark, GNC Cinemas e Omelete — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br/' }
+          { label: 'Ingresso.com', url: 'https://www.ingresso.com' },
+          { label: 'Cinemark', url: 'https://www.cinemark.com.br' }
         ]
       },
       {
         id: 'cinema-3',
         category: 'cinema',
-        title: 'Estreia de Terror: Psicopata Vitoriana (Victorian Psycho)',
-        subtitle: 'Terror / Suspense Psicológico estrelado por Maika Monroe',
-        dateText: 'Estreia em 03/12/2026 (quinta-feira) — em cartaz até 13/12',
-        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Cinemark, Cinépolis e UCI Cinemas em São Paulo',
-        neighborhood: 'Vários bairros · São Paulo - SP',
-        priceText: 'Meia-entrada (50%) e promoções de cada rede',
+        title: 'Os Demônios (The Devils, 1971 — Versão do Diretor em 4K)',
+        subtitle: 'Terror Histórico / Clássico Cult de Ken Russell sem cortes no CineSesc',
+        dateText: '06/12/2026 (domingo), às 19h30 no CineSesc (e grátis no Phenomena 08-16/12)',
+        dates: ['2026-12-06'],
+        location: 'CineSesc — Rua Augusta, 2075',
+        neighborhood: 'Cerqueira César · São Paulo - SP',
+        priceText: 'R$ 10 (Credencial Plena) / R$ 15 (meia) / R$ 30 (inteira)',
         isFree: false,
-        why: 'Estrelado por Maika Monroe (Longlegs, Corrente do Mal) e Thomasin McKenzie, thriller gótico de terror exibido em Cannes sobre uma governanta psicopata em 1858.',
+        why: 'Um dos filmes de horror histórico e religioso mais polêmicos e censurados do cinema (com Oliver Reed e Vanessa Redgrave) em rara projeção 4K sem cortes na tela grande do CineSesc.',
         details: [
-          ['Sobre o filme', 'Dirigido por Zachary Wigon e distribuído pela Diamond Films, adapta o romance de Virginia Feito com Maika Monroe, Thomasin McKenzie e Jason Isaacs.'],
-          ['Verificação', 'Diamond Films Brasil e Ingresso.com, verificado em 28/11/2026']
+          ['Classificação e Distribuição', '18 anos, 111 min, lançamento Vitrine Filmes (Cannes Classics).'],
+          ['Verificação', 'Portal oficial Sesc SP / CineSesc — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Diamond Films', url: 'https://diamondfilms.com.br/' },
-          { label: 'Ingresso.com', url: 'https://www.ingresso.com/' }
+          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' }
         ]
       },
       {
         id: 'cinema-4',
         category: 'cinema',
-        title: '9º Phenomena Festival 2026 (Cinema Fantástico e de Horror)',
-        subtitle: 'Terror, Sci-Fi, Retrospectiva Ken Russell 4K e Cinema Mudo com Trilha ao Vivo',
-        dateText: '08/12 a 13/12/2026 (segue até 16/12)',
-        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Centro Cultural São Paulo (CCSP) — Sala Lima Barreto',
-        neighborhood: 'Paraíso (Rua Vergueiro, 1000) · São Paulo - SP',
-        priceText: 'Gratuito (retirada 1h antes na bilheteria)',
+        title: 'Retrospectiva Carlos Reichenbach (12 cópias em 35mm + Alma Corsária 4K)',
+        subtitle: 'Mostra de Cinema Nacional / Boca do Lixo · 15 Títulos Gratuitos',
+        dateText: '11/12 a 20/12/2026 (sessões às 14h30, 17h00 e 19h30)',
+        dates: ['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Cinemateca Brasileira (Sala Grande Otelo) — Largo Senador Raul Cardoso, 207',
+        neighborhood: 'Vila Clementino / Vila Mariana · São Paulo - SP',
+        priceText: 'Gratuito (retirada de ingressos na bilheteria 1h antes)',
         isFree: true,
-        why: 'Um dos principais festivais independentes de cinema de horror e fantasia de São Paulo com 20 sessões gratuitas e cópias restauradas em 4K.',
+        why: 'Mostra de encerramento do ano na Cinemateca dedicada a um dos maiores autores do cinema paulista, com projeções originais em película 35mm do acervo e Alma Corsária restaurada em 4K.',
         details: [
-          ['Destaques', 'Retrospectiva Ken Russell (Os Diabos em 4K, Viagens Alucinantes, Tommy e Gothic), sessão de cinema mudo japonês de horror com música ao vivo e raridades do terror. Classificação: 16 anos.'],
-          ['Verificação', 'Centro Cultural São Paulo (CCSP), verificado em 28/11/2026']
+          ['Destaques da Grade', '11/12: Lilian M (14h30), Alma Corsária (17h), Filme Demência (19h30). 12/12: Garotas do ABC (14h30), Bens Confiscados (17h), Falsa Loura (19h30). 13/12: O Império do Desejo (14h30), Amor, Palavra Prostituta (17h), O Paraíso Proibido (19h30). 16 e 17/12: Capuzes Negros, Audácia! e As Libertinas.'],
+          ['Verificação', 'Cinemateca Brasileira e Cidade Cult — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br/' }
+          { label: 'Cinemateca Brasileira', url: 'https://cinemateca.org.br' }
         ]
       },
       {
         id: 'cinema-5',
         category: 'cinema',
-        title: 'Feito Pipa (Cinema Nacional) + Segunda a R$ 10 no Belas Artes',
-        subtitle: 'Longa brasileiro de Allan Deberton com Lázaro Ramos e Yuri Gomes',
-        dateText: 'Em cartaz de 28/11 a 10/12 (Promoção R$ 10 em 30/11 e 07/12)',
-        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-07'],
-        location: 'Cine Reag Belas Artes, CineSesc, IMS Paulista e Cinesala',
-        neighborhood: 'Consolação / Paulista / Pinheiros · São Paulo - SP',
-        priceText: 'R$ 10 (Segundas no Belas Artes c/ CTPS) | R$ 6 a R$ 12 no CineSesc',
+        title: 'Fiz um Foguete Imaginando que Você Vinha (Cinema Nacional)',
+        subtitle: 'Longa brasileiro de Janaína Marques (Berlinale & Olhar de Cinema)',
+        dateText: '06/12 a 09/12/2026 no CineSesc (17h30/18h) e grade de dezembro no IMS',
+        dates: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09'],
+        location: 'CineSesc (Rua Augusta, 2075) e IMS Paulista (Av. Paulista, 2424)',
+        neighborhood: 'Cerqueira César / Bela Vista · São Paulo - SP',
+        priceText: 'CineSesc: R$ 6 a R$ 15 (meia/Sesc) | IMS: R$ 5 a R$ 15',
         isFree: false,
-        why: 'Um dos longas brasileiros mais premiados da temporada, com ótimas opções de desconto nas segundas-feiras do Belas Artes (R$ 10 apresentando CTPS física ou digital) ou no CineSesc.',
+        why: 'Um dos destaques do cinema brasileiro autoral de fim de ano, acompanhando Rosa numa jornada inventiva e afetiva de memórias ao lado da mãe durante uma ressonância magnética.',
         details: [
-          ['Condições de Desconto', 'Segundas no Belas Artes (30/11 e 07/12): qualquer sessão por R$ 10 mediante apresentação da Carteira de Trabalho (física ou digital, mesmo sem registro ativo). No CineSesc: R$ 6 a R$ 8 (Credencial Plena) e R$ 10 a R$ 12 (meia).'],
-          ['Verificação', 'Cine Belas Artes, Sesc SP e IMS, verificado em 28/11/2026']
+          ['Tabela CineSesc', 'Quartas e primeiras sessões: R$ 6 Credencial / R$ 10 meia / R$ 20 inteira. Seg, ter e qui: R$ 8 / R$ 12 / R$ 24. Sex a dom: R$ 10 / R$ 15 / R$ 30.'],
+          ['Verificação', 'Sesc SP, IMS e Revista de Cinema — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br/' },
-          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' }
+          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' },
+          { label: 'IMS Cinema', url: 'https://ims.com.br/cinema' }
         ]
       },
       {
         id: 'cinema-6',
         category: 'cinema',
-        title: 'Leviticus: Ritual de Sangue (Leviticus)',
-        subtitle: 'Terror Psicológico / Horror Sobrenatural (Sundance Midnight & MixBrasil)',
-        dateText: 'Em cartaz de 28/11 a 10/12/2026 (sessões diárias)',
-        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'],
-        location: 'Cine Satyros Bijou (Praça Roosevelt, 172) e circuito SP',
+        title: 'Para Vigo Me Voy! (Documentário sobre Cacá Diegues)',
+        subtitle: 'Cinema Nacional · Dir. Lírio Ferreira e Karen Harley no Cine Belas Artes',
+        dateText: 'Em cartaz de 06/12 a 20/12/2026 (Segundas a R$ 10 meia / R$ 20 inteira)',
+        dates: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-14'],
+        location: 'Cine REAG Belas Artes (Sala Luiz Carlos Merten) — Rua da Consolação, 2423',
         neighborhood: 'Consolação · São Paulo - SP',
-        priceText: 'Meia-entrada legal (50%) aplicável',
+        priceText: 'Seg: R$ 10 meia / R$ 20 inteira | Ter-Qua: R$ 17/34 | Qui-Dom: R$ 20/40',
         isFree: false,
-        why: 'Estrelado por Joe Bird (Fale Comigo) e Mia Wasikowska, terror sobrenatural tenso em que uma entidade assume a forma da pessoa que a vítima mais deseja.',
+        why: 'Celebra a trajetória de Cacá Diegues, pilar do Cinema Novo, com seis décadas de entrevistas e imagens inéditas de sua última filmagem, em sala de rua histórica.',
         details: [
-          ['Sobre o filme', 'Dirigido por Adrian Chiarella, destaque da mostra Midnight de Sundance 2026 e exibido no Festival MixBrasil.'],
-          ['Verificação', 'Mares Filmes e Ingresso.com, verificado em 28/11/2026']
+          ['Dica de desconto', 'Às segundas-feiras (07/12 e 14/12), trabalhadores (com ou sem registro formal) pagam R$ 10 apresentando Carteira de Trabalho física/digital ou holerite.'],
+          ['Verificação', 'Cine Belas Artes e Revista de Cinema — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Ingresso.com', url: 'https://www.ingresso.com/' }
+          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br' }
         ]
       },
       {
         id: 'cinema-7',
         category: 'cinema',
-        title: '11º Panorama do Cinema Suíço + Circuito Spcine (R$ 2 a R$ 4)',
-        subtitle: 'Filmes premiados em Locarno no CineSesc e sessões populares Spcine',
-        dateText: '28/11 a 02/12/2026, sessões diárias às 20h00 no CineSesc',
-        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02'],
-        location: 'CineSesc — Rua Augusta, 2075 (e salas Spcine no CCSP/Olido)',
-        neighborhood: 'Cerqueira César · São Paulo - SP',
-        priceText: 'R$ 6 a R$ 12 (meia/Sesc) | Spcine: R$ 2 a R$ 4 (ou grátis)',
+        title: 'Guia de Descontos: Segunda R$ 10 Belas Artes, Circuito Spcine (R$ 2-4) e CineSesc',
+        subtitle: 'Políticas verificadas de ingresso popular em cinemas de rua de SP',
+        dateText: 'Segundas (07 e 14/12), Quartas (09 e 16/12) e grade diária Spcine',
+        dates: ['2026-12-07', '2026-12-09', '2026-12-14', '2026-12-16'],
+        location: 'Cine Belas Artes (Consolação), CCSP, Cine Olido (Centro) e CineSesc',
+        neighborhood: 'Consolação / Centro / Paraíso / Augusta · São Paulo - SP',
+        priceText: 'Spcine: R$ 2 meia / R$ 4 inteira (grátis nos CEUs) | Belas Artes Seg: R$ 10',
         isFree: false,
-        why: 'Exibe inéditos do Festival de Locarno com ingressos acessíveis na Rua Augusta, além da retrospectiva gratuita de Alain Tanner no Sesc Digital.',
+        why: 'Permite assistir a estreias, cinema nacional e mostras nas melhores salas de rua de São Paulo pagando entre R$ 0 e R$ 10 com regras transparentes.',
         details: [
-          ['Grade 20h no CineSesc', '28/11: Frank & Louis · 29/11: O Senhor Acredita em Anjos, Sr. Drowak? · 30/11: Eu Te Amo, Eu Te Deixo · 01/12: Não Deixe o Sol · 02/12: Olá, Betty.'],
-          ['Desconto Permanente Spcine', 'Salas do Circuito Spcine (CCSP e Galeria Olido) operam com ingressos a R$ 4 (inteira) e R$ 2 (meia), mais sessões gratuitas de Open Air no Jardim Suspenso do CCSP em 03, 04, 05 e 10/12.'],
-          ['Verificação', 'Sesc São Paulo e Circuito Spcine, verificado em 28/11/2026']
+          ['Regras Confirmadas', 'Belas Artes (segundas 07 e 14/12): meia de R$ 10 estendida a todos os trabalhadores com CTPS física/digital (apenas programação regular). Spcine: R$ 4 inteira / R$ 2 meia no CCSP e Cine Olido; grátis nos CEUs. CineSesc (quartas 09 e 16/12): R$ 6 Credencial / R$ 10 meia.'],
+          ['Extra de Ficção Científica', 'Noitão: Duna – A Conclusão Épica confirmado no Cine Belas Artes na madrugada de 18 para 19/12, a partir das 23h (R$ 40 meia / R$ 80 inteira).'],
+          ['Verificação', 'Cine Belas Artes, Spcine e Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'CineSesc', url: 'https://www.sescsp.org.br/unidades/cinesesc/' }
+          { label: 'Circuito Spcine', url: 'https://circuitospcine.com.br' },
+          { label: 'Cine Belas Artes', url: 'https://www.cinebelasartes.com.br' }
         ]
       },
       {
         id: 'cultura-1',
         category: 'cultura',
-        title: 'Jesús Soto: obra aberta & Histórias latino-americanas',
-        subtitle: 'Arte Cinética Monumental + 187 obras de 20 países da América Latina',
-        dateText: 'Em cartaz de 28/11 a 13/12 (Grátis às terças 01/12 e 08/12 e sextas 04/12 e 11/12 à noite)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'MASP (Dois Edifícios) — Av. Paulista, 1578',
+        title: 'Jesús Soto: obra aberta & Histórias latino-americanas (MASP)',
+        subtitle: 'Arte Cinética Monumental + 5 andares de Arte Latino-Americana nos 2 prédios',
+        dateText: '06/12 a 20/12 (Grátis às terças 08 e 15/12 o dia todo e sextas 11 e 18/12 às 18h-21h)',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'MASP (Edifícios Lina Bo Bardi e Pietro Maria Bardi) — Av. Paulista, 1578',
         neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: 'Grátis às terças (10h-20h) e sextas (18h-21h) | R$ 42 (meia)',
+        priceText: 'Grátis terças (08 e 15/12) e sextas noite (11 e 18/12) | R$ 42 meia / R$ 85 inteira',
         isFree: true,
-        why: 'Recém-inaugurada em 27/11, traz a instalação imersiva Pénétrable BBL Jaune (14m de tubos amarelos pelos quais o público caminha), passagem subterrânea com obra de Beatriz Milhazes e 5 andares de arte latino-americana.',
+        why: 'Reúne, em uma única visita (com 4 datas gratuitas na janela), o panorama mais ambicioso de arte latino-americana do país e a instalação imersiva Pénétrable BBL Jaune de Jesús Soto.',
         details: [
-          ['Condições de Gratuidade', 'Entrada gratuita para todos às terças-feiras o dia inteiro (10h às 20h) e às sextas-feiras à noite (18h às 21h). Nos demais dias: R$ 85 (inteira) e R$ 42 (meia). Agendamento online obrigatório pelo site do MASP mesmo nos dias gratuitos.'],
-          ['Verificação', 'MASP Oficial, verificado em 28/11/2026']
+          ['Agendamento obrigatório', 'Agendamento online obrigatório pelo site do MASP mesmo nos dias gratuitos (terças 10h-20h e sextas 18h-21h). Também inclui Sol Calero no Vão Livre.'],
+          ['Verificação', 'Site oficial MASP — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Ingressos MASP', url: 'https://masp.org.br/ingressos' }
@@ -949,483 +922,501 @@
       {
         id: 'cultura-2',
         category: 'cultura',
-        title: 'Tomie Ohtake: o sol daqui (+ Matéria impressa)',
-        subtitle: 'Retrospectiva de 25 anos do Instituto com ~100 pinturas e acervo pessoal',
-        dateText: 'Terça a domingo, das 11h00 às 19h00 (em cartaz até fev/2027)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Instituto Tomie Ohtake — Rua Coropés, 88',
-        neighborhood: 'Pinheiros · São Paulo - SP',
-        priceText: '100% Gratuito todos os dias (sem agendamento)',
+        title: 'Ismael Nery: Armadilha Moderna + Sara Ramo & Beatriz Milhazes (Pinacoteca)',
+        subtitle: 'Modernismo Brasileiro + Arte Contemporânea nos 3 prédios com ingresso único',
+        dateText: 'Qua a Seg, 10h-18h (Grátis aos sábados 12 e 19/12 e 2º domingo 13/12)',
+        dates: ['2026-12-06', '2026-12-12', '2026-12-13', '2026-12-19', '2026-12-20'],
+        location: 'Pinacoteca (Pina Luz, Pina Estação e Pina Contemporânea) — Praça da Luz, 2',
+        neighborhood: 'Bom Retiro / Luz · São Paulo - SP',
+        priceText: 'Grátis sábados (12 e 19/12) e domingo 13/12 | R$ 20 meia / R$ 40 inteira',
         isFree: true,
-        why: 'Reúne cerca de 100 pinturas de diferentes fases de Tomie Ohtake em diálogo com cartas, fotografias, maquetes e documentos inéditos de sua casa-ateliê.',
+        why: 'A janela inclui o 2º domingo gratuito (13/12) e dois sábados gratuitos (12 e 19/12), permitindo explorar os três edifícios com Ismael Nery, Sara Ramo, Beatriz Milhazes e Nam June Paik.',
         details: [
-          ['Acesso', 'Entrada totalmente gratuita de terça a domingo, das 11h às 19h (última entrada às 18h), sem necessidade de reserva antecipada.'],
-          ['Verificação', 'Instituto Tomie Ohtake, verificado em 28/11/2026']
+          ['Funcionamento', 'Quarta a segunda, das 10h às 18h (fecha às terças). Gratuidade diária para maiores de 60 anos, crianças até 10 anos e professores da rede pública.'],
+          ['Verificação', 'Site oficial Pinacoteca de SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Instituto Tomie Ohtake', url: 'https://www.institutotomieohtake.org.br/exposicoes/tomie-ohtake-o-sol-daqui/' }
+          { label: 'Pinacoteca Oficial', url: 'https://pinacoteca.org.br/' }
         ]
       },
       {
         id: 'cultura-3',
         category: 'cultura',
-        title: 'Sara Ramo: a fúria dos restos vivos & Beatriz Milhazes: gravuras',
-        subtitle: '90 obras e instalações de Sara Ramo + 27 gravuras monumentais de Milhazes',
-        dateText: 'Quarta a segunda, das 10h às 18h (Grátis aos sábados 28/11, 05/12 e 12/12 e dom 13/12)',
-        dates: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-02', '2026-12-05', '2026-12-06', '2026-12-12', '2026-12-13'],
-        location: 'Pinacoteca de São Paulo (Pina Estação) — Largo General Osório, 66',
-        neighborhood: 'Santa Efigênia / Luz · São Paulo - SP',
-        priceText: 'Grátis aos sábados (28/11 e 05/12) | R$ 20 (meia)',
+        title: 'Tomie Ohtake – O sol daqui (25 anos do Instituto)',
+        subtitle: 'Retrospectiva com ~100 pinturas, esculturas e documentos inéditos do ateliê',
+        dateText: 'Terça a domingo, das 11h00 às 19h00 (em cartaz até 21/02/2027)',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Instituto Tomie Ohtake — Rua Coropés, 88',
+        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
+        priceText: '100% Gratuito todos os dias (sem necessidade de agendamento)',
         isFree: true,
-        why: 'Maior individual no Brasil da artista hispano-brasileira Sara Ramo no 4º andar, combinada no 2º andar com a coleção de gravuras de Beatriz Milhazes.',
+        why: 'Celebra 25 anos do Instituto com cerca de 150 itens cobrindo mais de seis décadas de carreira de Tomie Ohtake, além da abertura de novo espaço expositivo permanente.',
         details: [
-          ['Condições de Gratuidade', 'Entrada gratuita para todas as pessoas aos sábados (28/11 e 05/12). Nos demais dias (exceto terça, quando fecha): R$ 40 (inteira) e R$ 20 (meia; clientes Itaú pagam meia). O bilhete dá acesso aos 3 edifícios da Pinacoteca.'],
-          ['Verificação', 'Pinacoteca de São Paulo, verificado em 28/11/2026']
+          ['Acesso', 'Entrada gratuita de terça a domingo (11h às 19h, última entrada 18h); agendamento apenas para grupos acima de 10 pessoas.'],
+          ['Verificação', 'Instituto Tomie Ohtake — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Pinacoteca Oficial', url: 'https://pinacoteca.org.br' }
+          { label: 'Instituto Tomie Ohtake', url: 'https://www.institutotomieohtake.org.br/' }
         ]
       },
       {
         id: 'cultura-4',
         category: 'cultura',
-        title: 'Quanto mais desejo, mais invento o que vejo – Fernando Lemos',
-        subtitle: 'Centenário do mestre surrealista e modernista luso-brasileiro (~400 obras)',
-        dateText: 'Terça a domingo, das 10h00 às 20h00',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
-        location: 'IMS Paulista — Av. Paulista, 2424',
-        neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: '100% Gratuito todos os dias',
+        title: 'Entrecódigos (Nova Abertura Dez!) & Ocupação Hector Babenco',
+        subtitle: 'Arte e IA (30 artistas) + Homenagem ao Cineasta Latino-Americano no Itaú Cultural',
+        dateText: 'Terça a sábado (11h-20h) e domingos (11h-19h) · Entrecódigos abriu em 03/12',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Itaú Cultural — Av. Paulista, 149',
+        neighborhood: 'Bela Vista (Metrô Brigadeiro) · São Paulo - SP',
+        priceText: '100% Gratuito todos os dias (sem reserva prévia)',
         isFree: true,
-        why: 'Retrospectiva com 400 itens (fotografias experimentais, pinturas, desenhos, poemas e design) celebrando o centenário de Fernando Lemos.',
+        why: 'Duas mostras gratuitas no mesmo prédio: Entrecódigos (estreia de 03/12 com 27 instalações interativas sobre arte e IA) e a emocionante Ocupação Hector Babenco (Pixote, Carandiru, O Beijo da Mulher Aranha).',
         details: [
-          ['Dica extra no mesmo prédio', 'Aproveite a visita gratuita ao IMS Paulista para ver também a mostra Istambul: crônicas de uma cidade, de Ara Güler, e a Convocatória de Fotolivros ZUM/IMS 2026.'],
-          ['Verificação', 'Instituto Moreira Salles (IMS), verificado em 28/11/2026']
+          ['Período', 'Entrecódigos até 07/03/2027 (1º andar e subsolos); Ocupação Hector Babenco até 14/02/2027 (2º andar).'],
+          ['Verificação', 'Site oficial Itaú Cultural — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'IMS Paulista', url: 'https://ims.com.br' }
+          { label: 'Itaú Cultural', url: 'https://www.itaucultural.org.br/' }
         ]
       },
       {
         id: 'cultura-5',
         category: 'cultura',
         title: 'Rosa Magalhães: Esplendor Caleidoscópico',
-        subtitle: '107 desenhos originais, croquis e aquarelas da lendária carnavalesca',
-        dateText: 'Terça a sábado (10h às 21h), domingos (10h às 18h)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
+        subtitle: 'Croquis, desenhos e aquarelas da lendária cenógrafa e carnavalesca brasileira',
+        dateText: 'Terça a sábado (10h às 21h) e domingos (10h às 18h)',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
         location: 'Sesc Pompeia (Área de Convivência) — Rua Clélia, 93',
         neighborhood: 'Pompeia · São Paulo - SP',
-        priceText: '100% Gratuito (sem agendamento)',
+        priceText: '100% Gratuito e livre (não precisa de credencial Sesc)',
         isFree: true,
-        why: 'Ocupando a arquitetura de Lina Bo Bardi, revela a sofisticação plástica e a pesquisa histórica de Rosa Magalhães, maior vencedora da história do Sambódromo.',
+        why: 'Celebra a maior vencedora da história do Sambódromo sob olhar artístico rigoroso, com horário estendido até 21h na arquitetura icônica de Lina Bo Bardi.',
         details: [
-          ['Contexto', 'Reúne 107 trabalhos originais preservados no acervo da UERJ, percorrendo mais de 5 décadas de criação em fantasias, alegorias e cenografias.'],
-          ['Verificação', 'Sesc São Paulo, verificado em 28/11/2026']
+          ['Contexto', 'Destaca os saberes dos barracões e as raízes negras e populares da festa brasileira por meio de mais de 100 desenhos originais.'],
+          ['Verificação', 'Portal Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
+          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br/' }
         ]
       },
       {
         id: 'cultura-6',
         category: 'cultura',
-        title: 'Cosmo/Chão (Francisco Brennand) & Ocupação Hector Babenco',
-        subtitle: 'Dobradinha gratuita na Av. Paulista: Sesc Paulista + Itaú Cultural',
-        dateText: 'Terça a domingo (Sesc Paulista e Itaú Cultural são vizinhos)',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10'],
-        location: 'Sesc Av. Paulista (nº 119) e Itaú Cultural (nº 149)',
-        neighborhood: 'Bela Vista / Paraíso · São Paulo - SP',
-        priceText: '100% Gratuito em ambos os espaços',
+        title: 'Quanto mais desejo, mais invento o que vejo – Fernando Lemos',
+        subtitle: 'Centenário do mestre surrealista e modernista luso-brasileiro (~400 itens)',
+        dateText: 'Terça a domingo, das 10h00 às 20h00 (última entrada 19h30)',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'IMS Paulista — Av. Paulista, 2424',
+        neighborhood: 'Consolação · São Paulo - SP',
+        priceText: '100% Gratuito todos os dias (visitação espontânea)',
         isFree: true,
-        why: 'Em prédios colados na ponta da Paulista: escultura cerâmica de Francisco Brennand em diálogo com artistas contemporâneos no Sesc e os arquivos originais do cineasta Hector Babenco no Itaú Cultural.',
+        why: 'Mergulho gratuito em mais de 70 anos de produção fotográfica, pictórica e gráfica de Fernando Lemos — podendo emendar na mesma visita a mostra Istambul: crônicas de uma cidade.',
         details: [
-          ['Horários', 'Sesc Paulista (5º andar): terça a sexta 10h-21h30; sáb e dom 10h-18h30. Itaú Cultural: terça a sábado 11h-20h; dom 11h-19h.'],
-          ['Verificação', 'Sesc SP e Itaú Cultural, verificado em 28/11/2026']
+          ['Período', 'Em cartaz até 07/02/2027 (curadoria de Thyago Nogueira).'],
+          ['Verificação', 'Site oficial IMS — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Sesc SP', url: 'https://www.sescsp.org.br' },
-          { label: 'Itaú Cultural', url: 'https://www.itaucultural.org.br' }
+          { label: 'IMS Paulista', url: 'https://ims.com.br/' }
+        ]
+      },
+      {
+        id: 'cultura-7',
+        category: 'cultura',
+        title: '[Últimos Dias até 13/12] Afropindorama – tecnologia do afeto',
+        subtitle: 'Saberes afro-diaspóricos e indígenas no Museu Afro Brasil (Parque Ibirapuera)',
+        dateText: '06/12 a 13/12/2026 (Ter a Dom, 10h-17h) · Última Quarta Grátis em 09/12!',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Museu Afro Brasil Emanoel Araujo — Parque Ibirapuera (Portão 10)',
+        neighborhood: 'Vila Mariana · São Paulo - SP',
+        priceText: 'Grátis na quarta 09/12 | Demais dias: R$ 7,50 (meia) / R$ 15,00 (inteira)',
+        isFree: true,
+        why: 'Está na reta final (encerra em 13/12), tem ingresso super acessível (e grátis na quarta 09/12) e articula pensamentos de Nego Bispo e Célia Tupinambá dentro do Parque Ibirapuera.',
+        details: [
+          ['Dobradinha no Ibira', 'Combina perfeitamente com a Vegfest (10-13/12) e o MAC USP gratuito (Campos de Ressonância e Vivarium).'],
+          ['Verificação', 'Museu Afro Brasil e Secretaria da Cultura SP — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Museu Afro Brasil', url: 'https://museuafrobrasil.org.br/' }
         ]
       },
       {
         id: 'cursos-1',
         category: 'cursos',
-        title: 'Oficinas do Ateliê Público de Cerâmica – "Natal dos Sentidos"',
-        subtitle: 'Cerâmica artesanal, pintura, esmaltação e queima de alta temperatura',
-        dateText: '03/12 a 13/12/2026 (várias turmas diárias)',
-        dates: ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Oficina Cultural Oswald de Andrade — Rua Três Rios, 363',
-        neighborhood: 'Bom Retiro (Metrô Tiradentes) · São Paulo - SP',
-        priceText: 'Gratuito (materiais e queima incluídos)',
+        title: 'Cerâmica Fria e Escrita (com Tipografia em Impressão 3D)',
+        subtitle: 'Modelagem manual em cerâmica fria + carimbos tipográficos 3D no Sesc Pompeia',
+        dateText: '16/12 (qua), 18/12 (sex) e 19/12/2026 (sáb), às 14h00 (3h de duração)',
+        dates: ['2026-12-16', '2026-12-18', '2026-12-19'],
+        location: 'Sesc Pompeia — Ateliê de Cerâmica (Rua Clélia, 93)',
+        neighborhood: 'Pompeia · São Paulo - SP',
+        priceText: 'Gratuito (retirada de senhas 30 min antes; materiais inclusos)',
         isFree: true,
-        why: 'Programação inaugural aberta ao público do primeiro ateliê público e gratuito de cerâmica de alta temperatura (até 1.260 °C) do espaço.',
+        why: 'Junta técnica manual clássica (cerâmica fria) com fabricação digital (tipografia 3D) com Laura Andreato e Bru dos Santos, com opção no sábado à tarde (19/12).',
         details: [
-          ['Nível e Acessibilidade', 'Iniciante (aberto ao público geral, com bancadas acessíveis para cadeirantes e turmas com intérprete de Libras).'],
-          ['Inscrição', 'Exige inscrição prévia gratuita sujeita à disponibilidade de vagas nos canais do CULTSP PRO.'],
-          ['Verificação', 'Agência SP e CULTSP PRO, verificado em 28/11/2026']
+          ['Nível e Inscrição', 'Iniciante (classificação Livre). Sem inscrição online prévia; retirada presencial de senhas no balcão das oficinas 30 min antes.'],
+          ['Verificação', 'Portal Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Inscrições CULTSP PRO', url: 'https://www.cultsppro.org.br/cursos/inscricoes' }
+          { label: 'Programação Sesc SP', url: 'https://www.sescsp.org.br/programacao/' }
         ]
       },
       {
         id: 'cursos-2',
         category: 'cursos',
-        title: 'Bordado de Primavera no Bulevar (Sesc Av. Paulista)',
-        subtitle: 'Bordado livre e criação têxtil coletiva ao ar livre · Nível Iniciante',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 10h30 às 12h30 (2h)',
-        dates: ['2026-12-02', '2026-12-09'],
-        location: 'Sesc Avenida Paulista (Bulevar) — Av. Paulista, 119',
-        neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: 'Gratuito (materiais básicos fornecidos)',
+        title: 'Bordados em Superfícies (Fotografia, Papel e Colagem)',
+        subtitle: 'Bordado manual livre sobre suportes não convencionais com Maraiza Adami',
+        dateText: '09/12 e 16/12/2026 (quartas-feiras), das 14h30 às 16h30 (2h)',
+        dates: ['2026-12-09', '2026-12-16'],
+        location: 'Sesc Avenida Paulista — Lab 1, 4º andar (Av. Paulista, 119)',
+        neighborhood: 'Bela Vista (Metrô Brigadeiro) · São Paulo - SP',
+        priceText: 'Gratuito (retirada de senhas no local 30 min antes)',
         isFree: true,
-        why: 'Experiência prática e descontraída de aprendizado manual ao ar livre com Jéssica Rampim e Marcela Pupato, sem necessidade de inscrição prévia.',
+        why: 'Expande o bordado para além do bastidor tradicional em tecido, unindo técnica têxtil, colagem e fotografia em localização central.',
         details: [
-          ['Inscrição e Materiais', 'Participação livre por ordem de chegada (a partir de 14 anos). Materiais básicos de uso coletivo disponibilizados pelo Espaço de Tecnologias e Artes.'],
-          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+          ['Público', 'A partir de 14 anos; vagas limitadas à lotação do Lab 1 (Espaço de Tecnologias e Artes).'],
+          ['Verificação', 'Portal Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/bordado-de-primavera/' }
+          { label: 'Programação Sesc SP', url: 'https://www.sescsp.org.br/programacao/' }
         ]
       },
       {
         id: 'cursos-3',
         category: 'cursos',
-        title: 'Bordados em Superfícies (Papel, Fotografia e Colagem)',
-        subtitle: 'Bordado manual sobre suportes não convencionais com Maraiza Adami',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 14h30 às 16h30 (2h)',
-        dates: ['2026-12-02', '2026-12-09'],
-        location: 'Sesc Avenida Paulista (Lab 1, 4º andar) — Av. Paulista, 119',
+        title: 'Criação de Jogos de Montar com Reciclagem e Impressão 3D',
+        subtitle: 'Cultura Maker e reciclagem criativa de plástico PLA com Daniel Seda',
+        dateText: '09/12 e 16/12/2026 (quartas-feiras), das 19h30 às 21h30 (2h)',
+        dates: ['2026-12-09', '2026-12-16'],
+        location: 'Sesc Avenida Paulista — Lab 1, 4º andar (Av. Paulista, 119)',
         neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: 'Gratuito (materiais fornecidos no local)',
+        priceText: 'Gratuito (retirada de senhas 30 min antes; usa descartes de PLA do Lab)',
         isFree: true,
-        why: 'Vai além do bordado tradicional em tecido ao ensinar como perfurar e costurar sobre papel, fotografias e colagens.',
+        why: 'Excelente opção noturna durante a semana (19h30–21h30) para quem trabalha em horário comercial e quer aprender na prática sobre reciclagem criativa e cultura maker.',
         details: [
-          ['Inscrição / Vagas', 'Nível iniciante (a partir de 14 anos). Vagas limitadas com distribuição gratuita de senhas no local 30 minutos antes do início.'],
-          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+          ['Técnica', 'Inspirada no projeto Precious Plastic, reaproveita sobras de filamento PLA de impressão 3D para fabricar peças de encaixe.'],
+          ['Verificação', 'Portal Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/bordados-em-superficies/' }
+          { label: 'Programação Sesc SP', url: 'https://www.sescsp.org.br/programacao/' }
         ]
       },
       {
         id: 'cursos-4',
         category: 'cursos',
-        title: 'Criação de Jogos de Montar com Reciclagem e Impressão 3D',
-        subtitle: 'Cultura Maker, prototipagem e reciclagem de PLA com Daniel Seda',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras), das 19h30 às 21h30 (2h)',
-        dates: ['2026-12-02', '2026-12-09'],
-        location: 'Sesc Avenida Paulista (Lab 1, 4º andar) — Av. Paulista, 119',
-        neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: 'Gratuito (retirada de senha 30 min antes)',
+        title: 'Workshops do "Natal dos Sentidos" — Ateliê Público de Cerâmica, Bordado e Ecobags',
+        subtitle: 'Estreia do Ateliê Público de Cerâmica (forno 1.260 °C) + oficinas manuais',
+        dateText: '06/12 a 13/12/2026 (diariamente das 10h00 às 22h00, inclusive fins de semana)',
+        dates: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Complexo Cultural Oswald de Andrade — Rua Três Rios, 363',
+        neighborhood: 'Bom Retiro (Metrô Tiradentes / Luz) · São Paulo - SP',
+        priceText: 'Gratuito (retirada presencial de senha 1h antes de cada oficina)',
         isFree: true,
-        why: 'Combina trabalho manual, design de jogos e impressão 3D no horário noturno (pós-expediente).',
+        why: 'Oportunidade única de praticar gratuitamente no recém-inaugurado Ateliê Público de Cerâmica de alta temperatura (pintura e esmaltação), além de bordado, velas aromáticas e ecobags.',
         details: [
-          ['O que você faz', 'Aprende na prática como reaproveitar descartes e sobras de filamento PLA de impressão 3D para criar peças modulares de encaixe.'],
-          ['Verificação', 'Portal Sesc São Paulo, verificado em 28/11/2026']
+          ['Acessibilidade e Nível', 'Nível iniciante, aberto ao público geral com bancadas acessíveis.'],
+          ['Verificação', 'Secretaria da Cultura SP, Agência SP e Veja SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Página da Oficina no Sesc', url: 'https://www.sescsp.org.br/programacao/criacao-de-jogos-de-montar-com-reciclagem-e-impressao-3d/' }
+          { label: 'Cultura SP', url: 'https://www.cultura.sp.gov.br/' }
         ]
       },
       {
         id: 'cursos-5',
         category: 'cursos',
-        title: 'Oficina de Arte em Colagem – Edição Papéis (Ateliê Belca)',
-        subtitle: 'Colagem analógica, composição + Quadro A3 emoldurado e café da manhã',
-        dateText: '05/12/2026 (sábado), das 09h00 às 12h30 (3h30 de duração)',
-        dates: ['2026-12-05'],
-        location: 'Ateliê Belca — Rua Araújo, 165, Conj. 11',
-        neighborhood: 'República (50m do Metrô) · São Paulo - SP',
-        priceText: 'Pago por aula avulsa (3 lotes na Sympla · materiais inclusos)',
+        title: 'Oficina de Taças: Pintura, Queijo e Vinho — Edição Ano Novo (ABRA Moema)',
+        subtitle: 'Pintura manual guiada em vidro + harmonização de queijos e vinhos',
+        dateText: '11/12/2026 (sexta-feira), a partir das 19h00 (2h a 3h de duração)',
+        dates: ['2026-12-11'],
+        location: 'ABRA – Academia Brasileira de Arte e Design (Av. Macuco, 684)',
+        neighborhood: 'Moema · São Paulo - SP',
+        priceText: 'R$ 190,00 (inclui taças de vidro, tintas/materiais e degustação)',
         isFree: false,
-        why: 'Manhã criativa de sábado em ateliê independente no Centro, saindo da aula com um quadro autoral tamanho A3 já emoldurado.',
+        why: 'Oficina prática de sexta à noite com proposta descontraída e temática de fim de ano em escola tradicional de artes, já saindo com suas taças pintadas para casa.',
         details: [
-          ['Materiais incluídos', 'Papéis especiais, tesoura, cola, moldura tamanho A3 para levar a obra pronta para casa e café da manhã. Nível: Iniciante.'],
-          ['Verificação', 'Sympla e Ateliê Belca, verificado em 28/11/2026']
+          ['Nível e Inscrição', 'Iniciante (não precisa saber desenhar). Inscrição prévia obrigatória pelo site oficial da ABRA ou Sympla.'],
+          ['Verificação', 'Site oficial ABRA e Sympla — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Ateliê Belca', url: 'https://www.belca.com.br' },
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+          { label: 'ABRA Oficial', url: 'https://abra.com.br/' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br/' }
         ]
       },
       {
         id: 'cursos-6',
         category: 'cursos',
-        title: 'Workshop de Cerâmica – Especial de Réveillon (Artídoto Ateliê)',
-        subtitle: 'Modelagem manual em argila + Esmaltação e queima de alta temperatura',
-        dateText: '05/12/2026 (sábado), das 09h00 às 12h00 (3h de duração)',
-        dates: ['2026-12-05'],
-        location: 'Casinha — Rua Osvaldo José Barbosa, 11',
-        neighborhood: 'São Miguel Paulista · São Paulo - SP',
-        priceText: 'R$ 172,73 (inclui argila, esmaltação e queima)',
-        isFree: false,
-        why: 'Workshop prático de sábado para colocar a mão na argila do zero e produzir peças autorais que passam por queima real de alta temperatura.',
+        title: 'Oficina de Desenho Introdutório (Senac Aclimação)',
+        subtitle: 'Desenho de observação a lápis, proporção, traço, luz e sombra',
+        dateText: '17/12/2026 (quinta-feira), das 10h00 às 12h00 (2h)',
+        dates: ['2026-12-17'],
+        location: 'Senac Aclimação — Rua Pires da Mota, 838',
+        neighborhood: 'Aclimação · São Paulo - SP',
+        priceText: 'Gratuito (inscrição prévia obrigatória via Sympla)',
+        isFree: true,
+        why: 'Oficina gratuita e objetiva de fundamentos do desenho em instituição reconhecida, ótima porta de entrada para destravar a observação e o sombreamento.',
         details: [
-          ['O que está incluído', 'Argila, empréstimo de ferramentas, orientação técnica e o processo posterior de esmaltação e queima realizado pelo ateliê para retirada antes das festas.'],
-          ['Verificação', 'Sympla (Artídoto Ateliê), verificado em 28/11/2026']
+          ['Inscrição', 'Vagas limitadas mediante emissão gratuita de ingresso na Sympla (produtor Aprendizagem Senac Aclimação).'],
+          ['Verificação', 'Sympla, Senac SP e Sampa Agenda — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Sympla', url: 'https://www.sympla.com.br/' }
+        ]
+      },
+      {
+        id: 'feiras-1',
+        category: 'feiras',
+        title: 'Feira Sabor Nacional — Edição de Natal (Último Dia!)',
+        subtitle: '~100 produtores artesanais, Mocotó, Ama.zo, Botecaria, samba e filmes',
+        dateText: '06/12/2026 (domingo — último dia), das 10h00 às 18h00',
+        dates: ['2026-12-06'],
+        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
+        neighborhood: 'Vila Clementino · São Paulo - SP',
+        priceText: 'R$ 10,00 (meia) / R$ 20,00 (inteira) · Crianças até 10 anos grátis',
+        isFree: false,
+        why: 'Uma das feiras gastronômicas artesanais mais completas de SP (Fazenda Atalaia, Frida & Mina, Mocotó, Ama.zo, Tarantino), com áreas cobertas em caso de chuva.',
+        details: [
+          ['Destaques', 'Panetones, queijos, embutidos, chocolates, espaço Botecaria, samba com Quadradinho de Fá e DJs. Consumo pago à parte.'],
+          ['Verificação', 'Cinemateca Brasileira e Sympla — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Cinemateca', url: 'https://www.cinemateca.org.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+        ]
+      },
+      {
+        id: 'feiras-2',
+        category: 'feiras',
+        title: 'Vegfest Brasil 2026 (13ª edição) — Feira Vegana',
+        subtitle: '100+ expositores plant-based, Cozinha Show e degustações no Ibirapuera',
+        dateText: '10/12 a 13/12/2026 (quinta a domingo), das 10h00 às 19h00',
+        dates: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
+        location: 'Pavilhão da Bienal do Parque Ibirapuera — Portão 3 (Av. Pedro Álvares Cabral)',
+        neighborhood: 'Vila Mariana · São Paulo - SP',
+        priceText: 'Entrada Gratuita para a Feira e Cozinha Show (inscrição prévia online)',
+        isFree: true,
+        why: 'Um dos maiores eventos veganos das Américas, com área da feira gratuita dentro do Pavilhão da Bienal (protegida de chuva) e fácil combinação com o Natal do Ibira.',
+        details: [
+          ['Custos adicionais', 'Consumo nos estandes, estacionamento e ingresso opcional para o Congresso Vegano fechado.'],
+          ['Verificação', 'Site oficial Vegfest Brasil (SVB) — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Vegfest Oficial', url: 'https://www.vegfest.com.br' }
+        ]
+      },
+      {
+        id: 'feiras-3',
+        category: 'feiras',
+        title: 'Festival Jardim Secreto (Festival JS) — Edição de Natal',
+        subtitle: 'Economia criativa, design autoral, cerâmica, moda independente e comidinhas',
+        dateText: '12/12 e 13/12/2026 (sábado e domingo), das 10h00/11h00 às 19h00',
+        dates: ['2026-12-12', '2026-12-13'],
+        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
+        neighborhood: 'Vila Clementino · São Paulo - SP',
+        priceText: 'Entrada Gratuita (compras e consumo pagos à parte)',
+        isFree: true,
+        why: 'Alternativa charmosa e gratuita aos shoppings para presentes de Natal direto de pequenos criadores, ocupando os jardins da Cinemateca no mesmo fim de semana da Retrospectiva Carlos Reichenbach.',
+        details: [
+          ['Programação', 'Moda autoral, cosmética natural, papelaria, cerâmica, decoração, gastronomia independente e oficinas criativas.'],
+          ['Verificação', 'Rede Jardim Secreto e Cinemateca Brasileira — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Rede Jardim Secreto', url: 'https://www.redejardimsecreto.com.br' }
+        ]
+      },
+      {
+        id: 'feiras-4',
+        category: 'feiras',
+        title: 'Natal Iluminado 2026 no Parque do Carmo ("Florada de Natal")',
+        subtitle: 'Árvore de 25m, Túnel Luminoso e Espetáculo no Lago inspirado nas cerejeiras',
+        dateText: '06/12 a 20/12 (Ter a Dom) · Show no Lago às 19h30, 20h30 e 21h30',
+        dates: ['2026-12-06', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Parque do Carmo (Portão 1) — Av. Afonso de Sampaio e Souza, 951',
+        neighborhood: 'Itaquera · Zona Leste · São Paulo - SP',
+        priceText: 'Entrada Gratuita',
+        isFree: true,
+        why: 'Destaque gratuito no Parque do Carmo (local de referência do agente) com cenografia botânica das cerejeiras, Casa do Papai Noel e espetáculo de fontes, luzes e música no lago.',
+        details: [
+          ['Horários', 'Iluminação: ter-sex 18h30 às 22h; sáb-dom 16h às 22h. Show A Grande Flor do Natal: 19h30, 20h30 e 21h30 (~15 min). Evento ao ar livre.'],
+          ['Verificação', 'Prefeitura de São Paulo e Parque do Carmo — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Prefeitura de SP', url: 'https://www.prefeitura.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'feiras-5',
+        category: 'feiras',
+        title: 'Natal do Ibira 2026 & Natal Radical (Patinação, Tirolesa e Show do Lago)',
+        subtitle: 'Árvore de 57m visitável por dentro, Alameda Gastronômica e Ônibus Gratuito',
+        dateText: 'Todos os dias de 06/12 a 20/12 · Show do Lago 19h30/20h30/21h30 · Natal Radical 09-20/12 (14h-22h)',
+        dates: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Parque Ibirapuera (Portões 9 e 10) e Modelódromo (Rua Curitiba, 290)',
+        neighborhood: 'Vila Mariana / Paraíso · São Paulo - SP',
+        priceText: 'Entrada Gratuita (sem reserva prévia; consumo na alameda pago à parte)',
+        isFree: true,
+        why: 'Maior programação natalina ao ar livre de SP com árvore de 57m com experiência interna inédita, cortejos (13, 19 e 20/12 às 17h30) e pista de patinação no gelo + tirolesa grátis no Modelódromo.',
+        details: [
+          ['Transporte Gratuito nos Fins de Semana', 'Ônibus iluminados gratuitos saindo do Metrô Parada Inglesa, Metrô Vila Matilde e Shopping Interlagos (saídas das 18h às 20h).'],
+          ['Verificação', 'Urbia Parques e Prefeitura de São Paulo — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Urbia Parques', url: 'https://www.urbiaparques.com.br' },
+          { label: 'Prefeitura de SP', url: 'https://www.prefeitura.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'feiras-6',
+        category: 'feiras',
+        title: 'Circuito de Feiras de Natal — Mãos e Mentes Paulistanas (em Parques)',
+        subtitle: '900 artesãos credenciados em parques de bairro e Boulevard West Plaza',
+        dateText: '06/12, 11-13/12 e 18-20/12/2026 (Parques: 10h-17h | West Plaza: 12h-20h)',
+        dates: ['2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Parques Severo Gomes, Cordeiro, Morumbi Sul, Alto da Boa Vista, Jd. das Perdizes e West Plaza',
+        neighborhood: 'Zonas Sul e Oeste · São Paulo - SP',
+        priceText: 'Entrada Gratuita (compras de artesanato pagas à parte)',
+        isFree: true,
+        why: 'Valoriza artesãos locais credenciados pela SMDET com presentes de cerâmica, costura criativa, papelaria e decoração a preços acessíveis, com opção parcialmente coberta no West Plaza.',
+        details: [
+          ['Datas por Parque', '06/12: Severo Gomes; 06, 13 e 20/12: Cordeiro e Morumbi Sul; 12 e 19/12: Alto da Boa Vista; 13 e 20/12: Jardim das Perdizes; 06, 11-13 e 18-20/12: Boulevard West Plaza.'],
+          ['Verificação', 'Prefeitura de São Paulo (SMDET) e Veja SP — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Prefeitura de SP', url: 'https://www.prefeitura.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'feiras-7',
+        category: 'feiras',
+        title: 'Natal Iluminado + Feira de Artes e Artesanato de Embu das Artes',
+        subtitle: 'Feira de artesanato diurna + iluminação, Carreta Natalina e shows noturnos grátis',
+        dateText: 'Feira: Sáb e Dom (06, 12, 13, 19 e 20/12, 9h-18h) | Shows: Sex-Dom (19h-00h)',
+        dates: ['2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Centro Histórico de Embu das Artes — Largo 21 de Abril e Praça das Artes',
+        neighborhood: 'Embu das Artes · Grande SP (~30 km do Centro)',
+        priceText: 'Entrada Gratuita (incluindo Carreta Natalina e shows na praça)',
+        isFree: true,
+        why: 'Bate-volta curto na Grande SP unindo a maior feira de artesanato ao ar livre da região com ruas históricas iluminadas e shows musicais gratuitos à noite.',
+        details: [
+          ['Dica extra Grande SP', 'Em São Caetano do Sul também ocorre o Mercado de Natal gratuito no Parque Linear Kennedy nos dias 06, 12, 13, 19 e 20/12, das 11h às 21h.'],
+          ['Verificação', 'Prefeitura de Embu das Artes — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Embu das Artes', url: 'https://cidadeembudasartes.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'danca-1',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Temporada de Forró do CCSP (Aula + Show Grátis)',
+        subtitle: 'Aula com Thamyra Miranda (18h) + Nando do Acordeon (10/12) e Digo Ferreira (17/12)',
+        dateText: '10/12 e 17/12/2026 (quintas-feiras): Aula às 18h00 | Show ao vivo às 19h00',
+        dates: ['2026-12-10', '2026-12-17'],
+        location: 'Centro Cultural São Paulo (CCSP) — Jardim Sul (Rua Vergueiro, 1000)',
+        neighborhood: 'Liberdade / Paraíso (Metrô Vergueiro) · São Paulo - SP',
+        priceText: 'Gratuito (ordem de chegada, sem inscrição prévia nem exigência de par)',
+        isFree: true,
+        why: 'Prioridade máxima do Agente 07: aula prática gratuita de forró pé de serra às 18h seguida imediatamente de show ao vivo no Jardim Sul do CCSP (encerramento da temporada em 17/12 com Baião de Cordas).',
+        details: [
+          ['Nível', 'Iniciantes e aperfeiçoamento; classificação livre.'],
+          ['Verificação', 'CCSP, Busca Dança e Espaço do Povo — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br' }
+        ]
+      },
+      {
+        id: 'danca-2',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Canto da Ema — Aulas Pré-Baile + Shows de Dezembro',
+        subtitle: 'Destaque Dia Nacional do Forró (13/12), Bicho de Pé (12/12), Mestrinho (17/12) e Rastapé (19/12)',
+        dateText: 'Qua a Dom (06/12 a 20/12): Qua 19h, Qui 19h30, Sex/Sáb 20h30, Dom 17h (1h de aula antes do baile)',
+        dates: ['2026-12-06', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'],
+        location: 'Canto da Ema — Av. Brigadeiro Faria Lima, 364',
+        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
+        priceText: 'Aula R$ 28 (dinheiro/PIX) + dá 50% de desconto no ingresso inteiro do baile (R$ 55)',
+        isFree: false,
+        why: 'Permite aprender em turmas divididas por nível (básico, intermediário e avançado, sem precisar de par) e já ficar para shows históricos de forró pé de serra sem pegar fila.',
+        details: [
+          ['Line-up de Shows na Janela', '06/12 Ó do Forró · 09/12 Forró do Zé Pitoco · 10/12 Trio Dona Zefa · 12/12 Bicho de Pé · 13/12 Nicolas Krassik & Coletivo de Violino Popular (Dia Nacional do Forró) · 17/12 Mestrinho · 18/12 Raiz do Sana · 19/12 Rastapé · 20/12 Dois Dobrado.'],
+          ['Verificação', 'Site oficial Canto da Ema e Sympla — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Canto da Ema', url: 'https://cantodaema.com.br' }
+        ]
+      },
+      {
+        id: 'danca-3',
+        category: 'danca',
+        title: '[Prioridade 1 · Festa com Aula] Forró dos Ratos (100% Vinil) — Aula + Baile no Estúdio Lâmina',
+        subtitle: 'Aula com Evandro Paz (07/12) + DJ Tahira + Discopedia (14/12)',
+        dateText: '07/12 e 14/12/2026 (segundas-feiras): 18h às 00h | Aula das 19h30 às 20h30',
+        dates: ['2026-12-07', '2026-12-14'],
+        location: 'Estúdio Lâmina — Av. São João, 108',
+        neighborhood: 'Centro Histórico (Metrô São Bento) · São Paulo - SP',
+        priceText: 'Combo Aula + Baile: R$ 60 porta (promo na Sympla) | Só Baile: a partir de R$ 15',
+        isFree: false,
+        why: 'Baile de segunda-feira com discotecagem 100% em vinil, feira de xilogravura (07/12) e opção de combo com 1 hora de aula prática antes da pista esquentar.',
+        details: [
+          ['Edições', '07/12: aula com Evandro Paz + DJ Tahira + xilogravura com Rodrigo Pecci. 14/12: edição com Discopedia (confirmar grade da aula em @forrodosratos).'],
+          ['Verificação', 'Toca Onde, Sympla e Agenda do Forró SP — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
-        id: 'feiras-1',
-        category: 'feiras',
-        title: 'Abertura da 17ª Virada Inclusiva 2026 no Memorial da América Latina',
-        subtitle: 'Shows gratuitos (Tribo de Jah, Ilú Obá de Min), Food Trucks e Feira',
-        dateText: '28/11/2026 (sábado), das 09h00 às 17h00',
-        dates: ['2026-11-28'],
-        location: 'Memorial da América Latina (Portão 12) — Av. Mário de Andrade, 664',
-        neighborhood: 'Barra Funda · São Paulo - SP',
-        priceText: 'Entrada Gratuita (consumo pago nos food trucks)',
-        isFree: true,
-        why: 'Ocupa o Memorial da América Latina (uma das principais referências de local do agente) com shows gratuitos e gastronomia ao lado do metrô Barra Funda.',
-        details: [
-          ['Atrações', 'Shows de Tribo de Jah, Marcelo Rubens Paiva & Rock in Translation, Amanda Mittz e bloco Ilú Obá de Min, além de praça de alimentação e feira de empregabilidade.'],
-          ['Verificação', 'Sympla e Agência SP, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Ingresso Gratuito na Sympla', url: 'https://www.sympla.com.br/evento/virada-inclusiva-2026-no-memorial-da-america-latina/3648783' }
-        ]
-      },
-      {
-        id: 'feiras-2',
-        category: 'feiras',
-        title: 'Feira do Bem — Edição Praça Cidade de Milão',
-        subtitle: '100+ marcas autorais, festival gastronômico, música ao vivo e oficinas',
-        dateText: '29/11/2026 (domingo), das 10h00 às 19h00',
-        dates: ['2026-11-29'],
-        location: 'Praça Cidade de Milão (próximo ao Portão 7 do Parque Ibirapuera)',
-        neighborhood: 'Vila Nova Conceição · São Paulo - SP',
-        priceText: 'Entrada Gratuita (consumo e compras pagos à parte)',
-        isFree: true,
-        why: 'Passeio arborizado de domingo colado ao Parque Ibirapuera para garimpar design autoral, gastronomia e curtir música ao vivo.',
-        details: [
-          ['Destaques', 'Mais de 100 marcas autorais, mercearia gourmet, festival gastronômico e oficinas criativas gratuitas (evento pet friendly).'],
-          ['Verificação', 'Instagram @feiradobemoficial e Visite São Paulo, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Instagram Feira do Bem', url: 'https://www.instagram.com/feiradobemoficial/' }
-        ]
-      },
-      {
-        id: 'feiras-3',
-        category: 'feiras',
-        title: 'Feira Sabor Nacional — Edição de Natal na Cinemateca',
-        subtitle: '~100 pequenos produtores gastronômicos, Botecaria e música nos jardins',
-        dateText: '05/12 (sáb, 10h às 19h) e 06/12/2026 (dom, 10h às 18h)',
-        dates: ['2026-12-05', '2026-12-06'],
-        location: 'Cinemateca Brasileira — Largo Senador Raul Cardoso, 207',
-        neighborhood: 'Vila Clementino / Vila Mariana · São Paulo - SP',
-        priceText: 'R$ 10,00 (meia / solidário c/ 1kg alimento) / R$ 20,00',
-        isFree: false,
-        why: 'Uma das feiras gastronômicas mais bem curadas da capital, ocupando os jardins da Cinemateca (pode ser combinada com as sessões gratuitas da Jornada Glauber Rocha no mesmo local).',
-        details: [
-          ['Expositores e Entrada', 'Queijos artesanais, embutidos, doces, cafés, pães, bebidas, espaço Botecaria e praça de alimentação. Entrada: R$ 10 (meia ou mediante 1 kg de alimento) e R$ 20 (inteira); grátis até 10 anos.'],
-          ['Verificação', 'Sympla e Cinemateca Brasileira, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Evento na Sympla', url: 'https://www.sympla.com.br/evento/feira-sabor-nacional/3282138' }
-        ]
-      },
-      {
-        id: 'feiras-4',
-        category: 'feiras',
-        title: 'Futuro Mercado — Edição "O Futuro do Presente"',
-        subtitle: '80 criadores independentes de arte, design, moda autoral e gastronomia',
-        dateText: '05/12 e 06/12/2026 (sábado e domingo), das 11h00 às 19h00',
-        dates: ['2026-12-05', '2026-12-06'],
-        location: 'iBT (Instituto Brasileiro de Teatro) — Av. Brig. Luís Antônio, 277',
-        neighborhood: 'Bela Vista · São Paulo - SP',
-        priceText: 'Entrada Gratuita',
-        isFree: true,
-        why: 'Foca no design independente brasileiro em um espaço cultural revitalizado e coberto na região central (Bela Vista).',
-        details: [
-          ['Programação', 'Cerca de 80 marcas e artistas independentes, talks, oficinas e área gastronômica com comidas e drinques.'],
-          ['Verificação', 'Instagram @futuromercado.co e Viva a Cidade News, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Instagram Futuro Mercado', url: 'https://www.instagram.com/futuromercado.co/' }
-        ]
-      },
-      {
-        id: 'feiras-5',
-        category: 'feiras',
-        title: 'Feira de Artes e Artesanato + Abertura do Natal Iluminado de Embu',
-        subtitle: 'Bate-volta de artesanato, plantas, gastronomia e shows na praça',
-        dateText: 'Feira: 28-29/11, 05-06/12 e 12-13/12 (9h-18h) | Natal Iluminado: 05 a 13/12 às 19h',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-05', '2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Largo 21 de Abril e Centro Histórico de Embu das Artes',
-        neighborhood: 'Embu das Artes · Grande São Paulo - SP',
-        priceText: 'Entrada Gratuita',
-        isFree: true,
-        why: 'Une um dos maiores polos de artesanato ao ar livre do estado com a festa gratuita de inauguração das luzes de Natal a partir de 05/12.',
-        details: [
-          ['Como aproveitar', 'Passeio diurno pelas barracas de artesanato, galerias e restaurantes (9h às 18h) emendando com o acendimento das luzes e shows gratuitos a partir das 19h no dia 05/12.'],
-          ['Verificação', 'Prefeitura de Embu das Artes, verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Prefeitura de Embu das Artes', url: 'https://cidadeembudasartes.sp.gov.br/' }
-        ]
-      },
-      {
-        id: 'feiras-6',
-        category: 'feiras',
-        title: 'Vegfest Brasil 2026 — Feira Vegana no Parque Ibirapuera',
-        subtitle: 'Feira gastronômica plant-based, cosméticos, moda e Cozinha Show',
-        dateText: '10/12 a 13/12/2026 (quinta a domingo), das 10h00 às 19h00',
-        dates: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Pavilhão da Bienal no Parque Ibirapuera — Av. Pedro Álvares Cabral, s/n',
-        neighborhood: 'Vila Mariana · São Paulo - SP',
-        priceText: 'Entrada Gratuita na Feira e Cozinha Show (com credenciamento)',
-        isFree: true,
-        why: 'Combina um passeio pelo Parque Ibirapuera com a maior feira vegana das Américas dentro do Pavilhão da Bienal (protegido de chuva).',
-        details: [
-          ['O que é gratuito e o que é pago', 'Acesso à Feira Vegana, Praça de Alimentação, Cozinha Show e Arena é gratuito mediante inscrição online. Apenas o Congresso fechado de palestras exige ingresso pago.'],
-          ['Verificação', 'Vegfest Brasil (SVB), verificado em 28/11/2026']
-        ],
-        links: [
-          { label: 'Vegfest Oficial', url: 'https://vegfest.com.br/' }
-        ]
-      },
-      // AGENTE 07: DANÇA (ATUALIZADO v1.1 — Prioridade 1: Festas com Aula; Prioridade 2: Aulas sem Festa; Prioridade 3: Bailes + Vogue)
-      {
-        id: 'danca-3',
+        id: 'danca-4',
         category: 'danca',
-        title: '[Prioridade 1 · Festa com Aula] Aulas de Forró Pré-Baile + Baile no Canto da Ema',
-        subtitle: 'Forró Pé de Serra / Universitário · Aula de 1h seguida de Baile na mesma noite',
-        dateText: 'Qua (19h), Qui (19h30), Sex (20h30), Sáb (20h30) e Dom (17h) — até 13/12',
-        dates: ['2026-11-28', '2026-11-29', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'],
-        location: 'Canto da Ema — Av. Brig. Faria Lima, 364',
-        neighborhood: 'Pinheiros (Metrô Faria Lima) · São Paulo - SP',
-        priceText: 'R$ 28,00 (aula avulsa + dá 50% de desconto no ingresso inteiro do baile)',
-        isFree: false,
-        why: 'Prioridade máxima do Agente 07: permite aprender na aula de 1h dividida em 3 níveis (básico, intermediário e avançado) e já praticar imediatamente no baile com 50% de desconto e sem pegar fila.',
-        details: [
-          ['Horários na janela (28/11 a 13/12)', 'Sábados (28/11, 05/12 e 12/12): aula 20h30 | baile 22h · Domingos (29/11, 06/12 e 13/12): aula 17h | baile 19h · Quartas (02/12 e 09/12): aula 19h | baile 20h · Quintas (03/12 e 10/12): aula 19h30 | baile 20h30 · Sextas (04/12 e 11/12): aula 20h30 | baile 22h.'],
-          ['Pagamento e Condições', 'R$ 28,00 por pessoa na portaria (dinheiro ou PIX). Não requer inscrição prévia nem par.'],
-          ['Verificação', 'Canto da Ema Oficial, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Aulas no Canto da Ema', url: 'https://www.cantodaema.com.br/aulas-de-danca/' }
-        ]
-      },
-      {
-        id: 'danca-7',
-        category: 'danca',
-        title: '[Prioridade 1 · Festa com Aula] Forró da Cidade — Aula + Baile no Jai Club',
-        subtitle: 'Forró Pé de Serra e Raízes · Aula às 19h incluída no ingresso do Baile',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras): Aula 19h às 20h | Baile 20h às 04h',
-        dates: ['2026-12-02', '2026-12-09'],
-        location: 'Jai Club — Rua Vergueiro, 2676',
-        neighborhood: 'Vila Mariana (Metrô Ana Rosa) · São Paulo - SP',
-        priceText: 'R$ 15,00 a R$ 30,00 (ingresso único inclui Aula + Baile)',
-        isFree: false,
-        why: 'Festa tradicional de quarta-feira com aula aberta de 1h incluída antes do baile, ideal para aprender os passos às 19h e praticar na sequência com bandas e DJs.',
-        details: [
-          ['Nível e Dinâmica', 'Iniciante e aberto a todos os níveis. Não precisa levar par; basta chegar às 19h com o ingresso da noite.'],
-          ['Verificação', 'Jai Club e Agenda Muito Forró, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Instagram Jai Club', url: 'https://www.instagram.com/jaiclub/' }
-        ]
-      },
-      {
-        id: 'danca-8',
-        category: 'danca',
-        title: '[Prioridade 1 · Festa com Aula] Forró dos Ratos — Aula + Baile em Vinil no Estúdio Lâmina',
-        subtitle: 'Forró Pé de Serra Tradicional · Aula às 19h seguida de Baile 100% Vinil e Show',
-        dateText: '30/11 e 07/12/2026 (segundas-feiras): Aula 19h às 20h30 | Baile 20h30 às 01h',
-        dates: ['2026-11-30', '2026-12-07'],
-        location: 'Estúdio Lâmina — Av. São João, 108, 4º andar',
-        neighborhood: 'Centro Histórico (Metrô São Bento) · São Paulo - SP',
-        priceText: 'R$ 45 (antecipado Aula + Baile) | R$ 15 a R$ 30 (Somente Baile)',
-        isFree: false,
-        why: 'Excelente opção de segunda-feira que oferece modalidade específica de ingresso "Aula + Baile" com professores convidados (como Evandro Paz) antes do baile em vinil.',
-        details: [
-          ['Modalidades de Ingresso', 'Aula + Baile: R$ 45 (antecipado Sympla) a R$ 60 (porta). Somente Baile: R$ 15 a R$ 30.'],
-          ['Verificação', 'Sympla e Estúdio Lâmina, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Instagram Forró dos Ratos', url: 'https://www.instagram.com/forrodosratos/' }
-        ]
-      },
-      {
-        id: 'danca-9',
-        category: 'danca',
-        title: '[Prioridade 1 · Festa com Aula] Noite de Forró no Bar do Baixo (Aula + Trio ao Vivo)',
-        subtitle: 'Forró Pé de Serra na Vila Madalena · Aula às 19h30 seguida de Baile',
-        dateText: 'Quintas (03 e 10/12) e Domingos (29/11, 06/12 e 13/12), aula às 19h30 | baile 20h30',
-        dates: ['2026-11-29', '2026-12-03', '2026-12-06', '2026-12-10', '2026-12-13'],
-        location: 'Bar do Baixo — Rua Girassol, 67',
-        neighborhood: 'Vila Madalena · São Paulo - SP',
-        priceText: 'Colaborativo / Couvert acessível (R$ 20 a R$ 30)',
-        isFree: false,
-        why: 'Combina aula de aquecimento no início da noite para quem chega cedo com baile de trio de forró pé de serra ao vivo.',
-        details: [
-          ['Inscrição', 'Ordem de chegada, sem necessidade de par ou inscrição prévia.'],
-          ['Verificação', 'Busca Dança e Bar do Baixo, verificado em 29/11/2026']
-        ],
-        links: [
-          { label: 'Instagram Bar do Baixo', url: 'https://www.instagram.com/bardobaixo/' }
-        ]
-      },
-      {
-        id: 'danca-1',
-        category: 'danca',
-        title: '[Prioridade 2 · Aula sem Festa] Projeto Forró do Bom — Aula Aberta no Vale',
-        subtitle: 'Forró Pé de Serra com condução livre (Iniciante às 20h e Interm. às 21h)',
-        dateText: '03/12 e 10/12/2026 (quintas-feiras), das 20h00 às 22h00 (2h)',
-        dates: ['2026-12-03', '2026-12-10'],
+        title: '[Prioridade 2 · Aula sem Festa] Forró do Bom no Novo Anhangabaú',
+        subtitle: 'Aulas gratuitas inclusivas (condução livre) + Prática livre ao ar livre',
+        dateText: '10/12 e 17/12/2026 (quintas-feiras), das 20h00 às 22h00 (Inic. 20h / Interm. 21h)',
+        dates: ['2026-12-10', '2026-12-17'],
         location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
-        neighborhood: 'Centro Histórico (Metrô Anhangabaú/São Bento) · São Paulo - SP',
-        priceText: 'Gratuito (sem inscrição prévia e sem necessidade de par)',
+        neighborhood: 'Centro Histórico (Metrô Anhangabaú) · São Paulo - SP',
+        priceText: 'Gratuito (sem inscrição prévia nem necessidade de par)',
         isFree: true,
-        why: 'Aula prática, aberta e gratuita no coração do Centro, com proposta acolhedora de condução livre e divisão por nível (1ª hora iniciante, 2ª hora intermediário).',
+        why: 'Metodologia contemporânea e inclusiva conduzida por Ellen e Felipe Trizi, sem papéis fixos de gênero na condução, seguida de prática livre de integração.',
         details: [
-          ['Professores e Dinâmica', 'Idealizado pelos instrutores Ellen e Felipe Trizi. Das 20h às 21h foco em passos básicos para iniciantes; das 21h às 22h giros e dinâmicas de condução para nível intermediário.'],
-          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
+          ['Turmas', '20h: Iniciantes (postura, marcação e primeiros passos). 21h: Intermediário (giros e novos movimentos).'],
+          ['Verificação', 'Portal Novo Anhangabaú e UOL — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br' }
         ]
       },
       {
         id: 'danca-5',
         category: 'danca',
-        title: '[Prioridade 2 · Aula sem Festa] Aula Experimental Gratuita na Escola Pé Descalço',
-        subtitle: 'Metodologia Pé Descalço (Turmas exclusivas para iniciantes do zero)',
-        dateText: 'Sábados (18h00), Quartas (20h00) e Quintas (20h30) — até 12/12',
-        dates: ['2026-11-28', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-09', '2026-12-10', '2026-12-12'],
-        location: 'Escola Pé Descalço (Unidades Pinheiros, Paulista e Ipiranga)',
-        neighborhood: 'Pinheiros (Rua Cunha Gago, 331) · São Paulo - SP',
-        priceText: 'Aula experimental gratuita (mediante agendamento)',
+        title: '[Prioridade 2 · Aula sem Festa] Escola Pé Descalço — Aula Experimental Gratuita',
+        subtitle: 'Metodologia estruturada por fitas/níveis na Unidade Pinheiros',
+        dateText: 'Turmas semanais regulares de 06/12 a 20/12/2026 (mediante agendamento)',
+        dates: ['2026-12-09', '2026-12-10', '2026-12-12', '2026-12-16', '2026-12-17', '2026-12-19'],
+        location: 'Escola Pé Descalço — Rua Cunha Gago, 331',
+        neighborhood: 'Pinheiros (Largo da Batata / Metrô Faria Lima) · São Paulo - SP',
+        priceText: 'Aula experimental gratuita para novos alunos (mensalidades regulares sob consulta)',
         isFree: true,
-        why: 'Uma das escolas de forró mais conhecidas do país, com metodologia estruturada por níveis e aula experimental gratuita para novos alunos sem necessidade de levar par.',
+        why: 'Referência no ensino estruturado de forró desde o iniciante absoluto, com aula experimental gratuita mediante agendamento prévio sem precisar levar par.',
         details: [
-          ['Como agendar', 'Agendamento prévio obrigatório pelo site oficial ou pelo WhatsApp da unidade Pinheiros: (11) 91684-2693.'],
-          ['Verificação', 'Escola Pé Descalço Oficial, verificado em 29/11/2026']
+          ['Agendamento', 'Agendamento obrigatório via Instagram @pedescalcopinheiros ou pelo site oficial.'],
+          ['Verificação', 'Site oficial Pé Descalço e Busca Dança — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Pé Descalço Oficial', url: 'https://www.pedescalco.com.br/' }
+          { label: 'Pé Descalço', url: 'https://www.pedescalco.com.br' }
         ]
       },
       {
-        id: 'danca-4',
+        id: 'danca-6',
         category: 'danca',
-        title: '[Prioridade 2/3 · Aulas & Bailes] Remelexo Brasil — Aulas com Buiu & Bailes Pé de Serra',
-        subtitle: 'Aulas regulares (Dom, Seg, Ter, Sex) e Bailes Tradicionais (Sex, Sáb e Dom)',
-        dateText: 'De 29/11 a 13/12/2026 (Aulas 16h30/18h30/19h30 | Bailes Sex/Sáb 22h e Dom 19h)',
-        dates: ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-11', '2026-12-12', '2026-12-13'],
+        title: '[Prioridade 3 · Baile] Remelexo Brasil — 32 Anos (06/12) e Dia do Forró (13/12)',
+        subtitle: 'Trio Dona Zefa, Dois Dobrado, Trinca de Ases e Baile dos Ratos (sem aula confirmada)',
+        dateText: '06/12 (dom, 15h-00h) e 13/12/2026 (dom, 17h-00h) · bailes regulares 11, 12, 18 e 19/12',
+        dates: ['2026-12-06', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19'],
         location: 'Remelexo Brasil — Rua Ferreira de Araújo, 1076',
         neighborhood: 'Pinheiros · São Paulo - SP',
-        priceText: 'Aulas: Wellhub (Gympass) ou Sympla | Bailes: a partir de R$ 25 (1º lote)',
+        priceText: 'Antecipados via Sympla de R$ 25 a R$ 55 (+ taxas)',
         isFree: false,
-        why: 'Tradicional casa e escola de forró pé de serra de Pinheiros, oferecendo tanto as aulas do prof. Cláudio Santos (Buiu) quanto os bailes de fim de semana.',
+        why: 'Duas grandes celebrações históricas de forró pé de serra em Pinheiros (aniversário de 32 anos da casa em 06/12 e Dia Internacional do Forró / Luiz Gonzaga em 13/12).',
         details: [
-          ['Inscrição e Ingressos', 'Aulas via Sympla ("Aulas Remelexo"), Wellhub ou WhatsApp (11) 94082-7879. Ingressos dos bailes de sexta, sábado e domingo via Sympla.'],
-          ['Verificação', 'Sympla e Remelexo Brasil, verificado em 29/11/2026']
+          ['Atenção', 'Baile com shows ao vivo — sem aula prática confirmada nessas edições especiais. WhatsApp da casa: (11) 94082-7879.'],
+          ['Verificação', 'Sympla, Vai Dançar e Remelexo Brasil — verificado em 05/12/2026']
         ],
         links: [
           { label: 'Remelexo Brasil', url: 'https://www.remelexobrasil.com.br' },
@@ -1433,214 +1424,227 @@
         ]
       },
       {
-        id: 'danca-2',
+        id: 'danca-7',
         category: 'danca',
-        title: '[Vogue / Ballroom] Aula Aberta e Vivência de Vogue no Novo Anhangabaú',
-        subtitle: 'Vogue Old Way, fundamentos de Vogue Femme, Runway e Cultura Ballroom',
-        dateText: '02/12 e 09/12/2026 (quartas-feiras), a partir das 18h00/19h00',
-        dates: ['2026-12-02', '2026-12-09'],
-        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
-        neighborhood: 'Centro Histórico · São Paulo - SP',
-        priceText: 'Gratuito (acesso livre por ordem de chegada)',
+        title: '[Vogue / Ballroom] Vivência de Ballroom com Travas da Sul & Mother Kona Hands Up',
+        subtitle: 'Vivência prática gratuita dos elementos básicos da Cultura Ballroom no Sesc',
+        dateText: '06/12/2026 (domingo), às 14h00',
+        dates: ['2026-12-06'],
+        location: 'Sesc Interlagos — Av. Manuel Alves Soares, 1100',
+        neighborhood: 'Parque Colonial · São Paulo - SP',
+        priceText: 'Gratuito (entrada livre, sem inscrição nem retirada de ingresso)',
         isFree: true,
-        why: 'Vivência prática e gratuita de Vogue conduzida por artistas e educadores da cena Ballroom paulistana.',
+        why: 'Vivência prática aberta conduzida pela coletiva Travas da Sul e pela Icon Trailblazer Mother Kona Hands Up (Eduarda Kona Zion) — excelente porta de entrada gratuita na cena Ballroom.',
         details: [
-          ['Nível e Inscrição', 'Aberto a iniciantes e todos os níveis. Não exige inscrição antecipada; basta comparecer ao espaço de dança do Vale.'],
-          ['Verificação', 'Novo Anhangabaú e Portal da Prefeitura de SP, verificado em 29/11/2026']
+          ['Público e Nível', 'Aberto ao público a partir de 14 anos interessado em conhecer e experimentar dança, performance e linguagem Ballroom.'],
+          ['Verificação', 'Portal oficial Sesc SP — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+          { label: 'Sesc São Paulo', url: 'https://www.sescsp.org.br' }
         ]
       },
       {
-        id: 'danca-6',
+        id: 'danca-8',
         category: 'danca',
-        title: '[Vogue / Ballroom] Aulas e Experimental de Vogue Dance na WA Danças',
-        subtitle: 'Fundamentos de passarela, poses, linhas, Old Way, New Way e Vogue Femme',
-        dateText: 'Turmas semanais regulares (30/11 a 12/12 — mediante agendamento)',
-        dates: ['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08', '2026-12-10', '2026-12-12'],
-        location: 'Unidades Paulista (Rua Augusta, 1221/1273) e Tatuapé (Rua Jarinu, 358)',
-        neighborhood: 'Consolação / Tatuapé · São Paulo - SP',
-        priceText: 'Aula experimental sob agendamento (aceita ClassPass e TotalPass)',
+        title: '[Vogue / Ballroom] Sol y Sombra Kiki Ball (Bixiga)',
+        subtitle: 'Kiki Ball com categorias Beginners, Baby Vogue, Old/New Way, Vogue Femme e Runway',
+        dateText: '11/12/2026 (sexta-feira), das 21h00 às 04h00',
+        dates: ['2026-12-11'],
+        location: 'Sol y Sombra 13 (SyS13) — Rua Treze de Maio, 180',
+        neighborhood: 'Bixiga / Bela Vista · São Paulo - SP',
+        priceText: 'R$ 8,00 a R$ 33,75 (ingressos antecipados via Shotgun)',
         isFree: false,
-        why: 'Opção estruturada em estúdio de dança na Rua Augusta ou no Tatuapé dedicada especificamente à técnica de Vogue Dance para iniciantes.',
+        why: 'Baile autêntico da cultura Ballroom paulistana idealizado por Sol 007 Zion, aberto a espectadores e competidores (incluindo categorias de entrada Beginners e Baby Vogue) a preço super acessível.',
         details: [
-          ['Inscrição / Agendamento', 'Agendamento de aula experimental pelo site oficial ou via WhatsApp: (11) 98510-0165.'],
-          ['Verificação', 'WA Danças Oficial, verificado em 29/11/2026']
+          ['Aviso da Organização', 'Baile competitivo e comunitário (não é aula). Haverá captação de imagens para documentário em parceria com a Surreal Hotel Arts.'],
+          ['Verificação', 'Shotgun e Rolê Entretenimento — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'WA Danças — Vogue', url: 'https://wadancas.com.br/vogue-dance/' }
+          { label: 'Shotgun', url: 'https://shotgun.live' }
         ]
       },
       {
-        id: 'danca-10',
+        id: 'danca-9',
         category: 'danca',
-        title: '[Descoberta · Aula + Baile] Groove 011 — Aula Aberta + Baile de Samba-Rock no Vale',
-        subtitle: 'Samba-Rock Paulistano e Black Music · Aula aberta seguida de Baile ao Ar Livre',
-        dateText: '04/12 e 11/12/2026 (sextas-feiras), das 19h00 às 23h00',
-        dates: ['2026-12-04', '2026-12-11'],
-        location: 'Novo Anhangabaú — Vale do Anhangabaú, s/n',
-        neighborhood: 'Centro Histórico · São Paulo - SP',
-        priceText: 'Gratuito (sem necessidade de inscrição ou par)',
+        title: '[Descoberta · Samba-Rock] Workshop Sextou Samba Rock no CCSP',
+        subtitle: 'Aula aberta gratuita de Samba-Rock com o professor Bruno Magnata',
+        dateText: '11/12/2026 (sexta-feira), às 19h00',
+        dates: ['2026-12-11'],
+        location: 'Centro Cultural São Paulo (CCSP) — Jardim Sul (Rua Vergueiro, 1000)',
+        neighborhood: 'Liberdade / Paraíso (Metrô Vergueiro) · São Paulo - SP',
+        priceText: 'Gratuito (sem necessidade de experiência prévia; a partir de 16 anos)',
         isFree: true,
-        why: 'Descoberta relacionada de dança social paulistana que une aula aberta para iniciantes às 19h e baile gratuito ao ar livre na sequência.',
+        why: 'Workshop aberto gratuito de Samba-Rock — patrimônio cultural imaterial de São Paulo — trabalhando musicalidade, giros e condução ao lado do metrô.',
         details: [
-          ['Dinâmica', 'Projeto idealizado pelo DJ Sammy Ricardo e professores convidados. Basta chegar às 19h para a aula e ficar para o baile até as 23h.'],
-          ['Verificação', 'Portal Novo Anhangabaú e Veja SP, verificado em 29/11/2026']
+          ['Nível', 'Aberto a todos os níveis sem necessidade de experiência prévia ou par.'],
+          ['Verificação', 'Centro Cultural São Paulo e Vai Dançar — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Novo Anhangabaú', url: 'https://www.novoanhangabau.com.br/' }
+          { label: 'CCSP Oficial', url: 'https://centrocultural.sp.gov.br' }
         ]
       },
-
-      // AGENTE 08: ESPORTES E COMPETIÇÕES (NOVO NA v1.1)
       {
         id: 'esportes-1',
         category: 'esportes',
-        title: 'Superliga Masculina: Vôlei Renata (Campinas) x Suzano Vôlei',
-        subtitle: 'Vôlei · Nível Nacional (7ª rodada do 1º turno da Superliga 2026/2027)',
-        dateText: '01/12/2026 (terça-feira), às 18h30',
-        dates: ['2026-12-01'],
-        location: 'Ginásio Poliesportivo do Taquaral — Av. Dr. Heitor Penteado, s/n',
-        neighborhood: 'Parque Taquaral · Campinas - SP (~95 km de SP)',
-        priceText: 'Ingresso online (com opção de meia-entrada solidária mediante 1 kg de alimento)',
+        title: 'Campeonato Mundial de Clubes de Vôlei Feminino da FIVB 2026 (em SP!)',
+        subtitle: 'Vôlei · Nível Mundial · Osasco, Sesi Bauru, VakıfBank, Eczacıbaşı e NEC Red Rockets',
+        dateText: '08/12 a 13/12/2026 (Fase de Grupos 08-10/12 | Semifinais 12/12 | Finais 13/12)',
+        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-12', '2026-12-13'],
+        location: 'Ginásio Poliesportivo Wlamir Marques (Parque São Jorge) — Rua São Jorge, 777',
+        neighborhood: 'Tatuapé · São Paulo - SP',
+        priceText: 'A partir de R$ 50 (meia) / R$ 100 (inteira) por sessão na Ticketmaster',
         isFree: false,
-        why: 'Clássico paulista direto entre duas das principais forças do voleibol masculino do estado, com atmosfera tradicional de ginásio cheio no Taquaral.',
+        why: 'Principal evento esportivo da quinzena em São Paulo: oportunidade raríssima de ver ao vivo potências mundiais (VakıfBank e Eczacıbaşı) contra Osasco e Sesi Bauru, culminando nas Finais de domingo (13/12).',
         details: [
-          ['Equipes e Nível', 'Vôlei Renata (Campinas) x Suzano Vôlei · Competição Nacional (Superliga Masculina CBV).'],
-          ['Acesso do Público', 'Aberto ao público mediante ingresso digital comercializado nos canais oficiais do Vôlei Renata.'],
-          ['Verificação', 'Confederação Brasileira de Voleibol (CBV) e Vôlei Renata, verificado em 29/11/2026']
+          ['Jogos e Grupos', 'Grupo A: Osasco, Eczacıbaşı (TUR), NEC Red Rockets (JAP), Alianza Lima (PER). Grupo B: Sesi Bauru, VakıfBank (TUR), Al Ahly (EGI), Zhetysu (CAZ). Destaques: 08/12 17h Bauru x Al Ahly, 20h30 Osasco x Alianza Lima; 09/12 15h Bauru x Zhetysu, 18h30 Osasco x Eczacıbaşı; 12/12 Semifinais; 13/12 3º lugar e Final.'],
+          ['Ingressos', 'Ticketmaster Brasil (app Quentro) ou bilheteria física no Shopping Ibirapuera; sessões duplas na fase de grupos dão acesso a 2 jogos.'],
+          ['Verificação', 'Ticketmaster Brasil, CNN Brasil e Web Vôlei — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Vôlei Renata', url: 'https://www.voleirenata.com.br' },
-          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+          { label: 'Ticketmaster', url: 'https://www.ticketmaster.com.br' }
         ]
       },
       {
         id: 'esportes-2',
         category: 'esportes',
-        title: 'Superliga Feminina: Osasco São Cristóvão Saúde x Gerdau Minas',
-        subtitle: 'Vôlei · Nível Nacional (Grande Clássico da Superliga Feminina 2026/2027)',
-        dateText: '04/12/2026 (sexta-feira), às 21h00',
-        dates: ['2026-12-04'],
-        location: 'Ginásio Municipal Prefeito José Liberatti — Rua Jubair Celestino, 150',
-        neighborhood: 'Presidente Altino · Osasco - Grande SP (Fácil acesso CPTM)',
-        priceText: 'Ingresso via canais oficiais do Osasco Voleibol Clube',
-        isFree: false,
-        why: 'Um dos maiores clássicos do voleibol feminino nacional e sul-americano, colocando frente a frente duas equipes multicampeãs no caldeirão do José Liberatti em Osasco.',
+        title: 'CBI Infantil de Natação de Verão – Troféu Maurício Bekenn 2026',
+        subtitle: 'Natação (Piscina Olímpica 50m) · Nível Nacional · Eliminatórias e Finais',
+        dateText: '08/12 a 12/12/2026 (terça a sábado): Eliminatórias manhã | Finais à tarde',
+        dates: ['2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12'],
+        location: 'Clube Paineiras do Morumby — Av. Dr. Alberto Penteado, 605',
+        neighborhood: 'Morumbi · São Paulo - SP',
+        priceText: 'Gratuito (confirmado mediante cadastro prévio sujeito à lotação)',
+        isFree: true,
+        why: 'Encerramento oficial do calendário nacional de base da CBDA em piscina longa de 50m em São Paulo; as sessões vespertinas (finais A/B, 800m, 1.500m e revezamentos) são as mais emocionantes.',
         details: [
-          ['Equipes e Nível', 'Osasco São Cristóvão Saúde x Gerdau Minas · Competição Nacional (Superliga Feminina CBV).'],
-          ['Acesso do Público', 'Aberto ao público com ingresso antecipado e check-in para sócio-torcedor Juntos por Osasco.'],
-          ['Verificação', 'CBV e Osasco Voleibol Clube, verificado em 29/11/2026']
+          ['Acesso do Público', 'Entrada gratuita condicionada a cadastro prévio conforme normas do Clube Paineiras e da CBDA.'],
+          ['Verificação', 'CBDA, SESI-SP e CC Natação — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Osasco Voleibol', url: 'https://osascovoleibol.com.br' },
-          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+          { label: 'CBDA Oficial', url: 'https://www.cbda.org.br' }
         ]
       },
       {
         id: 'esportes-3',
         category: 'esportes',
-        title: 'Superliga em Bauru: Sesi Vôlei Bauru x Dentil Praia Clube (04/12) & x Goiás (06/12)',
-        subtitle: 'Vôlei Feminino e Masculino · Nível Nacional · Entrada Gratuita Meu SESI',
-        dateText: '04/12 (sexta, 18h30 — Feminino) e 06/12/2026 (domingo, 16h00 — Masculino)',
-        dates: ['2026-12-04', '2026-12-06'],
-        location: 'Arena Paulo Skaf (SESI Bauru) — Rua Rubens Arruda, Quadra 7',
-        neighborhood: 'Altos da Cidade · Bauru - SP (Interior Paulista — deslocamento necessário)',
-        priceText: 'Gratuito (mediante reserva digital obrigatória no portal Meu SESI)',
-        isFree: true,
-        why: 'Confronto de altíssimo nível técnico contra o Dentil Praia Clube (sexta) e jogo da Superliga Masculina (domingo) em uma das arenas mais modernas do Brasil, com entrada 100% gratuita.',
+        title: 'Superliga Masculina: Sil Vôlei Guarulhos x Norde Vôlei',
+        subtitle: 'Vôlei · Nível Nacional (1º Turno da Superliga 2026/2027 na Grande SP)',
+        dateText: '08/12/2026 (terça-feira), às 18h30',
+        dates: ['2026-12-08'],
+        location: 'Ginásio Arnaldo José Celeste (Ponte Grande) — Av. Domingos Fanganielo, 317',
+        neighborhood: 'Ponte Grande · Guarulhos - Grande SP',
+        priceText: 'Inteira ~R$ 50,00 (+ taxa) via Sympla (portões abrem 1h30 antes)',
+        isFree: false,
+        why: 'Confronto importante do Guarulhos na reta final do 1º turno visando vaga na Copa Brasil, em ginásio tradicional de fácil acesso pela Marginal Tietê/Dutra.',
         details: [
-          ['Partidas Confirmadas', '04/12 às 18h30 (Superliga Feminina): Sesi Vôlei Bauru x Dentil Praia Clube. 06/12 às 16h00 (Superliga Masculina): Sesi Bauru x Saneago Goiás.'],
-          ['Acesso do Público', 'Gratuito mediante emissão prévia do ingresso digital no sistema Meu SESI.'],
-          ['Verificação', 'SESI-SP e CBV, verificado em 29/11/2026']
+          ['Acesso', 'Venda online oficial pela plataforma Sympla.'],
+          ['Verificação', 'Sympla, Web Vôlei e GuarulhosWeb — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Reserva Meu SESI', url: 'https://meu.sesisp.org.br' }
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
         id: 'esportes-4',
         category: 'esportes',
-        title: 'Águas Abertas: Circuito TH5 de Travessia Aquática e Aquathlon — Etapa Bertioga',
-        subtitle: 'Natação em Águas Abertas & Aquathlon · Etapa de Encerramento 2026',
-        dateText: '06/12/2026 (domingo), largadas a partir do período da manhã',
-        dates: ['2026-12-06'],
-        location: 'Praia do Indaiá (Canto do Indaiá)',
-        neighborhood: 'Bertioga · Litoral Paulista (~110 km de SP)',
-        priceText: 'Aberto e Gratuito para espectadores na praia',
-        isFree: true,
-        why: 'Oportunidade ao ar livre no litoral paulista para assistir de perto às largadas, contornos de boia, transições água-corrida e chegadas na calma Praia do Indaiá.',
+        title: 'Superliga Masculina: Suzano Vôlei x Montes Claros (08/12) & x Norde (11/12)',
+        subtitle: 'Vôlei · Nível Nacional · Duas partidas em casa na Arena Suzano',
+        dateText: '08/12 (terça, 18h30) e 11/12/2026 (sexta-feira, 21h00)',
+        dates: ['2026-12-08', '2026-12-11'],
+        location: 'Arena Suzano (Parque Max Feffer) — Av. Senador Roberto Símonsen, 90',
+        neighborhood: 'Jardim Imperador · Suzano - Grande SP (Linha 11-Coral CPTM)',
+        priceText: 'A partir de R$ 5,00 (meia/popular) e opção Solidária (+ 1 kg alimento) em sousuzano.com.br',
+        isFree: false,
+        why: 'A Arena Suzano tem uma das torcidas mais vibrantes da Superliga Masculina e política de ingressos super acessíveis, com dois jogos seguidos em casa na mesma semana.',
         details: [
-          ['Modalidade e Nível', 'Natação em águas abertas e Aquathlon · Nível Estadual / Regional.'],
-          ['Acesso do Público', 'Livre e gratuito ao longo da faixa de areia e área de transição.'],
-          ['Verificação', 'TH5 Eventos, verificado em 29/11/2026']
+          ['Acesso do Público', 'Vendas abertas com QR Code digital pelo portal oficial Sou Suzano.'],
+          ['Verificação', 'Sou Suzano, Suzano Vôlei Oficial e O Tempo — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'TH5 Eventos', url: 'https://www.th5eventos.com.br' }
+          { label: 'Sou Suzano', url: 'https://www.sousuzano.com.br' },
+          { label: 'Suzano Vôlei', url: 'https://suzanovoleioficial.com.br' }
         ]
       },
       {
         id: 'esportes-5',
         category: 'esportes',
-        title: 'Superliga Masculina em Guarulhos: Vôlei Guarulhos x Norde (08/12) & x São José (12/12)',
-        subtitle: 'Vôlei · Nível Nacional (Rodadas 8 e 9 do 1º turno na Grande SP)',
-        dateText: '08/12 (terça-feira, 18h30) e 12/12/2026 (sábado, 18h30)',
-        dates: ['2026-12-08', '2026-12-12'],
-        location: 'Ginásio Arnaldo José Celeste (Ponte Grande) — Av. Domingos Fanganielo, 315',
-        neighborhood: 'Ponte Grande · Guarulhos - Grande SP (Acesso rápido via Marginal/Dutra)',
-        priceText: 'Ingressos via Sympla (portões abrem 1h30 antes)',
-        isFree: false,
-        why: 'Duas partidas em casa do Vôlei Guarulhos na Grande SP (incluindo o clássico regional de sábado, 12/12, contra o Viapol Vôlei São José) em um ginásio compacto e muito próximo da quadra.',
+        title: 'Superliga Feminina: Osasco São Cristóvão Saúde x Brusque Vôlei',
+        subtitle: 'Vôlei · Nível Nacional · Retorno do Osasco ao José Liberatti pós-Mundial',
+        dateText: '16/12/2026 (quarta-feira), às 21h00',
+        dates: ['2026-12-16'],
+        location: 'Ginásio Municipal José Liberatti — Rua Jubair Celestino, 150',
+        neighborhood: 'Presidente Altino · Osasco - Grande SP',
+        priceText: 'Lotes tradicionalmente gratuitos de arquibancada (resgate antecipado na Sympla)',
+        isFree: true,
+        why: 'Retorno do Osasco ao Caldeirão do José Liberatti logo após o Mundial de Clubes em SP, valendo pontos decisivos na reta final do primeiro turno.',
         details: [
-          ['Jogos na Janela', '08/12 (terça, 18h30): Vôlei Guarulhos x Norde Vôlei · 12/12 (sábado, 18h30): Vedacit/Sil Vôlei Guarulhos x Viapol Vôlei São José.'],
-          ['Verificação', 'CBV e Sympla / Vôlei Guarulhos, verificado em 29/11/2026']
+          ['Acesso do Público', 'Resgate antecipado pela página do Osasco Voleibol Clube na Sympla (acompanhar abertura de lote em @osascovoleibolclube).'],
+          ['Verificação', 'Osasco Voleibol Clube e Sympla — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Sympla', url: 'https://www.sympla.com.br' },
-          { label: 'CBV Oficial', url: 'https://cbv.com.br' }
+          { label: 'Osasco Voleibol', url: 'https://osascovoleibol.com.br' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
         id: 'esportes-6',
         category: 'esportes',
-        title: 'Superliga Masculina: Suzano Vôlei x Montes Claros Vôlei',
-        subtitle: 'Vôlei · Nível Nacional (8ª rodada do 1º turno na Arena Suzano)',
-        dateText: '08/12/2026 (terça-feira), às 18h30',
-        dates: ['2026-12-08'],
-        location: 'Arena Suzano — Av. Senador Roberto Simonsen, 90',
-        neighborhood: 'Jardim Imperador · Suzano - Grande SP (Acessível via Linha 11-Coral CPTM)',
-        priceText: 'Ingresso online (com opção habitual de ingresso solidário + 1 kg de alimento)',
-        isFree: false,
-        why: 'A Arena Suzano é uma das praças mais vibrantes e barulhentas do voleibol paulista, recebendo um confronto tradicional da Superliga Masculina.',
+        title: 'Superliga Feminina: Dérbi Paulistano Barueri x Osasco (19/12) & x Fluminense (09/12)',
+        subtitle: 'Vôlei · Nível Nacional · Clássico Paulista de Sábado à Noite no José Corrêa',
+        dateText: '09/12 (quarta, 21h — x Fluminense) e 19/12/2026 (sábado, 21h — x Osasco)',
+        dates: ['2026-12-09', '2026-12-19'],
+        location: 'Ginásio Poliesportivo José Corrêa — Rua Guilherme P. Guglielmo, 1000',
+        neighborhood: 'Centro · Barueri - Grande SP (Estação Barueri CPTM)',
+        priceText: 'Lotes gratuitos ou solidários (1 kg alimento) via Sympla — confirmar abertura do lote',
+        isFree: true,
+        why: 'Clássico paulista de sábado à noite no encerramento do 1º turno da Superliga Feminina (19/12), além do grande duelo contra o Fluminense na quarta 09/12.',
         details: [
-          ['Equipes e Nível', 'Suzano Vôlei x Montes Claros Vôlei · Competição Nacional (Superliga Masculina CBV).'],
-          ['Verificação', 'CBV e Suzano Vôlei, verificado em 29/11/2026']
+          ['Dica Logística', 'A área externa do ginásio recebe o Natal Encantado de Barueri em dezembro — chegar com antecedência. Acompanhar @baruerivolleyballclub para abertura de reservas.'],
+          ['Verificação', 'Barueri Volleyball Club, Osasco e O Tempo — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Suzano Vôlei', url: 'https://suzanovoleioficial.com.br' }
+          { label: 'Barueri Vôlei', url: 'https://bvc-volei.org' },
+          { label: 'Sympla', url: 'https://www.sympla.com.br' }
         ]
       },
       {
         id: 'esportes-7',
         category: 'esportes',
-        title: 'Superliga Feminina: Flor de Ypê Paulistano Barueri x Fluminense',
-        subtitle: 'Vôlei · Nível Nacional (9ª rodada do 1º turno) · Entrada Gratuita',
-        dateText: '09/12/2026 (quarta-feira), às 21h00',
-        dates: ['2026-12-09'],
-        location: 'Ginásio Poliesportivo José Corrêa — Av. Guilherme Perereca Guglielmo, 1000',
-        neighborhood: 'Centro · Barueri - Grande SP (Próximo à Estação Barueri Linha 8-Diamante)',
-        priceText: 'Gratuito (mediante emissão antecipada de ingresso digital via Sympla)',
+        title: '2ª Etapa do Circuito Sabesp de Remo de Praia (Beach Sprint — Seletiva Nacional)',
+        subtitle: 'Remo · Nova Disciplina Olímpica LA 2028 · Double Skiff Misto no Guarujá',
+        dateText: '06/12/2026 (domingo), a partir das 08h00 / 08h30',
+        dates: ['2026-12-06'],
+        location: 'Praia das Astúrias — Guarujá - SP',
+        neighborhood: 'Guarujá · Litoral Paulista (~1h30 de SP)',
+        priceText: 'Aberto e Gratuito na faixa de areia (sem credenciamento)',
         isFree: true,
-        why: 'Grande jogo noturno da Superliga Feminina na Região Metropolitana com entrada gratuita, opondo a jovem equipe comandada por Wagão ao tradicional Fluminense.',
+        why: 'O Beach Sprint (remo de praia) é a nova modalidade olímpica com provas curtas, largada em corrida na areia e passagem pelas ondas — ótimo bate-volta gratuito de domingo.',
         details: [
-          ['Acesso do Público', 'Entrada gratuita com reserva digital obrigatória pela Sympla nos canais do Barueri Volleyball Club.'],
-          ['Nota Editorial sobre Natação (08 a 12/12)', 'O Campeonato Brasileiro Infantil de Natação (Troféu Maurício Bekenn) ocorre no Clube Paineiras do Morumby de 08 a 12/12, mas está sinalizado com "acesso do público externo não confirmado" por ocorrer em clube social fechado.'],
-          ['Verificação', 'CBV, Fluminense FC e Barueri Volleyball Club, verificado em 29/11/2026']
+          ['Atletas e Provas', 'Seletiva Nacional CBR com atletas de grandes clubes (Flamengo, Vasco e paulistas) nas finais de Double Skiff Misto.'],
+          ['Verificação', 'Confederação Brasileira de Remo (CBR) e Olimpíada Todo Dia — verificado em 05/12/2026']
         ],
         links: [
-          { label: 'Barueri Volleyball Club', url: 'https://bvc-volei.org' },
-          { label: 'Sympla', url: 'https://www.sympla.com.br' }
+          { label: 'CBR Oficial', url: 'https://www.remobrasil.com' }
+        ]
+      },
+      {
+        id: 'esportes-8',
+        category: 'esportes',
+        title: '28ª Travessia do Canal a Nado SOAMAR (Guarujá → Santos)',
+        subtitle: 'Natação em Águas Abertas · Percurso tradicional de 1.700m com chegada na orla',
+        dateText: '12/12/2026 (sábado), início a partir das 12h00',
+        dates: ['2026-12-12'],
+        location: 'Chegada na Praia da Aparecida — Santos - SP (largada Praia do Góes)',
+        neighborhood: 'Santos · Litoral Paulista (~1h20 de SP)',
+        priceText: 'Aberto e Gratuito para espectadores acompanharem a chegada na orla',
+        isFree: true,
+        why: 'Uma das travessias em águas abertas mais tradicionais do litoral paulista (180 anos da Capitania dos Portos), com observação privilegiada da chegada e premiação na Praia da Aparecida.',
+        details: [
+          ['Bônus Interior Próximo', 'Em 06/12 às 11h: Viapol Vôlei São José x Monte Carmelo no Ginásio do Teatrão (SJC, entrada 1 kg alimento). Em 11/12 às 14h30: Vôlei Renata x Praia Clube em Campinas (Taquaral). Em 13/12: Final do Paulista de Canoagem no Lago do Taboão (Bragança Paulista).'],
+          ['Verificação', 'Prefeitura de Santos e Esporte Alternativo — verificado em 05/12/2026']
+        ],
+        links: [
+          { label: 'Prefeitura de Santos', url: 'https://www.santos.sp.gov.br' }
         ]
       }
     ];
